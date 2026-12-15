@@ -15,3 +15,7 @@ Selected university and research training projects, organized around executable 
 | [Speech separation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2) | Original collaborative repository |
 
 Run commands from the corresponding directory. See the project notes for scope and assumptions.
+
+## Academic presentations and posters
+
+See the [document library](../documents/README.md#engineering) for the original PDF materials accompanying these projects.

@@ -48,3 +48,8 @@ test_load();
 
 The public model intentionally replaces operational inputs with a fictional normalized layout and an analytic traffic hotspot. Its link abstraction, candidate search and power values are illustrative; it does not recreate the original paper's figures or journal experiments. The sleep rule checks workload after removal; its coverage and throughput are reported separately, not guaranteed by the sleep rule.
 
+## Conference presentation
+
+[IEEE ICC 2026 — revised December 15, 2026, click-through PDF (87 pages including overlays)](docs/ICC-2026-presentation.pdf) · [Published paper and DOI](https://doi.org/10.1109/ICC59461.2026.11587681).
+
+The conference slides and the educational simulator have different scopes; the simulator does not claim to reproduce the conference figures.

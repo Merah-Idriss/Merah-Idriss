@@ -22,7 +22,7 @@ I am an electronics engineer working at the interface of physical-layer signal p
 | <img src="media/mimo.png" width="220" alt="Multi-user MIMO illustration"> | **Unified PHY–MAC MU-MIMO** — spatial multiplexing, channel correlation, queue stability and energy efficiency. IEEE GLOBECOM 2026. | [Project](research/mu-mimo/) |
 | <img src="media/split.png" width="220" alt="Inter-cell file assistance illustration"> | **Split to Assist** — resource sharing and file completion in multicell networks. Research in progress. | [Project](research/split-to-assist/) |
 
-[Selected research contributions and publication status](research/README.md)
+[Publications and conference presentations](research/README.md) · [Document library](documents/README.md)
 
 ## Engineering
 

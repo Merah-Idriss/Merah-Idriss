@@ -16,4 +16,4 @@ See [publications.bib](publications.bib) for the verified ICC citation. For GLOB
 
 The longer journal extension of the RAN pruning study is under review. The [theory guide](ran-pruning/theory.md) is a newly written educational explanation of selected modeling principles; it is not the submitted manuscript, nor does it present its numerical results.
 
-The public code is a curated version rather than an archival claim of exact paper reproducibility. No operator data, private deployment maps, raw journal drafts, or unpublished results are supplied here. Conference slides, posters and reports are not yet included in this release.
+The public code is a curated version rather than an archival claim of exact paper reproducibility. No operator data, private deployment maps, raw journal drafts, or unpublished results are supplied here. The latest recovered ICC 2026 conference presentation is available as a [PDF](ran-pruning/docs/ICC-2026-presentation.pdf). See the [document library](../documents/README.md) for available supporting materials. Other files are listed only once they are accessible; unpublished manuscript results remain excluded.
