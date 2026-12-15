@@ -1,0 +1,35 @@
+\documentclass[tikz,border=0pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,font=\sffamily]
+\fill[fog] (0,0) rectangle (12,4.8);
+\foreach \x in {.45,6.65}{
+\begin{scope}[shift={(\x,1.05)},scale=.96]
+\ifdim\x pt<1pt
+\fill[white] (0,0)--(1.72,0)--(1.72,3.14)--(0,3.14)--cycle;
+\fill[amber!22] (1.72,0) rectangle (3.4,3.14);
+\fill[sea] (3.4,0) rectangle (5.12,3.14);
+\draw[navy!55,dashed] (1.72,0)--(1.72,3.14) (3.4,0)--(3.4,3.14);
+\station{2.56}{1.07}{.67}{orange}
+\draw[orange,-Stealth,thick] (2.37,2.2)--(2.07,2.61);
+\draw[orange,-Stealth,thick] (2.82,1.37)--(3.03,.62);
+\else
+\fill[white] (0,0) rectangle (2.56,3.14);
+\fill[sea] (2.56,0) rectangle (5.12,3.14);
+\draw[navy!55,dashed] (2.56,0)--(2.56,3.14);
+\draw[indigo,thick,-Stealth] (1.17,2.21)--(1.94,2.63);
+\draw[jade,thick,-Stealth] (4.02,1.78)--(3.13,.6);
+\fi
+\station{.86}{1.07}{.67}{indigo}
+\station{4.26}{1.07}{.67}{jade}
+\foreach \a/\b in {.3/.5,1.4/2.5,1.32/.7,3.89/2.48,4.86/2.59,4.52/.56,.5/2.58,3.72/.43}
+  \fill[navy!60] (\a,\b) circle(1.9pt);
+\foreach \a/\b in {2.02/2.68,3.06/.49}
+  \filldraw[draw=orange,fill=white,line width=1.3pt] (\a,\b) circle(2.9pt);
+\draw[indigo!45] (0,0) rectangle (5.12,3.14);
+\end{scope}}
+\draw[-{Stealth[length=2.5mm]},line width=1.35pt,navy] (5.62,2.55)--(6.38,2.55);
+\node[font=\fontat{12},navy] at (2.9,.52){Original cells};
+\node[font=\fontat{12},navy] at (9.1,.52){After reassociation};
+\end{tikzpicture}
+\end{document}

@@ -2,7 +2,24 @@
 
 ![Signal processing concept](../media/links.png)
 
-Selected university and research training projects, organized around executable examples and concise technical explanations. Some projects have been reconstructed from earlier materials or converted into independent educational examples; they are not represented as the full original archives.
+## Portable MATLAB examples
+
+Each folder is self-contained. In MATLAB or GNU Octave, change to the directory linked below and use the command in the second column. To check all eight projects without opening figures, run **check_portfolio** from the repository root. The test runner restores the original directory, search path and random state.
+
+| Directory | Entry point | What to inspect |
+| --- | --- | --- |
+| [RAN pruning](../research/ran-pruning/) | `run_ndi();` | Installed sites, wake-ups, service and kWh |
+| [MU-MIMO](../research/mu-mimo/) | `run_grouping(.4);` | Group size, cell activity and file throughput |
+| [MIMO link](mimo-link/) | `main` | Pilots, constellations and BER curves |
+| [Channel mobility](spatial-consistency/) | `run_mobility();` | Direct and reflected paths |
+| [Direction finding](metasurface/) | `run_directions(20,true);` | A correlation peak per pilot sequence |
+| [Rician channel](rician-estimation/) | `run_rician();` | Bias and frequency averaging |
+| [Predistortion](predistortion/) | `main` | PA spectrum and postinverse error |
+| [Wire antenna](dipole/) | `wire_current();` | Current along the conductor |
+
+The numerical checks were run with GNU Octave 9.4.0 before integration into these project folders. Interactive plots need a graphics backend. See the [validation notes](../checks/).
+
+## Original examples and companion models
 
 | Project | Entry point |
 |---|---|

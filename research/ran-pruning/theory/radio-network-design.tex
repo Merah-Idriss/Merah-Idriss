@@ -1,0 +1,258 @@
+\pdfmapfile{+symbols.map}
+% Compile twice with pdflatex. Figures are original TikZ drawings.
+\documentclass[11pt,oneside]{article}
+\usepackage[paperwidth=176mm,paperheight=244mm,top=22mm,bottom=22mm,left=19mm,right=19mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={When a radio site disappears},pdfauthor={Idriss Merah},pdfsubject={Load coupling, service constraints and energy in radio access networks}}
+\definecolor{ink}{HTML}{1B244C}
+\definecolor{blue}{HTML}{303689}
+\definecolor{teal}{HTML}{08786A}
+\definecolor{fire}{HTML}{C45215}
+\definecolor{mist}{HTML}{EAF5F2}
+\definecolor{aux}{HTML}{50607B}
+\newcommand{\sff}{\sffamily\bfseries}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\bs}{\mathcal B}
+\newcommand{\area}{\mathcal S}
+\newcommand{\av}{\mathcal A}
+\newcommand{\R}{\boldsymbol{\rho}}
+\newcommand{\smallhead}[1]{\par\medskip{\sff\color{teal}#1}\par\nobreak}
+\newcommand{\lead}[3]{\phantomsection\pdfbookmark[1]{#2}{s#1}
+{\sff\small\color{fire}#1\hspace{7pt}\rule[3pt]{18pt}{1.4pt}\hspace{7pt}#3}\par
+\vspace{2.8mm}{\sff\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3mm}}
+\newcommand{\note}[2]{\par\medskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-16pt}{\small\textsf{\textbf{\color{teal}#1}}\enspace #2}}\endgroup\par}
+\newcommand{\capline}[1]{\par{\small\sffamily\color{aux}#1\par}\medskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sff\color{blue}NETWORK DESIGN TO IMPACT}
+\fancyhead[R]{\footnotesize\sffamily\color{aux}Radio access networks}
+\fancyfoot[L]{\footnotesize\sffamily\color{aux}Idriss Merah\enspace/\enspace Wireless communications}
+\fancyfoot[R]{\small\sff\color{teal}\thepage}
+\renewcommand{\headrule}{\color{blue!28}\hrule height .5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{14pt}
+\newcommand{\mast}[3]{\begin{scope}[shift={(#1,#2)},draw=#3,line width=.9pt,fill=white]
+\draw (-.23,0)--(0,.82)--(.23,0) (-.12,.41)--(.19,.12) (.12,.41)--(-.19,.12) (-.27,0)--(.27,0);
+\filldraw[fill=#3] (0,.82) circle (.045);
+\foreach \r in {.15,.24}{\draw (0,.82)++(-40:\r) arc(-40:40:\r) (0,.82)++(140:\r) arc(140:220:\r);}
+\end{scope}}
+\newcommand{\cellscene}[1]{\begin{tikzpicture}[x=1cm,y=1cm,scale=1.02,line cap=round,line join=round]
+\ifnum#1=1
+  \fill[blue!8] (0,0) rectangle (2.1,3.05);
+  \fill[fire!9] (2.1,0) rectangle (4.2,3.05);
+  \fill[teal!9] (4.2,0) rectangle (6.3,3.05);
+  \draw[aux!60,dashed] (2.1,0)--(2.1,3.05) (4.2,0)--(4.2,3.05);
+  \mast{3.15}{1.06}{fire}
+  \draw[fire,-Stealth] (3.15,1.98)--(2.62,2.52);
+  \draw[fire,-Stealth] (3.42,1.35)--(3.83,.72);
+\else
+  \fill[blue!8] (0,0) rectangle (3.15,3.05);
+  \fill[teal!9] (3.15,0) rectangle (6.3,3.05);
+  \draw[aux!60,dashed] (3.15,0)--(3.15,3.05);
+  \draw[blue,-Stealth] (1.3,1.95)--(2.52,2.52);
+  \draw[teal,-Stealth] (4.98,1.75)--(3.87,.72);
+\fi
+\mast{1.05}{1.06}{blue}\mast{5.25}{1.06}{teal}
+\foreach \a/\b in {.4/.5,1.67/2.3,1.68/.8,4.7/2.35,5.75/2.55,5.55/.57,.66/2.35,4.55/.48}
+  \fill[aux] (\a,\b) circle(1.7pt);
+\foreach \a/\b in {2.56/2.57,3.83/.66}
+  \filldraw[draw=fire,fill=white,line width=1.2pt] (\a,\b) circle(2.6pt);
+\draw[aux!55] (0,0) rectangle (6.3,3.05);
+\end{tikzpicture}}
+\begin{document}\color{ink}
+\thispagestyle{empty}
+\pdfbookmark[0]{When a radio site disappears}{start}
+{\sff\small\color{blue}WIRELESS COMMUNICATIONS\hfill\color{teal}RESEARCH NOTES}
+\vspace{8mm}\par
+{\color{fire}\rule{15mm}{2.4pt}}\par
+{\sff\fontsize{31}{33}\selectfont When a radio site\\[2pt]disappears\par}
+\vspace{3mm}
+{\sffamily\large\color{teal}How traffic, interference and queues reshape a network\par}
+\vspace{4mm}
+{\sff Idriss Merah}\par
+{\small Orange Innovation \enspace$\cdot$\enspace L2S, CentraleSupélec, Université Paris-Saclay}\par
+\vspace{6mm}
+\cellscene{1}\hfill\cellscene{2}
+\capline{The two marked users stay where they are. Their files now compete for time at different sites.}
+A base station carries little traffic. Would anyone notice if it disappeared? The answer depends on the streets around it. A short transfer near one antenna can take a long time at the edge of another cell. While the new serving site is busy, it also interferes with users across the street.
+
+We will follow one file through that chain of events. By the end we will have two distinct decisions to make. Which sites must remain installed? Which of those sites can sleep when demand falls?
+\vfill
+{\small\color{aux}This chapter develops the theory behind joint work with Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac. The associated manuscript, \emph{A Cross-Layer RAN Pruning Methodology for Sustainability}, is under review at \emph{IEEE Transactions on Wireless Communications}. All diagrams are conceptual.\par}
+\newpage
+\lead{01}{Where do the files go?}{GEOMETRY}
+Consider a bounded region $\area$ served by a set $\Phi$ of radio sites. Keep $\bs\subseteq\Phi$ installed and let $\av\subseteq\bs$ denote the sites transmitting or ready to transmit in a given period. An idle queue does not put a site into sleep mode.
+
+A terminal at $y$ chooses its nearest available site. Write $a(y)$ for that site and $V_x(\av)$ for its cell. Ties can be settled by a fixed index. Two different deployments generally induce different partitions of the same region.
+\smallhead{Recover a spatial demand density}
+Suppose we know the offered bit rate $D_{jt}$ of each original cell $j$ in period $t$. To work with spatial aggregates, spread each total uniformly over its original footprint. The resulting density, in bits per second per square metre, is
+\[
+ d_t(y)=\sum_{j\in\Phi}\frac{D_{jt}}{|V_j(\Phi)|}\,
+                 \ind\{y\in V_j(\Phi)\}.
+\]
+This choice is a modelling assumption. Finer spatial information could replace the uniform density without changing the following argument.
+\smallhead{Change ownership and conserve demand}
+The new cell $x$ inherits exactly the share of each old cell that it covers. Integrating the density gives
+\begin{align*}
+ D_{xt}(\av)&=\int_{V_x(\av)}d_t(y)\dd y=\sum_j M_{xj}D_{jt},\\
+ M_{xj}&=\frac{|V_x(\av)\cap V_j(\Phi)|}{|V_j(\Phi)|}.
+\end{align*}
+Because the new cells partition the region, each column of $M$ sums to one. This identity provides a useful check on a discretized implementation. It also explains why deleting the old traffic record of a retired site would bias the comparison.
+
+\note{A subtle distinction}{Two new cells may receive equal volumes of traffic. One may inherit mostly users near its antenna, the other mostly users far away. The next step is to translate those bits into seconds of service.}
+\newpage
+\lead{02}{From a radio link to a service rate}{PHYSICAL LAYER}
+Fix the serving site $x=a(y)$ and a user at $y$. For $M_T$ transmit and $M_R$ receive antennas, let $H_{xy}\in\mathbb C^{M_R\times M_T}$ include path gain, shadowing and small-scale fading. A convenient normalization separates a large-scale gain $g_{xy}$ from a fading matrix $Z$,
+\[
+ H_{xy}=\sqrt{g_{xy}}Z,\qquad
+ \E\|Z\|_F^2=M_R M_T .
+\]
+The expectation matters. Forcing the same Frobenius norm on every draw would remove fluctuations in received power.
+\smallhead{Which layers can the receiver separate?}
+Write $G=H_{xy}F Q^{1/2}$ and let $g_\ell$ denote its $\ell$th column. The columns of $F$ are unit-norm beams and the diagonal powers in $Q$ sum to the transmit budget. With receiver-side channel knowledge alone, $F$ can select fixed ports. With channel knowledge at both ends, it can use right singular vectors of $H_{xy}$.
+
+Let $K_{jy}$ be the interference covariance at $y$ when site $j$ transmits, averaged over that site's scheduled user and beam. Approximate the binary activity of $j$ by its busy probability $\rho_j$. For receiver vector $w_\ell$,
+\begin{align*}
+ R_y(\R)&=\sigma^2 I+\sum_{j\in\av\setminus\{x\}}\rho_j K_{jy},\\
+ \gamma_\ell&=\frac{|w_\ell^H g_\ell|^2}
+ {\sum_{k\ne\ell}|w_\ell^H g_k|^2+w_\ell^H R_y(\R)w_\ell}.
+\end{align*}
+The first term in the denominator comes from other layers of the same transmission. The second includes noise and neighbouring cells.
+\smallhead{How fast could this user be served alone?}
+For bandwidth $W$, define the peak rate by averaging over fading,
+\[
+ C_x(y;\R)=W\,\E\!\left[\sum_{\ell=1}^{L_x}
+               \log_2(1+\gamma_\ell)\right].
+\]
+The averaging takes place after the logarithm. We still need the busy probabilities that enter $R_y$.
+\newpage
+\lead{03}{How a file keeps a cell busy}{FLOW-LEVEL MODEL}
+Suppose files arrive according to a spatial Poisson process with intensity $\lambda_t(y)$ per unit area and time. A file of size $b$ bits at $y$ requests $b/C_x(y;\R)$ seconds of the server's time. With mean file size $\bar b$ we have $d_t(y)=\lambda_t(y)\bar b$.
+
+For fixed neighbouring activity the offered work, measured in seconds requested per second available, is
+\[
+ u_x(\R)=\int_{V_x(\av)}\frac{d_t(y)}{C_x(y;\R)}\dd y .
+\]
+When demand is uniform over the cell, this is the total bit rate divided by a \emph{harmonic} mean of the local rates. The inverse appears because seconds of service add up. A slow location can occupy the transmitter for much longer than a fast one with the same file.
+\smallhead{Close the feedback loop}
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small,>=Stealth,thick]
+\foreach \x/\name/\word/\col in {0/a/{Busy fraction}/blue,4.35/b/Interference/fire,8.7/c/{Service rate}/teal}{
+\node[draw=\col,fill=\col!5,rounded corners=3pt,minimum width=30mm,minimum height=10mm,text=\col] (\name) at (\x,0){\word};}
+\draw[->,aux] (a)--(b);\draw[->,aux] (b)--(c);
+\draw[->,aux,rounded corners] (c.south)--++(0,-.8)-| (a.south);
+\node[fill=white,text=ink] at (4.35,-1.3){Work per arriving file};
+\end{tikzpicture}
+\end{center}
+In a stable, work-conserving M/G/1 queue the busy fraction equals the offered work. We therefore look for a self-consistent load vector,
+\[
+ \rho_x^\star=f_x(\R^\star), \qquad f_x(\R)=\min\{1,u_x(\R)\}.
+\]
+Start with the cells idle. Evaluate the rates at the current load, recompute the required work, then update all loads together. A relaxed update uses $\R^+=(1-\alpha)\R+\alpha f(\R)$ with $0<\alpha\leq1$.
+
+\note{Convergence and stability}{Check $\|f(\R)-\R\|_\infty$ for convergence. Separately require $u_x(\R^\star)<1$ for every cell. Clipping a computed load at one can hide an unstable queue.}
+\newpage
+\lead{04}{Which users lose service?}{QUALITY OF SERVICE}
+An imposed signal threshold and the time it takes to finish a download measure different things. A terminal may hear a strong signal but wait a long time for resources in a busy cell.
+\smallhead{Coverage concerns the radio link}
+At each location, ask whether at least one transmitted layer has an SINR above $\tau$. Spatially averaging this event over the whole region gives
+\[
+ P_{\rm cov}(t)=\frac{1}{|\area|}\int_{\area}
+ \Pr\!\left\{\max_{\ell}\gamma_\ell(y;\R^\star)\geq\tau\right\}\dd y .
+\]
+Here the probability averages the channel and, when appropriate, the random population. For a random user geometry, solve the load equilibrium conditional on each geometry before averaging. A simple mean of cell coverage fractions would grant a small cell as much weight as a large one.
+\smallhead{Completion time also depends on the queue}
+With egalitarian processor sharing, a file with isolated service time $s$ has conditional mean sojourn time $s/(1-\rho_x^\star)$ in a stable M/G/1/PS queue. Dividing the file size by that mean yields the local flow throughput
+\[
+ R_t(y)=(1-\rho^\star_{a(y)})\,C_{a(y)}(y;\R^\star).
+\]
+To see what happens near the bottom of the distribution, take a uniformly chosen location $Y$ in the region. Set
+\[
+ F_t(r)=\Pr\{R_t(Y)\leq r\}, \qquad
+ T_\delta(t)=\inf\{r:F_t(r)\geq\delta\}.
+\]
+At $\delta=0.05$, the statistic describes the lower tail of spatial service. The slowest locations can also lie inside a busy cell. The term \emph{cell edge} is shorthand for this service quantile.
+\note{Which population?}{Weighting by $d_t(y)$ answers a different question about a randomly chosen offered bit. Spatial weights protect lightly populated areas. State the sampling convention alongside the quantile.}
+\newpage
+\lead{05}{Choosing a smaller deployment}{DECOMMISSIONING}
+First keep every installed site available, so $\av=\bs$. Seek the smallest nonempty $\bs\subseteq\Phi$ satisfying, in every design period $t$,
+\[
+ P_{\rm cov}(t)\geq p_t,\qquad T_\delta(t)\geq r_t,\qquad
+ \max_{x\in\bs}u_x(\R^\star)<1 .
+\]
+The bounds can be absolute service targets or fractions of the original network's service. Each candidate changes both the cell boundaries and the interference field. Its feasibility must be evaluated afresh.
+\smallhead{Spend the search on plausible candidates}
+Choose a reference interval, for example the peak in total demand. Give each site a score $s_x$ by taking a convex combination of four indicators. These are its load, the fraction of its area below the network's edge throughput, the fraction in outage, and the distance to the nearest other site. Divide each indicator by its network maximum, assigning zero to an identically zero indicator.
+
+Let $p_x$ be the probability of retaining site $x$. To encourage protection of high scores while allowing alternatives, reward both expected retained score and Bernoulli entropy $h(p)=-p\log p-(1-p)\log(1-p)$,
+\[
+ \max_{0\leq p_x\leq1}\sum_x\{h(p_x)+\xi s_x p_x\}
+ \quad\text{subject to}\quad \sum_xp_x=\kappa|\Phi| .
+\]
+For $0<\kappa<1$ the first-order condition is
+$\log((1-p_x)/p_x)+\xi s_x+\mu=0$. Consequently
+\[
+ p_x=\frac{1}{1+\exp[-(\xi s_x+\mu)]}.
+\]
+The sum increases continuously with $\mu$, so bisection fixes the expected count. Independent draws fluctuate around it. Setting $\xi=0$ makes retention uniform.
+\note{What can be claimed?}{Keep the smallest feasible set among the candidates examined. Testing a single critical interval is a relaxation. Checking every period restores the stated time constraints, while global optimality still requires a separate argument.}
+\newpage
+\lead{06}{A site can also sleep}{OPERATION}
+Decommissioning chooses which sites will still exist next year. Sleep control chooses which of them should be available during the next interval. An installed sleeping site draws residual power and can return. A retired site has left the set of choices.
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\foreach \x/\l in {0/$t-1$,1/$t$,2/$t+1$,3/$t+2$}
+  \node[aux] at (2*\x,0){\l};
+\foreach \y/\l in {1/Available,2/Sleep allowed,3/Retired}
+  \node[anchor=east] at (-1.1,-.72*\y){\l};
+\foreach \x in {0,1,2,3}{
+  \fill[blue] (2*\x-.92,-.94) rectangle ++(1.84,.44);
+  \fill[aux!12] (2*\x-.92,-2.38) rectangle ++(1.84,.44);}
+\foreach \x/\col in {0/blue,1/teal!25,2/teal!25,3/blue}
+  \fill[\col] (2*\x-.92,-1.66) rectangle ++(1.84,.44);
+\node[teal] at (3,-1.44){sleep};
+\draw[-Stealth,fire,thick] (8,-1.44)--(7.05,-1.44);
+\node[fire,anchor=west] at (8,-1.44){wake};
+\end{tikzpicture}
+\end{center}
+\capline{The same time horizon for three possible site histories. Only the middle history incurs a wake-up transition.}
+\smallhead{A reversible load rule}
+Begin an interval with the installed set available. In ascending order of load, consider sites below $\rho_{\rm sleep}$. Tentatively withdraw one site, reassign demand and solve the new load equilibrium. Accept the change only if every remaining load is below $\rho_{\rm wake}$, where
+\[
+ 0\leq\rho_{\rm sleep}<\rho_{\rm wake}<1 .
+\]
+After an accepted withdrawal, rank the remaining sites again. Stop when no further move qualifies. This procedure uses a load screen. Evaluate radio coverage and throughput separately to see what the screen missed.
+\smallhead{Account for time spent in each state}
+For $a_{xt}=\ind\{x\in\av_t\}$ and $b_x=\ind\{x\in\bs\}$, supply power is
+\[
+ P_{xt}=a_{xt}(P_{0x}+m_x\rho_{xt}^\star)+(b_x-a_{xt})P_{{\rm sl},x}.
+\]
+Here $P_{0x}$ is the active offset, $m_x$ the load-dependent slope and $P_{{\rm sl},x}$ the sleep draw. A decommissioned site has $a_{xt}=b_x=0$.
+\newpage
+\lead{07}{What would actually be avoided?}{ENERGY AND CARBON}
+A sleeping site might spend little time awake and still require frequent restarts. Let $e_x$ be the energy of one wake-up in kWh. Count transitions using $w_{xt}=(1-a_{x,t-1})a_{xt}$, specifying the initial state or starting the count at the second period.
+
+If powers are in watts and each interval lasts $\Delta t$ hours, the energy charged to interval $t$ is
+\[
+ E_t=\frac{\Delta t}{1000}\sum_x P_{xt}+\sum_x e_x w_{xt}.
+\]
+Electricity can have a different carbon intensity in each period. With intensity $\eta_t$ in kilograms of CO$_2$ equivalent per kWh, operational emissions are $\sum_t\eta_t E_t$. An average that ignores when electricity is consumed can change the comparison.
+\smallhead{Draw the boundary before comparing designs}
+Retirement also changes the equipment that may be purchased, installed or serviced in the future. Compare two plans over the same horizon and define $B$ as their respective future non-operational emissions within a common boundary. The avoided impact of changing plans is
+\begin{align*}
+ \Delta_{\rm avoided}
+ &=\sum_t\eta_t(E_t^{\rm ref}-E_t^{\rm plan})\\
+ &\quad +B^{\rm ref}-B^{\rm plan}.
+\end{align*}
+Manufacturing that has already occurred is common to both histories. Count an avoided replacement only when that replacement belongs to the reference plan. Include any extra work needed to retire equipment on the proposed side of the comparison.
+
+\smallhead{Back to the original file}
+The two users on the first page never moved. Their files acquired different service times, which changed the neighbours' busy fractions. That is why a credible site decision begins with the spatial distribution of demand and ends with a service check at the new equilibrium.
+\vfill
+\hrule\medskip
+{\small\sffamily\color{aux}Related conference work\quad I. Merah, M. Kieffer, S.-E. Elayoubi, T. Clessienne and B. Sayrac, \emph{Towards Network Design-to-Impact: RAN Pruning for Sustainability}, IEEE ICC, Glasgow, 2026.\par}
+\end{document}

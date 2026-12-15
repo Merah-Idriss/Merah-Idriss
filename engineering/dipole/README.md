@@ -1,13 +1,32 @@
-# Thin-wire dipole | Method of moments
+# Current on a centre-fed dipole
 
-A reduced-kernel Pocklington-equation example using piecewise sinusoidal current coefficients. The wire is centrally excited; endpoint currents are zero. The plotted quantity is the normalized current distribution.
+**Sorbonne Université · Antennas and propagation**
 
-```matlab
-cd engineering/dipole
-out = dipole_mom(25,true);
-```
+![Current magnitude along the antenna and its centre feed](../../assets/antennas.svg)
 
-Inspect the matrix conditioning and test mesh convergence before using the example for quantitative antenna design. This is a pedagogical implementation, not a validated full-wave solver.
+The feed excites a current along the entire wire. The method of moments turns the integral equation into a linear system whose unknowns are the current coefficients. A uniform mesh makes the interaction between two interior elements depend only on their separation.
+
+~~~matlab
+wire_current();
+coarse = wire_current(25,100);
+fine = wire_current(25,200);
+disp(norm(coarse.current-fine.current,Inf))
+~~~
+
+[The solver](wire_current.m) uses a thin wire of length $0.47\lambda$ and radius $0.005\lambda$. For segment spacing $d$ and wavenumber $k$, it integrates a combination of shifted Green functions over each test segment,
+
+$$
+G(z+d)+G(z-d)-2\cos(kd)G(z), \qquad
+G(z)=\frac{e^{-jk\sqrt{z^2+a^2}}}{\sqrt{z^2+a^2}} .
+$$
+
+The code builds a complex symmetric Toeplitz matrix and solves for a central excitation. The plot is normalized to the feed current. This experiment evaluates the shape of the current distribution. It does not calibrate input impedance. Doubling the integration order tests quadrature accuracy at fixed mesh size.
+
+## Companion model
+
+Run **dipole_mom(25,true)** for the [original reduced-kernel example](dipole_mom.m) in metres. The new implementation isolates the quadrature order as a separate input.
+
+[All projects](../README.md)
 
 ## Original project presentation
 

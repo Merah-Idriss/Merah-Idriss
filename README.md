@@ -1,54 +1,61 @@
-<div align="center">
+![Idriss Merah • Sustainable 6G networks • PHY–MAC modeling, MU-MIMO and RAN design](assets/profile.png)
 
-<img src="media/profile.png" alt="Idriss Merah — wireless communications research" width="100%">
+[**Research CV**](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [Conference talks](research/) &nbsp; · &nbsp; [Run the code](engineering/)
 
-# Idriss MERAH
+I’m **Idriss Merah**, a PhD candidate at **Orange Innovation** and **L2S, CentraleSupélec, Université Paris-Saclay**. I study how many radio sites and antennas a network needs to give people reliable service as traffic changes.
 
-**Wireless Communications · Signal Processing · PHY–MAC Optimization**
-
-PhD research at Orange and CentraleSupélec / Laboratoire des Signaux et Systèmes (L2S)
-
-[ORCID](https://orcid.org/0009-0009-4468-1497) · [Research](#research) · [Engineering](#engineering) · [Teaching & educational writing](#teaching--educational-writing)
-
-</div>
-
-I am an electronics engineer working at the interface of physical-layer signal processing, stochastic network models and resource allocation. My research connects channel and scheduling decisions to flow-level quality of service and the energy footprint of radio access networks.
+A question I keep coming back to is what happens to a download when the nearest base station disappears. The next site takes over the file. It may now stay busy longer, creating interference for users in another cell. I build MATLAB models that follow that chain from the radio link to the time it takes to finish a transfer.
 
 ## Research
 
-| Project | Focus | Explore |
-|:--|:--|:--|
-| <img src="media/pruning.png" width="220" alt="RAN planning illustration"> | **Network Design-to-Impact** — traffic-aware infrastructure pruning, coverage and flow throughput. IEEE ICC 2026. | [Project](research/ran-pruning/) · [Theory notes](research/ran-pruning/theory.md) |
-| <img src="media/mimo.png" width="220" alt="Multi-user MIMO illustration"> | **Unified PHY–MAC MU-MIMO** — spatial multiplexing, channel correlation, queue stability and energy efficiency. IEEE GLOBECOM 2026. | [Project](research/mu-mimo/) |
-| <img src="media/split.png" width="220" alt="Inter-cell file assistance illustration"> | **Split to Assist** — resource sharing and file completion in multicell networks. Research in progress. | [Project](research/split-to-assist/) |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="research/ran-pruning/"><img src="assets/ran.png" alt="The two marked users switch to neighbouring cells after the middle site closes"></a>
+<br><br>
+<strong>Which sites can we decommission?</strong>
+<br><sub>IEEE ICC 2026 &nbsp;·&nbsp; Glasgow</sub>
+<p>Compare permanent site removal with sleep mode. Follow the same traffic through both decisions and check coverage, cell-edge throughput and energy use.</p>
+<a href="research/ran-pruning/"><strong>Simulator</strong></a> · <a href="research/ran-pruning/theory/radio-network-design.pdf">Book chapter</a> · <a href="research/ran-pruning/docs/ICC-2026-presentation.pdf">Slides</a>
+</td>
+<td width="50%" valign="top">
+<a href="research/mu-mimo/"><img src="assets/queues.svg" alt="Two of three active transfers share a radio block"></a>
+<br><br>
+<strong>Which users should share a beamforming array?</strong>
+<br><sub>IEEE GLOBECOM 2026 &nbsp;·&nbsp; Macao</sub>
+<p>Change the MU-MIMO grouping threshold. Trace its effect on spatial interference, the number of transfers in progress and the power drawn by the array.</p>
+<a href="research/mu-mimo/"><strong>MATLAB model</strong></a> · <a href="research/mu-mimo/src/queue/">Queue solver</a> · <a href="research/mu-mimo/docs/GLOBECOM-2026.pdf">Slides</a>
+</td>
+</tr>
+</table>
 
-[Publications and conference presentations](research/README.md) · [Document library](documents/README.md)
+**[Split to Assist](research/split-to-assist/)** · If two transmission points share a file, completion depends on the slower part. This [small example](research/split-to-assist/split_demo.m) explores how to choose the split. The associated paper is under review.
+
+[Publications and conference presentations](research/) · [Document library](documents/)
 
 ## Engineering
 
-| Project | Methods |
-|:--|:--|
-| [MIMO wireless link](engineering/mimo-link/) | QAM, RRC pulse shaping, Rayleigh/Rician channels, Alamouti, ZF and MMSE |
-| [RF digital predistortion](engineering/predistortion/) | Memory polynomials, indirect learning, regularized least squares |
-| [Spatially consistent channel modeling](engineering/spatial-consistency/) | Doppler, spatial correlation and sum-of-sinusoids models |
-| [Frequency-coded metasurface localization](engineering/metasurface/) | Array response, frequency diversity and matched-field search |
-| [Thin-wire antenna modeling](engineering/dipole/) | Method of moments, electromagnetic integral equations |
-| [Rician K-factor estimation](engineering/rician-estimation/) | Statistical estimation and finite-sample bias |
-| [Blind speech separation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2) | Multichannel signal processing with a UMA-16 microphone array |
+[![MIMO wireless communications, from pulse-shaped samples to the receiver](engineering/mimo-link/figures/cover.png)](engineering/mimo-link/)
+
+**[MIMO wireless communications](engineering/mimo-link/)** · Two antennas can send a space–time coded symbol pair or carry independent streams. I compare Alamouti coding, ZF and MMSE at equal payload rates, with the same pilots, pulse shaping and channel estimation. [Receiver model](engineering/mimo-link/docs/MODEL.md) · [BER curves](engineering/mimo-link/figures/ber_comparison.png)
+
+| Project | Question behind the code |
+| --- | --- |
+| [5G channel mobility](engineering/spatial-consistency/) | How do delays, arrival angles and Doppler evolve together as a terminal moves? |
+| [Frequency-diverse direction finding](engineering/metasurface/) | Can one aperture distinguish multiple sources using their frequency signatures? |
+| [Rician K-factor estimation](engineering/rician-estimation/) | How much does estimating diffuse power bias the result in a reverberation chamber? |
+| [Digital predistortion](engineering/predistortion/) | What does a low magnitude error conceal about phase distortion at the amplifier output? |
+| [Wire antennas](engineering/dipole/) | How does current vary along a centre-fed dipole? |
+| [Blind speech separation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2) | How can adaptive whitening help separate concurrent speakers on a microphone array? |
 
 ## Teaching & educational writing
 
-<img src="media/teaching.png" width="100%" alt="Digital communications teaching illustration">
+At **CentraleSupélec**, I give lectures and lead tutorials and practical labs in *Digital Communications* and *From Information Theory to IoT Networks*. Topics range from QAM and OFDM receivers to LoRa link budgets and ALOHA access.
 
-Teaching activities at CentraleSupélec include digital communications and IoT network modeling.
-
-- [Digital communications](teaching/digital-communications/): French and English tutorial slides, detailed corrections, OFDM instructor guide and MATLAB exercises.
-- [LoRa / IoT](teaching/lora/): link budget, airtime and ALOHA.
-- [La corde vibrante](teaching/physics/): my French-language physics book for engineering preparatory students, written during my studies at ENP Algiers.
+[Digital communications tutorials](teaching/digital-communications/) · [LoRa workbook](teaching/lora/) · [La corde vibrante, my physics book](teaching/physics/)
 
 ## Reproducibility and scope
 
-The repository is a curated technical portfolio, not an operator production-code release. Examples use synthetic inputs. Research scripts, reconstructed components and pedagogical examples are identified in the project documentation. No confidential operator traffic datasets or unpublished manuscript results are included. Original conference papers should be cited through their official proceedings when available. Redistribution of institutional materials and co-authored work remains subject to their respective rights.
+Eight [portable examples](engineering/) use synthetic inputs. Run **check_portfolio** from the repository root to exercise them without opening figures. [Validation notes](checks/) cover the test environments and the separate MATLAB research drivers. Conference materials retain their original attribution.
 
-Start with a project README and its minimal example. See [validation notes](checks/README.md) for what has and has not been tested.
-
+[Education and experience](CV.md) &nbsp; · &nbsp; [Publications and presentations](research/) &nbsp; · &nbsp; [ESP32 robot](remote%20controlled%20robot%20using%20ESP32%20and%20Dabble)

@@ -1,15 +1,31 @@
-# Frequency-coded metasurface localization
+# Direction finding with a frequency-diverse aperture
 
-![Field-model illustration](../../media/fields.png)
+**Institut Langevin · Array signal processing**
 
-An analytical teaching example motivated by frequency-diverse aperture research at Institut Langevin. Multiple resonances encode direction in a complex frequency response. Normalized dictionary correlation estimates a direction on a grid.
+![Matched frequency signatures for three on-grid emitters](../../assets/direction-finding.svg)
 
-```matlab
-cd engineering/metasurface
-out = localize(true);
-```
+A frequency-diverse aperture produces different patterns as the frequency changes. At a fixed angle the receiver sees a signature across frequency. Comparing this signature with a dictionary lets us infer the arrival direction.
 
-This is a synthetic surrogate, not a reproduction of the full-wave CST geometry, calibrated measurement dictionary or original experimental results.
+~~~matlab
+d = run_directions(20,true);
+disp([d.truth; d.estimate])
+~~~
+
+The [example](run_directions.m) synthesizes a dictionary for a frequency-dependent aperture. It replaces the full-wave field patterns used in the original project. Three sources send distinct pilot sequences. With rows of $S$ containing the pilot sequences and columns of $A$ the corresponding complex channel responses, the observation is $Y=AS+N$.
+
+[The receiver](match_directions.m) first solves a least-squares problem for $A$, then normalizes each fitted column separately. For a fitted response $a$ and dictionary entry $d_\theta$ the score is
+
+$$
+s(\theta)=\frac{|d_\theta^H a|}{\|d_\theta\|_2\|a\|_2}.
+$$
+
+The peak is insensitive to an unknown complex gain. The example assumes linearly independent pilots and angles on the search grid. It demonstrates the matching algorithm without using measured antenna files.
+
+## Companion model
+
+The [single-source model](localize.m) uses a resonant aperture. Run **localize(true)** to compare it with the three-pilot example above.
+
+[All projects](../README.md)
 
 ## Research poster
 
