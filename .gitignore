@@ -1,0 +1,31 @@
+# MATLAB working copies and locally generated outputs
+*.asv
+*.m~
+*.fig
+*.mat
+**/results/
+**/cache/
+**/slprj/
+# Local data and credentials
+*.csv
+*.xlsx
+*.parquet
+*.wav
+*.zip
+*.env
+.env.*
+*.pem
+*.key
+# Build products
+**/__pycache__/
+*.pyc
+*.aux
+*.log
+*.toc
+*.nav
+*.snm
+*.vrb
+*.fls
+*.fdb_latexmk
+*.out
+.DS_Store
