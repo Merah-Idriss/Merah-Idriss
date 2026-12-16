@@ -6,13 +6,35 @@ Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Bern
 
 [Paper](docs/GLOBECOM-2026-paper.pdf) · [Code](run_grouping.m) · [Slides](docs/GLOBECOM-2026.pdf) · [Poster](docs/GLOBECOM-2026-poster.pdf) · [All PhD research](../)
 
-<img src="../../assets/queues.svg" width="760" alt="Three files are active. Two compatible users share this resource block.">
+![File arrivals and completions connect the queue states. The rank distribution determines the service rate.](../../assets/illustrations/rendered/mu.png)
 
 A base station has three transfers in progress. Two users have nearly orthogonal channels and can share a resource block. If one finishes, the next pair might be harder to separate. A model that fixes the number of simultaneous beams misses that change.
 
 In Figure 5 of the [accepted manuscript](docs/GLOBECOM-2026-paper.pdf), the best tested combination is a 16 × 8 array with a grouping threshold of 0.4, reaching approximately 4.62 Mbit/J. The two-cell example below isolates the feedback between grouping, service rates and queue occupancy.
 
 [Network experiments](experiments/) · [Source code](src/) · [Analytical checks](tests/test_metrics.m) · [BibTeX](../publications.bib)
+
+## From a random group size to a busy probability
+
+The array can serve several users while more files wait. For backlog $n$, let $p_{i,n}$ denote the probability of scheduling $i$ streams and let $\gamma_{u,i}$ denote a representative stream SINR at location $u$. The [state-rate calculation](src/phy/compute_Cn_matrix_for_cell.m) weights each possible rank by its stream count and averages over channel draws.
+
+$$
+C_{u,n}=B\sum_i i\,p_{i,n}\,\mathbb E[\log_2(1+\gamma_{u,i})],
+\qquad
+\overline C_n=\left(\frac1{|\mathcal U|}\sum_{u\in\mathcal U}\frac1{C_{u,n}}\right)^{-1}.
+$$
+
+The harmonic mean accounts for the time it takes to serve equal amounts of data at different rates. With arrivals at rate $\lambda$ and mean file size $\overline F$, the service rate in state $n$ is $\mu_n=\overline C_n/\overline F$. Local balance gives
+
+$$
+a_0=1,\quad a_n=\prod_{k=1}^n\frac{\lambda\overline F}{\overline C_k},
+\qquad \pi_n=a_n\pi_0,\quad
+\pi_0=\left(\sum_{n\ge0}a_n\right)^{-1}.
+$$
+
+The [queue calculation](restored/queue/queue_metrics_from_Cbar.m) holds service constant beyond the final tabulated state $N$. The remaining mass before normalization is $a_N r/(1-r)$ for $r=\lambda\overline F/\overline C_N<1$. A larger tail ratio signals instability. The [fixed point](src/queue/SolveActivityFixedPointPerReal.m) returns $\Theta=1-\pi_0$ to neighboring cells as an interference weight.
+
+For example, three active transfers can support a two-stream transmission. There are still three files in the queue until one finishes. The two counts play different roles in the equations.
 
 ## Change the grouping threshold
 
@@ -83,3 +105,5 @@ The network generator uses `poissrnd` from Statistics and Machine Learning Toolb
 The public code includes reconstructed routines. Site placement enforces a minimum spacing, and the rank model uses an approximate admission probability. Some historical plotting scripts apply display scaling. Use the underlying numerical metrics when comparing designs. The small checks validate special cases and the two-cell workflow. They do not establish numerical reproduction of the conference experiments.
 
 [PhD thesis research](../) · [Profile](../../README.md)
+
+[TikZ source](../../assets/illustrations/drawings/mu.tex) · [Illustrations](../../assets/illustrations/) · [Portfolio](../../)

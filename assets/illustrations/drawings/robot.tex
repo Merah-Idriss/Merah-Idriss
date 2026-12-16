@@ -1,0 +1,14 @@
+\begin{tikzpicture}
+\palette{sea}{lake}
+\wide
+\node[box=a,minimum width=3.22cm] (bt) at (2.24,4.19){Dabble gamepad\\Start};
+\node[box=a,minimum width=3.22cm] (range) at (2.24,2.7){Ultrasonic ranging\\Select};
+\node[box=a,minimum width=3.22cm] (line) at (2.24,1.21){Two line sensors\\Triangle};
+\node[box=b,minimum height=1.55cm] (s) at (6.44,2.7){ESP32\\Mode selector};
+\draw[arr] (bt.east)--(s.north west);\draw[arr] (range)--(s);\draw[arr] (line.east)--(s.south west);
+\draw[arr] (s)--(9.34,2.7) node[midway,above,sm]{PWM};
+\filldraw[draw=b,fill=b!7,rounded corners=5pt] (9.44,1.31)rectangle(13.45,4.09);
+\foreach \y/\t in {1.31/R,4.09/L}{\filldraw[fill=ink,rounded corners=2pt] (10.7,\y-.26)rectangle(12.19,\y+.26);\draw[arr,b] (12.39,\y)--(14.68,\y) node[right]{$v_\t$};}
+\draw[slate,dashed] (11.45,1.62)--(11.45,3.77);
+\draw[arr,a] (11.45,2.7)--(15,2.7) node[right]{$v$};
+\end{tikzpicture}

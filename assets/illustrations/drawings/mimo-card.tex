@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\palette{lake}{sun}
+\card
+\foreach \yy/\k in {2.86/1,.94/2}{\txrx{1.28}{\yy}{a}\txrx{6.72}{\yy}{b}
+\node[anchor=east,lbl,a] at (.97,\yy){$x_\k$};
+\node[anchor=west,lbl,b] at (7.03,\yy){$y_\k$};}
+\draw[arr,a] (1.68,2.86)--(6.32,2.86) node[midway,above]{$h_{11}$};
+\draw[arr,b] (1.68,.94)--(6.32,.94) node[midway,below]{$h_{22}$};
+\draw[arr,a] (1.68,2.77)--(6.32,1.03) node[pos=.25,below]{$h_{21}$};
+\draw[arr,b,preaction={draw=ice,line width=3.7pt}] (1.68,1.03)--(6.32,2.77) node[pos=.74,below]{$h_{12}$};
+\end{tikzpicture}

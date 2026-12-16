@@ -6,7 +6,7 @@ At Orange, I studied how nearby users share propagation paths. At École Nationa
 
 <table>
 <tr>
-<td width="37%" valign="middle"><a href="spatial-consistency/"><img width="100%" src="../assets/channel-mobility.svg" alt="The direct path and a reflection change as the receiver moves past a base station."></a></td>
+<td width="37%" valign="middle"><a href="spatial-consistency/"><img width="100%" src="../assets/illustrations/rendered/mobility-card.png" alt="The direct path and a reflection change as the receiver moves past a base station."></a></td>
 <td width="63%" valign="middle">
 <sub>Orange Innovation · Sorbonne Université &nbsp;·&nbsp; 2024</sub><br>
 <a href="spatial-consistency/"><strong>5G Channels, Spatial Consistency and Mobility</strong></a>
@@ -15,7 +15,7 @@ At Orange, I studied how nearby users share propagation paths. At École Nationa
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="blind-speech-separation/"><img width="100%" src="../assets/speech-separation.svg" alt="Seven microphones feed an adaptive whitening filter and online IVA to estimate three voices."></a></td>
+<td width="37%" valign="middle"><a href="blind-speech-separation/"><img width="100%" src="../assets/illustrations/rendered/bss-card.png" alt="Seven microphones feed an adaptive whitening filter and online IVA to estimate three voices."></a></td>
 <td width="63%" valign="middle">
 <sub>École Nationale Polytechnique · Algiers &nbsp;·&nbsp; 2023</sub><br>
 <a href="blind-speech-separation/"><strong>Blind Speech Separation (BSS)</strong></a>
@@ -24,7 +24,7 @@ At Orange, I studied how nearby users share propagation paths. At École Nationa
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="langevin/"><img width="100%" src="../assets/langevin.svg" alt="A single port feeds sixteen resonators. The correlation with the simulated field peaks at 50 degrees."></a></td>
+<td width="37%" valign="middle"><a href="langevin/"><img width="100%" src="../assets/illustrations/rendered/langevin-card.png" alt="A single port feeds sixteen resonators. The correlation with the simulated field peaks at 50 degrees."></a></td>
 <td width="63%" valign="middle">
 <sub>Institut Langevin · Sorbonne Université &nbsp;·&nbsp; 2023–2024</sub><br>
 <a href="langevin/"><strong>Angular Localization with a Metamaterial Antenna</strong></a>
@@ -33,6 +33,16 @@ At Orange, I studied how nearby users share propagation paths. At École Nationa
 </td>
 </tr>
 </table>
+
+## Three uses of a channel matrix
+
+A linear observation model helps distinguish the three problems. For a snapshot with signal vector $\mathbf s$ and noise $\mathbf n$,
+
+$$
+\mathbf y=H\mathbf s+\mathbf n.
+$$
+
+The 5G simulator **generates** $H$ as a receiver moves. Blind speech separation **estimates the sources** from mixed microphone signals. At Institut Langevin, a known pilot sequence helps **estimate a direction** by matching the frequency response to a dictionary.
 
 ## Run an experiment
 

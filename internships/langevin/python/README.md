@@ -16,6 +16,18 @@ python -m unittest -v
 
 [The tests](test_fields.py) check all nine RMSE values, the two bundled grids, a small complex-field round trip and rejection of truncated or inconsistent input.
 
+## How to read the plotted errors
+
+![The single-source dictionary match and SNR sweep from the reference run.](../docs/angle-estimation.svg)
+
+At each SNR $\gamma$, the simulator uses $N=1000$ trials and a true polar angle of $60^\circ$. The raw point is
+
+$$
+e(\gamma)=\sqrt{\frac{1}{N}\sum_{n=1}^{N}(\widehat\theta_n(\gamma)-60^\circ)^2}.
+$$
+
+The smooth curve averages the neighboring RMSE values after the square root. At 0 dB it uses the five grid points from −10 through 10 dB, so its value is different from the raw error at 0 dB.
+
 ## Convert another field export
 
 [The converter](prepare_fields.py) keeps both spherical components and selects azimuths without rounding. For the original internship inputs, use the commands below with your own paths. The outputs must be new files.

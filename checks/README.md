@@ -27,7 +27,7 @@ The [Python tests](../internships/langevin/python/) also checked field conversio
 
 The 50 m channel track, the nine-segment version and the five-position frequency grid also ran. The [25 m route](../internships/spatial-consistency/matlab/run_track_study.m) used 600 tones per snapshot. A separate small test checks the covariance against an explicit time and frequency average. The speech tests used synthetic mixtures and included the BSS Eval wrapper and [controlled comparison](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/matlab/test_comparison.m) with nonconsecutive microphones. Live UMA-16 acquisition, native MATLAB and the original system-level and speech experiments remain unverified.
 
-## Eight portable projects
+## Ten portable projects
 
 With the repository root as the current directory in MATLAB or GNU Octave, run
 
@@ -35,7 +35,9 @@ With the repository root as the current directory in MATLAB or GNU Octave, run
 check_portfolio
 ~~~
 
-[The runner](../check_portfolio.m) checks the NDI synthetic model, a two-cell MU-MIMO network, the end-to-end MIMO link, digital predistortion, Rician K estimates, antenna currents, Doppler and direction finding. It restores the original working directory, path and random state. The portable examples passed in GNU Octave 9.4.0 before integration into this folder layout. The integrated version has been checked for file paths and dependencies. A native MATLAB run remains unverified.
+[The runner](../check_portfolio.m) checks the NDI synthetic model, a two-cell MU-MIMO network, the six-session wireless chain, LS-ESPRIT, the MIMO link, digital predistortion, Rician K estimates, antenna currents, Doppler and direction finding. It restores the original working directory, path and random state. The integrated suite passed in GNU Octave 9.4.0, including the waveform comparison across projects. A native MATLAB run remains unverified.
+
+The [wireless chain](../engineering/wireless-chain/test_sessions.m) checks pulse timing, analytic QPSK error probability, channel power and recovery of a delayed frame. [The integration check](../engineering/wireless-chain/test_extensions.m) compares its samples with the ESPRIT and MIMO transmitters. [The ESPRIT tests](../engineering/esprit/run_tests.m) cover array geometry, waveform propagation, noiseless angle recovery, invalid inputs, reproducibility and CSV export. Session 6 uses simulated IQ or a supplied recording. The tests do not require a radio.
 
 ## Python RAN model
 

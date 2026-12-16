@@ -6,7 +6,7 @@ Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Berna Sayrac and Thierry Cl
 
 [Preprint](docs/ICC-2027-preprint.pdf) · [Code](run_split_network.m) · [Slides](docs/ICC-2027-presentation.pdf) · [Poster](docs/ICC-2027-poster.pdf) · [All PhD research](../)
 
-<img src="../../assets/split-to-assist.svg" width="760" alt="The base station sends 65% and the inter-cell transmission point sends 35% of one file to the same phone.">
+![Two parts of one request complete at different times. The user waits for the slower part.](../../assets/illustrations/rendered/split.png)
 
 A user near a cell boundary can receive one part of a file from its base station and the rest from a nearby inter-cell transmission/reception point (I-TRP). The phone needs both parts. Sending too much over either path can leave the other path idle while the download is still in progress.
 
@@ -21,6 +21,29 @@ T_{\mathrm{file}}=\max\{T_{\mathrm{BS}},T_{\mathrm{I\text{-}TRP}}\}.
 $$
 
 The two queues see related arrivals. Conditioning interference on the serving transmitter being busy changes the predicted link rates. Those rates change queue lengths and activity, so the simulator solves the coupled system again for each candidate split.
+
+### Why the slower branch sets the file rate
+
+Hold the two positive branch rates $R_b$ and $R_a$ fixed for one transfer. With a fraction $\beta$ on the base station, the branches run concurrently. Dividing the file size by the longer branch time gives, for $0<\beta<1$,
+
+$$
+T(\beta)=F\max\!\left(\frac{\beta}{R_b},\frac{1-\beta}{R_a}\right),
+\qquad
+R_{\rm file}(\beta)=\min\!\left(\frac{R_b}{\beta},\frac{R_a}{1-\beta}\right).
+$$
+
+Both branches finish together at $\beta^\star=R_b/(R_b+R_a)$. Rates of 13 and 7 Mbit/s would therefore give a 65/35 split. This is a fixed-rate illustration. In the network, changing $\beta$ also changes the rates, so the simulator reevaluates each split.
+
+### How shared arrivals affect interference
+
+Let $B_b$ and $B_a$ denote the two busy events, with probabilities $r>0$ and $q$. The common request stream can make them dependent. The overlap cannot exceed either marginal, which yields
+
+$$
+\Pr(B_a\mid B_b)=\frac{\Pr(B_a\cap B_b)}{r}
+\le \min(1,q/r).
+$$
+
+[conditionalActivity.m](conditionalActivity.m) distinguishes this busy-event bound from the independent approximation $q$ and the always-on value $1$. Conditioning on service to a particular user requires another approximation. [fileRateMetrics.m](fileRateMetrics.m) handles an inactive branch separately at $\beta=0$ or $1$.
 
 ## Run in MATLAB or GNU Octave
 
@@ -64,3 +87,5 @@ Check `converged` and `feasible` for every configuration before interpreting the
 The [driver](run_split_network.m) creates its own temporary directory for channel samples and per-job results, then removes it when the run finishes. The public code uses half-plane clipping for the Voronoi geometry. It includes the numerical routines and component tests from the research simulator. Archived simulation outputs and figure-editing scripts are excluded.
 
 [Simulation settings](split_config.m) · [Tests](test_split.m) · [BibTeX](../publications.bib) · [Profile](../../README.md)
+
+[TikZ source](../../assets/illustrations/drawings/split.tex) · [Illustrations](../../assets/illustrations/) · [Portfolio](../../)

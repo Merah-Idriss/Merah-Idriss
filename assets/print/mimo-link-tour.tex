@@ -1,0 +1,59 @@
+\front{MIMO wireless\\communications\\processing}{Should two antennas protect a symbol pair or carry independent streams?}{Digital communications}
+\picturepage{TWO TRANSMIT ANTENNAS}{02}{Both strategies carry eight bits in two slots}{Each row represents one slot. The two columns drive separate transmit antennas.}
+\begin{tikzpicture}
+\pagehead{PILOT ESTIMATION}{03}{The receiver must identify two channel columns}
+\node[body] at (1.03,8.67){Ten pilot slots precede 96 payload slots. The two pilot columns are independent.
+\formula{Y_p=P H^\top+N_p.}
+Least squares solves both receive channels at once.
+\formula{\widehat H^\top=P^\dagger Y_p}
+Rows index time, so $H$ enters with an ordinary transpose.};
+\foreach \j in {0,...,9}{\fill[lake] (11.82+.87*\j,7.48)rectangle++(.8,.57);\ifodd\j\fill[sun] (11.82+.87*\j,6.65)rectangle++(.8,.57);\else\fill[sea] (11.82+.87*\j,6.65)rectangle++(.8,.57);\fi}
+\node[font=\large] at (16.1,8.73){Two independent pilot sequences};
+\node[align=center] at (16.15,5.83){Illustrative sign pattern over ten slots};
+\draw[ax] (16.15,5.39)--(16.15,4.59);
+\node[font=\Large] at (16.15,3.47){$\displaystyle\widehat H=\begin{bmatrix}\widehat h_{11}&\widehat h_{12}\\[3pt]\widehat h_{21}&\widehat h_{22}\end{bmatrix}$};
+\footline{The same pilot estimate feeds both spatial detectors. Compare the estimated and true matrices in \texttt{inspect\_frame(false)}.}
+\end{tikzpicture}
+\begin{tikzpicture}
+\pagehead{ALAMOUTI COMBINING}{04}{The second slot cancels cross-symbol interference}
+\node[body] at (1.03,8.67){For one receive antenna, stack the first observation with the conjugate of the second. The effective channel is
+\formula{G=\frac{1}{\sqrt2}\begin{bmatrix}h_1&h_2\\ h_2^*&-h_1^*\end{bmatrix}.}
+The channel stays fixed over the two slots. Combining the observations removes the other symbol and adds the available channel power.};
+\node[font=\Large] at (16.24,8.06){$\displaystyle G^HG=\frac{|h_1|^2+|h_2|^2}{2}\,I_2$};
+\draw[ax] (12.37,3.03)--(20.3,3.03);
+\draw[ax] (16,2.36)--(16,6.99);
+\draw[->,>=Latex,lake,curve] (16,3.03)--(19.05,4.86) node[right]{$g_1$};
+\draw[->,>=Latex,sea,curve] (16,3.03)--(14.17,6.08) node[left]{$g_2$};
+\draw[ink] (16.4,3.27)--(16.16,3.67)--(15.76,3.43);
+\node[slate] at (16.24,2.03){Orthogonal columns, shown schematically};
+\footline{For multiple receive antennas, sum the combining terms and the channel powers over all receive branches.}
+\end{tikzpicture}
+\begin{tikzpicture}
+\pagehead{SPATIAL MULTIPLEXING}{05}{A weak spatial mode amplifies noise}
+\node[body] at (1.03,8.67){With $A=\widehat H/\sqrt2$, zero forcing applies $A^\dagger$ to each received vector. The MMSE filter uses
+\formula{W=(A^H A+N_0I)^{-1}A^H.}
+For a singular value $\sigma$, the filter weight changes from $1/\sigma$ to $\sigma/(\sigma^2+N_0)$. Before slicing, the implementation corrects each stream's diagonal gain.};
+\draw[ax](12.32,2.86)--(21.2,2.86)node[below left]{$\sigma$};\draw[ax](12.32,2.86)--(12.32,8.44);
+\foreach \x in {0.5,1,1.5,2}\node[below] at (12.32+4*\x,2.76){$\x$};
+\foreach \y in {1,2,3,4,5}\node[left] at (12.19,2.86+\y){$\y$};
+\draw[sun,curve] plot[domain=.20:2,samples=80] ({12.32+4*\x},{2.86+1/\x});
+\draw[sea,curve] plot[domain=0:2,samples=80] ({12.32+4*\x},{2.86+\x/(\x*\x+.1)});
+\node[font=\large] at (16.72,8.7){Filter weight at $N_0=0.1$};
+\node[sun] at (14.33,6.49){ZF};
+\node[sea] at (16.28,4.79){MMSE};
+\footline{The weaker the spatial separation between streams, the more sensitive zero forcing becomes to noise.}
+\end{tikzpicture}
+\begin{tikzpicture}
+\pagehead{MONTE CARLO RESULTS}{06}{At 15 dB the coded pair has fewer bit errors}
+\node[anchor=west,font=\large] at (1,8.76){Bit error rate in percent at four payload bits per slot. Each point uses 4,608,000 bits.};
+\foreach \x/\titletext in {5/Rayleigh,15.46/Rician}{
+\node[font=\large\bfseries] at (\x+1.21,7.72){\titletext};
+}
+\foreach \x/\a/\b/\c in {4.16/0.439/3.455/2.355,14.57/0.143/7.729/4.425}{
+\barrow{\x}{6.4}{Alamouti}{.7*\a}{sea}
+\barrow{\x}{5.05}{ZF}{.7*\b}{sun}
+\barrow{\x}{3.7}{MMSE}{.7*\c}{lake}
+\foreach \y/\p in {6.4/\a,5.05/\b,3.7/\c}\node[anchor=west] at (\x+.54+.7*\p,\y){$\p$};}
+\node[anchor=west,font=\large] at (1,2.25){A rank-one direct path helps diversity but makes two simultaneous streams harder to separate.};
+\footline{The Rician model uses $K=6$ dB. The comparison uses 12,000 independent frames for each channel model.}
+\end{tikzpicture}

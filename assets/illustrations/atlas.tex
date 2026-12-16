@@ -1,0 +1,79 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{calc,arrows.meta,positioning,backgrounds,decorations.pathreplacing,patterns}
+\definecolor{ink}{HTML}{142D4B}
+\definecolor{slate}{HTML}{47627D}
+\definecolor{mist}{HTML}{C4D5E2}
+\definecolor{sea}{HTML}{007F79}
+\definecolor{lake}{HTML}{2055AA}
+\definecolor{sun}{HTML}{C55214}
+\definecolor{plum}{HTML}{7149A6}
+\definecolor{rose}{HTML}{AF3454}
+\definecolor{sky}{HTML}{0083B1}
+\definecolor{ice}{HTML}{F7FAFC}
+\definecolor{mint}{HTML}{55EDD0}
+\newcommand{\palette}[2]{\colorlet{a}{#1}\colorlet{b}{#2}}
+\tikzset{
+  every picture/.style={line cap=round,line join=round,draw=ink,text=ink,
+    line width=.78pt,font=\sffamily,>={Latex[length=2.2mm,width=1.6mm]}},
+  every node/.style={inner sep=2pt,align=center},
+  lbl/.style={font=\sffamily\bfseries\small},
+  sm/.style={font=\sffamily\small},
+  tinylabel/.style={font=\footnotesize\sffamily},
+  ax/.style={->,slate,line width=.6pt},
+  arr/.style={->,line width=1.05pt},ray/.style={line width=1.45pt},
+  box/.style={rounded corners=1.5pt,draw=#1,fill=#1!6,minimum width=2.5cm,minimum height=1.08cm,font=\sffamily\small,text=ink},
+  box/.default=a, dot/.style={circle,fill=#1,inner sep=1.9pt},dot/.default=ink
+}
+\newcommand{\canvas}[2]{\fill[ice] (0,0) rectangle (#1,#2);}
+\newcommand{\card}{\canvas{8}{3.8}}
+\newcommand{\wide}{\canvas{16}{5.4}}
+\newcommand{\mast}[3]{\begin{scope}[shift={(#1,#2)},draw=#3]
+ \draw[very thick] (-.39,0)--(0,1.08)--(.39,0) (-.48,0)--(.48,0)
+ (-.29,.24)--(.2,.52)--(-.15,.66)--(.09,.82) (.29,.24)--(-.2,.52);
+ \fill[#3] (0,1.1) circle(.075);
+ \foreach \r in {.20,.36,.52}{\draw[line width=1pt] (1.1*0,1.1) ++(-45:\r) arc(-45:45:\r) (0,1.1) ++(135:\r) arc (135:225:\r);}
+\end{scope}}
+\newcommand{\phone}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw[draw=#3,fill=white,rounded corners=1.4pt,line width=1.1pt] (-.21,-.37) rectangle (.21,.37);
+\draw[draw=#3] (-.06,-.29)--(.06,-.29) (-.06,.29)--(.06,.29);
+\foreach \x [count=\k] in {-.11,0,.11}{\fill[#3] (\x-.029,-.12) rectangle (\x+.029,.085*\k-.12);}
+\end{scope}}
+\newcommand{\panel}[3]{\begin{scope}[shift={(#1,#2)},yslant=.22]
+\filldraw[fill=#3!10,draw=#3,rounded corners=1pt] (-.62,-.91) rectangle (.62,.91);
+\foreach \i in {-1,0,1}{\foreach \j in {-2,-1,0,1,2}{
+\filldraw[fill=white,draw=#3,line width=.54pt] (.36*\i-.125,.34*\j-.11) rectangle ++(.25,.22);
+\fill[#3] (.36*\i,.34*\j) circle(.036);}}
+\end{scope}}
+\newcommand{\coil}[3]{\begin{scope}[shift={(#1,#2)}]
+\foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+\begin{scope}[shift={(.48*\i,.48*\j)},rotate={90*(\i+\j)}]
+\draw[draw=#3,line width=1.05pt] (-.055,.18)--(-.18,.18)--(-.18,-.18)--(.18,-.18)--(.18,.18)--(.055,.18);
+\draw[draw=#3,line width=.65pt] (-.04,-.085)--(-.09,-.085)--(-.09,.085)--(.09,.085)--(.09,-.085)--(.04,-.085);
+\end{scope}}}
+\end{scope}}
+\newcommand{\beam}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]
+\fill[#4!12] (0,0) .. controls (2,.62) and (4.65,.43) .. (5,0) .. controls (4.65,-.43) and (2,-.62) .. cycle;
+\fill[#4!29] (0,0) .. controls (2,.32) and (4.45,.23) .. (5,0) .. controls (4.45,-.23) and (2,-.32) .. cycle;
+\draw[draw=#4,arr] (0,0)--(4.95,0);
+\end{scope}}
+\newcommand{\txrx}[3]{\begin{scope}[shift={(#1,#2)}]
+\draw[draw=#3,very thick] (-.19,.29)--(0,0)--(.19,.29)--cycle (0,0)--(0,-.32) (-.15,-.32)--(.15,-.32);
+\end{scope}}
+\newcommand{\sinewave}[4]{\begin{scope}[shift={(#1,#2)}]
+\foreach \i in {0,...,35}{\pgfmathsetmacro{\hh}{.036+.29*abs(sin(\i*12+#4)*cos(34*\i+#4)*sin(77*\i+4))}
+\draw[draw=#3,line width=1pt] (.053*\i,-\hh)--(.053*\i,\hh);}
+\end{scope}}
+\newcommand{\micarray}[3]{\begin{scope}[shift={(#1,#2)}]
+ \filldraw[draw=#3,fill=#3!7] (0,0) circle (1.06);
+ \foreach \i in {0,...,5}{\draw[draw=#3!38] (0,0)--(60*\i+30:.8);
+ \filldraw[draw=#3,fill=white] (60*\i+30:.8) circle(.132);
+ \fill[#3] (60*\i+30:.8) circle(.052);}
+ \filldraw[draw=#3,fill=white] (0,0) circle(.132);
+ \fill[#3] (0,0) circle(.052);
+\end{scope}}
+\newcommand{\plotaxes}[4]{\draw[ax] (#1,#2)--(#3,#2);\draw[ax] (#1,#2)--(#1,#4);}
+\begin{document}
+\input{pages.tex}
+\end{document}

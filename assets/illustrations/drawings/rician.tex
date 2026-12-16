@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\palette{sea}{sun}
+\wide
+\node[lbl] at (3.45,4.89){A chamber with a rotating stirrer};
+\draw[rounded corners=1pt,line width=1.25pt] (.63,1.05) rectangle (6.32,4.32);
+\txrx{1.15}{2.33}{a}\txrx{5.8}{2.33}{b}
+\draw[a,arr] (1.42,2.33)--(5.5,2.33) node[midway,below,sm,fill=ice]{Coherent field};
+\draw[slate,dashed,->] (1.25,2.68)--(2.04,4.29)--(4.78,1.07)--(5.59,2.12);
+\draw[b,dashed,->] (1.31,2.68)--(3.4,3.43)--(4.97,4.3)--(5.76,2.72);
+\begin{scope}[shift={(3.46,3.48)},rotate=26]
+\foreach \ang in {0,90,180,270}\filldraw[draw=b,fill=b!25,rotate=\ang] (-.055,.03) rectangle (.055,.55);
+\fill[b] (0,0) circle(.11);\draw[b,->] (0:.72) arc(0:90:.72);\end{scope}
+\node[sm] at (3.48,.5){Each position supplies one complex $h_i$.};
+\node[box=a,minimum width=3.2cm] (x) at (9.03,3.79){Coherent power\\$|\bar h|^2$};
+\node[box=b,minimum width=3.2cm] (y) at (9.03,1.57){Diffuse power\\$s^2=\frac{\sum|h_i-\bar h|^2}{N-1}$};
+\draw[arr] (6.32,2.66)--(6.87,2.66)|-(x);\draw[arr] (6.87,2.66)|-(y);
+\node[draw=ink,circle,fill=white] (ratio) at (11.62,2.66){$\div$};
+\draw[arr] (x)-|(ratio);\draw[arr] (y)-|(ratio);
+\node[box=a,minimum height=1.44cm,minimum width=2.85cm] (correct) at (14.2,2.66){Bias correction\\[2pt]$\frac{N-2}{N-1}R-\frac1N$};
+\draw[arr] (ratio)--(correct) node[midway,above]{$R$};
+\end{tikzpicture}

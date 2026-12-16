@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\palette{lake}{sea}
+\wide
+\foreach \y/\n/\c in {3.89/1/a,1.43/2/b}{
+\draw[slate,dashed] (1,\y)--(10.21,\y);
+\foreach \s in {-1,1}\draw[\c,thick] plot[domain=0:1,samples=81] ({1+9.21*\x},{\y+.81*\s*sin(180*\n*\x)});
+\foreach \k in {0,...,\n}\node[dot=ink] at (1+9.21*\k/\n,\y){};
+\node[anchor=west,text=\c] at (11,\y){$\displaystyle n=\n,\qquad f_{\n}=\frac{\ifnum\n=1 c\else 2c\fi}{2L}$};}
+\foreach \x in {1,10.21}\draw[ink,ray] (\x,.65)--(\x,4.78);
+\node[below] at (1,.61){$0$};\node[below] at (10.21,.61){$L$};
+\node[lbl] at (13,2.63){Fixed ends};
+\end{tikzpicture}

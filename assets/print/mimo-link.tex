@@ -1,0 +1,18 @@
+\def\driver{run\_study}
+\begin{tikzpicture}[x=2cm,y=2cm,transform shape,every node/.append style={scale=2}]
+\heading{lake}{MULTI-ANTENNA RECEIVERS}{MIMO wireless communications processing}{Idriss Merah \quad WaveWiCom \quad Digital communications}
+{Two antennas can protect one symbol pair or send two independent streams. Which strategy produces fewer bit errors at four payload bits per slot?}
+\explain{Diversity across two time slots}{
+The Alamouti encoder sends two 16-QAM symbols in two slots. Each row represents a slot and each column a transmit antenna.
+\eqn{X=\frac{1}{\sqrt2}\begin{bmatrix}s_1&s_2\\-s_2^*&s_1^*\end{bmatrix}}
+Orthogonal columns let the receiver combine replicas from both antennas. The normalization keeps the average transmitted energy per slot equal to one. The channel stays constant over the pair.}
+{Two symbols in each slot}{
+Spatial multiplexing sends two QPSK symbols per slot. Ten pilot slots give a channel estimate $\widehat H$. With $A=\widehat H/\sqrt2$, the two linear receivers are
+\eqn{W_{\rm ZF}=A^\dagger,}
+\eqn{W_{\rm MMSE}=(A^H A+N_0I)^{-1}A^H.}
+A small singular value makes zero forcing amplify noise. MMSE limits the gain on weak modes. The detector corrects its diagonal gain before slicing.}
+\finding{Alamouti gave the lowest BER at 15 dB}
+{Each $2\times2$ receiver used 12,000 frames per channel, 96 payload slots per frame and equal total energy per slot.}
+{\begin{tabular}{@{}lrr@{}}\textbf{Receiver}&\textbf{Rayleigh}&\textbf{Rice, 6 dB}\\\hline Alamouti&0.439\%&0.143\%\\Two streams, ZF&3.455\%&7.729\%\\Two streams, MMSE&2.355\%&4.425\%\end{tabular}}
+{Here a single plane wave creates a rank-one line-of-sight component. The direct path helps combining but makes the two streams harder to distinguish. A different array geometry can change that trade-off.}
+\end{tikzpicture}

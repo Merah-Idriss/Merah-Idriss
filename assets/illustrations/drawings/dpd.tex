@@ -1,0 +1,18 @@
+\begin{tikzpicture}
+\palette{sea}{plum}
+\wide
+\node[box=a,minimum width=3.12cm] (dp) at (3.33,4.12){\textbf{Predistorter}\\$x=\Phi(u)c$};
+\draw[b,fill=b!6,ray] (8.58,3.24)--(8.58,5)--(11.04,4.12)--cycle;
+\node[lbl,b] at (9.36,4.12){PA};
+\draw[arr] (.72,4.12)--(dp) node[midway,above]{$u[n]$};
+\draw[arr] (dp)--(8.58,4.12) node[pos=.7,above]{$x[n]$};
+\draw[arr] (11.04,4.12)--(15.27,4.12) node[pos=.81,above]{$y[n]$};
+\foreach \x in {6.1,13.16}\node[dot=ink] at (\x,4.12){};
+\node[box=b,minimum width=3.35cm] (inv) at (10.03,2.04){\textbf{Postinverse}\\$\widehat x=\Phi(y)\widehat c$};
+\node[draw=ink,circle,minimum size=7.6mm,fill=white] (sum) at (6.1,2.04){$\Sigma$};
+\draw[arr] (6.1,4.12)--(sum) node[pos=.79,left]{$+$};
+\draw[arr] (13.16,4.12)|-(inv) node[pos=.27,right,sm]{Unit gain};
+\draw[arr] (inv)--(sum) node[midway,above]{$\widehat x$} node[pos=.83,below]{$-$};
+\draw[arr,sun] (sum.south)--(6.1,1.08)-|(inv.south) node[pos=.29,below,sm]{Fit to $x-\widehat x$};
+\draw[arr,a,dashed] (inv.east) ++(-.41,-.54)--++(0,-1.16)-|(3.33,3.58) node[pos=.81,left=3pt,sm]{Copy the fit\\$c\gets .01c+.99\widehat c$};
+\end{tikzpicture}

@@ -8,9 +8,34 @@ Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Bern
 
 A station that can sleep when demand is low may still be essential during a peak. Permanent pruning removes the option of waking that site. The extension asks how much of the network must remain installed and how the remaining equipment should operate as demand changes.
 
-<img src="../../../assets/pruning-policies.svg" width="760" alt="At quiet and busy times, removed sites stay absent while sleeping sites can wake up.">
+![Active, sleeping and retired sites under four policies in quiet and busy intervals.](../../../assets/illustrations/rendered/policy.png)
 
 *Each group of three symbols represents the same three site locations. The example illustrates the decisions available to each policy.*
+
+## Which sites can wake up?
+
+Let $I_x$ indicate an installed site and $A_{x,t}$ a site enabled in period $t$. The constraint $A_{x,t}\le I_x$ captures the difference between retirement and sleep. A sleeping site has $I_x=1$ and $A_{x,t}=0$. A retired site has $I_x=0$ throughout the study.
+
+For each candidate active set, the [radio solver](../+ndi/solve.m) averages the sum rate of the spatial modes over fading. Here $\sigma_{u,k}$ includes large-scale gain and $p_{u,k}$ is the power on mode $k$.
+
+$$
+C_u=B\,\mathbb E\!\left[\sum_k
+\log_2\!\left(1+\frac{p_{u,k}\sigma_{u,k}^2}{N+I_u(\boldsymbol\rho)}\right)\right].
+$$
+
+The [operating policy](../+ndi/operate.m) tries sleeping a lightly loaded site, reassigns its users and solves the loads again. It accepts the change only if every remaining offered load is below the wake threshold. The energy calculation counts each transition from sleep back to service.
+
+$$
+P_t=\sum_x\left[A_{x,t}P_0+\rho_{x,t}P_{\rm slope}+
+(I_x-A_{x,t})P_{\rm sleep}\right],
+$$
+
+$$
+E_{\rm kWh}=\frac1{1000}\sum_t
+\left(\Delta t_{\rm h}P_t+N_{{\rm wake},t}E_{\rm wake,Wh}\right).
+$$
+
+The power terms are in watts. An installed but sleeping radio still draws standby power. The energy model assigns zero operating power to a retired radio.
 
 ## What changes after ICC 2026?
 
@@ -45,3 +70,5 @@ The public simulator creates nine sites and a moving hotspot. It reports install
 The working draft develops traffic-weighted performance and operational carbon accounting. The public example uses equal-area samples, flat Rayleigh fading and fixed rank. It measures energy and leaves carbon conversion outside the code. No operator traffic, real site coordinates or private simulation outputs are included.
 
 [Illustrated theory chapter](../theory/radio-network-design.pdf) · [LaTeX source](../theory/radio-network-design.tex) · [Short mathematical guide](../theory.md) · [BibTeX](../../publications.bib)
+
+[TikZ source](../../../assets/illustrations/drawings/policy.tex) · [Illustrations](../../../assets/illustrations/) · [Portfolio](../../../)

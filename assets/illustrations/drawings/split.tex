@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\palette{lake}{sun}
+\wide
+\node[lbl] at (2.2,4.81){One request};
+\fill[a] (.56,2.43) rectangle (2.69,3.04);\fill[b] (2.69,2.43) rectangle (3.84,3.04);
+\node at (2.2,3.46){$F$ bits};
+\draw[arr,a] (3.84,2.74)--(4.42,2.74)|-(5.34,4);
+\draw[arr,b] (4.42,2.74)|-(5.34,1.47);
+\node[box=a] (bs) at (6.67,4){BS queue\\$\beta F$};
+\node[box=b] (ap) at (6.67,1.47){I-TRP queue\\$(1-\beta)F$};
+\draw[arr,a] (bs)--(8.9,4);\draw[arr,b] (ap)--(8.9,1.47);
+\fill[a!16] (8.95,3.63)rectangle(13.71,4.37);
+\fill[b!16] (8.95,1.1)rectangle(12.45,1.84);
+\draw[ray,a] (8.95,3.63)--(13.71,3.63);\draw[ray,b] (8.95,1.1)--(12.45,1.1);
+\node at (11.33,4){$T_{\rm BS}$};\node at (10.7,1.47){$T_{\rm I\text{-}TRP}$};
+\draw[slate,dashed] (13.71,.81)--(13.71,4.52);
+\draw[<->] (12.45,2.22)--(13.71,2.22) node[above,midway,sm]{Wait};
+\draw[ax] (8.95,.79)--(15.52,.79) node[below left,sm]{Time};
+\phone{14.89}{2.77}{ink}
+\node[sm] at (14.89,3.59){File ready};
+\node[sm] at (11.35,4.86){Illustrative completion times};
+\end{tikzpicture}

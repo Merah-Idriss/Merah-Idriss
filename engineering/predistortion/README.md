@@ -1,5 +1,7 @@
 # Digital predistortion by indirect learning
 
+[Code](run_dpd.m) · [Slides](docs/DPD-presentation.pdf) · [Poster](docs/predistortion-poster.pdf)
+
 **Idriss Merah · Sorbonne Université · 2023**
 
 This MATLAB example fits a memory polynomial to invert a nonlinear power amplifier (PA). It follows the original project code and the *Digital Predistorter* presentation dated 5 November 2023. The missing initializer and training function were reconstructed from those materials.
@@ -46,6 +48,8 @@ For the magnitude comparison, replace $y$ by the magnitude of the RMS-matched fe
 
 ## How the training loop works
 
+![The postinverse estimates the PA drive from its output, and the training loop copies the fitted coefficients back to the predistorter.](../../assets/illustrations/rendered/dpd.png)
+
 The PA is the complex power series $y[n]=\sum_{k\in\{1,3,5,7\}} a_k x[n]^k$. The predistorter uses 21 columns, generated in order of increasing $k$ and then increasing delay $\ell$.
 
 $$
@@ -72,6 +76,20 @@ output = pa(drive, a);
 
 The first entry of `history.outputNMSEdB` is the error before training. Each subsequent entry follows one coefficient update. Calling `[model, history] = ILA()` runs the default case.
 
+### Why the inverse is fitted to the drive
+
+The feedback branch observes the PA output $y$ and knows the drive $x$ that produced it. It can therefore learn an inverse using pairs $(y,x)$. The upper branch then applies that fit to the next input. The implementation uses unit feedback gain.
+
+For $B=\Phi(y)$ and $\lambda=10^{-3}$, [LSE.m](LSE.m) solves an augmented system,
+
+$$
+\widehat c=\underset{b}{\arg\min}\,
+\left\|\begin{bmatrix}B\\ \sqrt{\lambda}I\end{bmatrix}b-
+\begin{bmatrix}x\\0\end{bmatrix}\right\|_2^2.
+$$
+
+The extra rows penalize large coefficients when multiple columns explain the same tone. A useful diagnostic is the error for a pure phase rotation $y=e^{j\varphi}u$. Its magnitude error vanishes, but its relative complex squared error is $4\sin^2(\varphi/2)$. This is why the two NMSE values above can differ so much.
+
 ### Scope of the result
 
 A steady complex tone has constant magnitude, so the memory-polynomial columns of its input are proportional after the initial transient. The drive can change amplitude and phase but cannot independently synthesize every cancelling harmonic in this example. The comparison also changes the PA drive level. Assessing broadband linearization at matched output power would require a separate experiment with a modulated waveform and held-out samples.
@@ -87,3 +105,5 @@ A steady complex tone has constant magnitude, so the memory-polynomial columns o
 ## Original project presentation
 
 [Digital Predistorter — Sorbonne, November 5, 2023 (10-page PDF)](docs/DPD-presentation.pdf). The original slides describe the amplifier model, predistortion method and simulations.
+
+[TikZ source](../../assets/illustrations/drawings/dpd.tex) · [Illustrations](../../assets/illustrations/) · [Portfolio](../../)

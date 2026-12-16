@@ -18,6 +18,8 @@ Use `true` for plots. Set `cfg.snrDb = Inf` for exact on-grid recovery in the ab
 
 ## Form a signature
 
+![A single-port aperture gives one column of field samples for each candidate angle.](../../../assets/illustrations/rendered/langevin.png)
+
 The [dictionary](+doa/dictionary.m) projects the simulated spherical components onto the selected Cartesian axis. For the default $y$ component, the signature at polar angle $\theta$ and known azimuth $\phi$ is proportional to
 
 $$
@@ -31,6 +33,15 @@ The [matching step](+doa/match.m) compares unit-norm vectors. The unknown comple
 With $L$ sources and $N$ known pilot symbols, the observation is $X=AS+W$. Each row of $S$ belongs to one source. The receiver needs $N\geq L$ and independent rows. It solves the least-squares problem using MATLAB right division, normalises each column of the fitted $A$ separately, then computes $|d_\theta^{\mathrm H}a_\ell|$ for each unit-norm pair.
 
 The [driver](run_localization.m) uses the report’s 20 km and 5 dB setting and the original script’s 25 pilot symbols. It adds noise after mixing the sources, as in the report. To use the multi-source script’s 1 km and 10 dB settings, set `cfg.rangeM = 1000;` and `cfg.snrDb = 10;`.
+
+For a full-row-rank pilot matrix, the normal equations give the fitted signatures and the following maximum-correlation estimates,
+
+$$
+\widehat A=XS^H(SS^H)^{-1},
+\qquad \widehat\theta_\ell=\arg\max_\theta
+\frac{|d_\theta^H\widehat a_\ell|}
+{\|d_\theta\|_2\|\widehat a_\ell\|_2}.
+$$
 
 ## Explore uncertainty
 

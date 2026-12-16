@@ -63,6 +63,17 @@ The plot shows one new realisation in GNU Octave 9.4.0 with seed 24. Random numb
 
 ## Read the channel
 
+![Two receiver positions share the last reflection point. Snapshots enter the receive covariance.](../../../assets/illustrations/rendered/mobility.png)
+
+For path powers $P_p$ and delays $\tau_p$, the [spread calculation](+sc/spread.m) summarizes the width of the power delay profile. The weighted mean and RMS spread are
+
+$$
+\bar\tau=\frac{\sum_p P_p\tau_p}{\sum_p P_p},\qquad
+\sigma_\tau=\sqrt{\frac{\sum_p P_p(\tau_p-\bar\tau)^2}{\sum_p P_p}}.
+$$
+
+A common propagation delay shifts the mean but leaves the spread unchanged. The [track study](run_track_study.m) averages these spreads within each segment.
+
 The [configuration](spatial_config.m) specifies the antenna shapes, velocity, carrier, bandwidth, number of tones, random seed and correlation distances. The default transmitter has a 2 × 2 panel and the receiver a 3 × 3 panel. Each diffuse cluster contains 20 rays.
 
 | Field | Interpretation |

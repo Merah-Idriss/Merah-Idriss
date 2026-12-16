@@ -28,13 +28,20 @@ The [IEEE ICC 2026 version of record](https://doi.org/10.1109/ICC59461.2026.1158
 | [Blind Speech Separation](../internships/blind-speech-separation/) | [Algorithms](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab) | [Engineering dissertation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf) · [Preprint](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-preprint.pdf) | [Defense](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf) | [Adaptive whitening](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf) |
 | [Institut Langevin](../internships/langevin/) | [MATLAB](../internships/langevin/matlab/) · [Python](../internships/langevin/python/) | [Internship report](../internships/langevin/docs/internship-report.pdf) | [Results and figures](../internships/langevin/#what-the-experiments-show) | [Angular localization](../internships/langevin/docs/angular-localization-poster.pdf) |
 
-## Engineering
+<a name="engineering"></a>
 
-| Project | Document |
-|---|---|
-| Digital predistortion | [Original project presentation](../engineering/predistortion/docs/DPD-presentation.pdf) |
-| Thin-wire antenna modeling | [Method of Moments presentation](../engineering/dipole/docs/method-of-moments-presentation.pdf) |
-| Rician K-factor estimation | [Electromagnetic compatibility presentation](../engineering/rician-estimation/docs/rician-k-factor-presentation.pdf) |
+## Engineering projects
+
+| Study | Presentation | Technical poster | Additional material |
+| --- | --- | --- | --- |
+| [End-to-End Wireless Communication Chain](../engineering/wireless-chain/) | [Illustrated walkthrough](../engineering/wireless-chain/docs/wireless-chain-slides.pdf) | [Poster](../engineering/wireless-chain/docs/wireless-chain-poster.pdf) | [Six sessions](../engineering/wireless-chain/run_sessions.m) |
+| [Angle of Arrival Estimation Using ESPRIT](../engineering/esprit/) | [Original slides](../engineering/esprit/docs/esprit-presentation.pdf) | [Poster](../engineering/esprit/docs/esprit-poster.pdf) | [Reference data](../engineering/esprit/reference/performance.csv) |
+| [MIMO Wireless Communications Processing](../engineering/mimo-link/) | [Illustrated walkthrough](../engineering/mimo-link/docs/mimo-link-slides.pdf) | [Poster](../engineering/mimo-link/docs/mimo-link-poster.pdf) | [Report](../engineering/mimo-link/docs/mimo-report.pdf) |
+| [Digital Predistortion by Indirect Learning](../engineering/predistortion/) | [Original slides](../engineering/predistortion/docs/DPD-presentation.pdf) | [Poster](../engineering/predistortion/docs/predistortion-poster.pdf) | [MATLAB](../engineering/predistortion/run_dpd.m) |
+| [Thin-Wire Antennas and the Method of Moments](../engineering/dipole/) | [Original slides](../engineering/dipole/docs/method-of-moments-presentation.pdf) | [Poster](../engineering/dipole/docs/dipole-poster.pdf) | [MATLAB](../engineering/dipole/wire_current.m) |
+| [Rician K-Factor Estimation](../engineering/rician-estimation/) | [Original slides](../engineering/rician-estimation/docs/rician-k-factor-presentation.pdf) | [Poster](../engineering/rician-estimation/docs/rician-estimation-poster.pdf) | [MATLAB](../engineering/rician-estimation/run_rician.m) |
+
+The six technical posters summarize the public examples. The two walkthroughs accompany the reconstructed chain and MIMO code.
 
 ## Teaching and educational writing
 

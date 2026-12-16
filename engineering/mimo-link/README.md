@@ -1,6 +1,8 @@
-# MIMO Wireless Communications
+# MIMO Wireless Communications Processing
 
-![Two transmit antennas, four fading coefficients and two receive antennas](figures/cover.png)
+[Code](main.m) · [Slides](docs/mimo-link-slides.pdf) · [Poster](docs/mimo-link-poster.pdf) · [Report](docs/mimo-report.pdf)
+
+![Rows of the transmit block are time slots. A common two-antenna channel connects the encoder and detector.](../../assets/illustrations/rendered/mimo.png)
 
 **Idriss Merah · Sorbonne Université · Digital communications**
 
@@ -9,6 +11,45 @@ What is the best use of two transmit antennas at a fixed data rate? This MATLAB 
 The MIMO layer was reconstructed from the surviving digital communications labs. The [implementation notes](docs/MODEL.md) explain which parts came from the labs, what changed and how the model was checked.
 
 [Receiver model](docs/MODEL.md) · [Simulated error counts](reference/ber.csv) · [Validation](docs/VALIDATION.md)
+
+## One waveform, two spatial strategies
+
+The [six-session chain](../wireless-chain/) supplies the mapper, pulse shaping, matched filter and symbol clock. Here each column of a transmitted frame drives its own antenna. With rows denoting time slots, [the encoder](+mimo/encode.m) constructs
+
+$$
+X_{\rm A}=\frac1{\sqrt2}\begin{bmatrix}s_1&s_2\\-s_2^*&s_1^*\end{bmatrix},
+\qquad
+X_{\rm SM}=\frac1{\sqrt2}\begin{bmatrix}q_1&q_2\\q_3&q_4\end{bmatrix}.
+$$
+
+The factor $1/\sqrt2$ fixes total mean slot energy at one. With $s_i$ from normalized 16-QAM and $q_i$ from normalized QPSK, both matrices carry eight payload bits. The Alamouti columns are orthogonal, so the receiver can combine two slots. Spatial multiplexing uses two independent symbols in each slot and has to separate them from simultaneous observations.
+
+### Pilots and the channel estimate
+
+Write $H\in\mathbb C^{N_r\times 2}$ with receive antennas on rows. The [estimator](+mimo/estimate_channel.m) stores time on rows of the ten-slot pilot matrix $P$. The forward model therefore uses an ordinary transpose.
+
+$$
+Y_p=P H^\top+N_p,\qquad
+\widehat H^\top=P^\dagger Y_p.
+$$
+
+### Diversity combining versus spatial separation
+
+For the first Alamouti symbol, the [receiver](+mimo/detect.m) combines the first observation with the conjugate of the second. Let $y_{r,t}$ be the sample at receive antenna $r$ in slot $t$.
+
+$$
+\widetilde s_1=\frac{\sqrt2}{\|\widehat H\|_F^2}
+\sum_r\left(\widehat h_{r1}^*y_{r,1}+\widehat h_{r2}y_{r,2}^*\right).
+$$
+
+For independent streams, put $A=\widehat H/\sqrt2$. Zero forcing inverts the spatial mixing. MMSE adds a noise term to the Gram matrix,
+
+$$
+W_{\rm ZF}=A^\dagger,\qquad
+W_{\rm MMSE}=(A^H A+N_0 I)^{-1}A^H.
+$$
+
+Before slicing, the MMSE implementation divides each output by its diagonal gain $[W_{\rm MMSE}A]_{ii}$. A weak singular mode makes ZF amplify noise by the reciprocal squared singular value. The MMSE regularizer limits that amplification. This explains why a strong shared line-of-sight component can help diversity and still hurt multiplexing.
 
 ## Run in MATLAB or GNU Octave
 
@@ -90,3 +131,5 @@ This compares QPSK MMSE with estimated and perfect channel knowledge using the s
 | [Tests](tests) | Waveform, receiver and analytical checks |
 | [Figures](figures) | Editable TikZ and PGFPlots sources with PNG exports |
 | [Reference run](reference) | CSV and exact plotting inputs |
+
+[TikZ source](../../assets/illustrations/drawings/mimo.tex) · [Illustrations](../../assets/illustrations/) · [Portfolio](../../)

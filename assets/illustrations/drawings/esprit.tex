@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+\palette{plum}{lake}
+\wide
+\draw[slate] (.55,2.55)--(7.46,2.55);
+\draw[slate,dashed] (3,2.55)--(3,4.57);
+\foreach \x in {1.56,2.28,3,3.72,4.44,5.16}
+\draw[sea,arr] (\x+1,4.4)--(\x,2.63);
+\draw[ink] (3,3.62) arc(90:61.6:1.07) node[midway,above]{$\theta$};
+\foreach \i in {0,...,9}{\filldraw[draw=ink,fill=white] (.76+.72*\i,2.55) circle(.115);
+\node[tinylabel] at (.76+.72*\i,2.17){\i};}
+\draw[<->] (.76,3.15)--(1.48,3.15) node[above,midway]{$d$};
+\draw[a,ray] (.76,1.92)--++(0,-.23)--++(5.76,0)--++(0,.23);
+\draw[b,ray] (1.48,1.05)--++(0,-.23)--++(5.76,0)--++(0,.23);
+\node[a,sm] at (3.64,1.39){$J_1 U_s$ \quad rows 1--9};
+\node[b,sm] at (4.36,.51){$J_2 U_s$ \quad rows 2--10};
+\node[lbl] at (4.03,4.99){Linear array with $d=0.47\lambda$};
+\draw[mist] (7.85,.45)--(7.85,4.95);
+\node[box=a,minimum width=3.1cm] (cov) at (10.13,4.1){Covariance\\$\widehat R=XX^H/N$};
+\node[box=a,minimum width=3.1cm] (eig) at (13.94,4.1){Top three modes\\$U_s$};
+\node[box=b,minimum width=3.1cm] (ls) at (13.94,1.38){Fit the rotation\\$\Psi=(J_1 U_s)^\dagger J_2 U_s$};
+\node[box=b,minimum width=3.1cm] (ang) at (10.13,1.38){Eigenvalue phase\\$\arg \lambda_i\to\widehat\theta_i$};
+\draw[arr] (cov)--(eig);\draw[arr] (eig)--(ls) node[midway,left,sm]{Shift one row};
+\draw[arr] (ls)--(ang);
+\end{tikzpicture}

@@ -1,0 +1,74 @@
+\front{End-to-end wireless\\communication chain}{How can a receiver turn a block of noisy samples into the original bits?}{Six digital communications sessions}
+\picturepage{WIRELESS LINK}{02}{The link moves from symbols to samples and back}
+{Run all six experiments with \texttt{run\_sessions(true)} from the wireless-chain directory.}
+\begin{tikzpicture}
+\pagehead{SESSION 1}{03}{Four bits choose one of sixteen points}
+\node[body] at (1.03,8.66){Each axis carries two Gray-coded bits. The raw levels are $-3,-1,1,3$. The symbol energy averages to ten.
+\formula{a=(2b_1-1)(3-2b_2)+jQ}
+The third bit sets the sign of $Q$. Zero selects a positive value.
+\spacepar The word $1100$ maps to $1+3j$. The receiver slices each axis separately.};
+\begin{scope}[shift={(16.2,5.66)},scale=.91]
+\draw[ax] (-4,0)--(4.23,0) node[right]{$I$};
+\draw[ax] (0,-3.87)--(0,4.03) node[right]{$Q$};
+\foreach \x in {-2,2}{\draw[mist,dashed] (\x,-3.65)--(\x,3.65) (-3.65,\x)--(3.65,\x);}
+\foreach \x in {-3,-1,1,3}\foreach \y in {-3,-1,1,3}\fill[lake] (\x,\y) circle(.11);
+\draw[sun,curve] (1,3)circle(.26);
+\node[sun,anchor=west] at (1.48,3.4){$1100$};
+\foreach \x/\t in {-3/00,-1/01,1/11,3/10}{\node[below] at (\x,-3.46){$\t$};}
+\end{scope}
+\footline{At 10 dB symbol SNR, the seeded run gives a BER of 0.0593 for 16-QAM and about 0.0009 for QPSK.}
+\end{tikzpicture}
+\begin{tikzpicture}
+\pagehead{SESSIONS 2 AND 3}{04}{Pulse shaping sets the decision clock}
+\node[body] at (1.03,8.66){At two samples per symbol, insert one zero between successive symbols. The transmit filter shapes each pulse.
+\formula{x[n]=\sum_k a_k\,g[n-2k]}
+The matched filter correlates the received samples with $g$. Two 33-tap filters introduce 32 samples of total delay. With MATLAB indexing, the full convolution starts yielding decisions at index 33.};
+\draw[ax] (11.55,4.12)--(21.3,4.12);
+\draw[lake,curve] plot[domain=-3.3:3.3,samples=170] ({16.34+1.35*\x},{4.12+3.46*sin(180*\x+.005)/(\x*pi+.00008727)});
+\foreach \i in {-3,...,3}{\fill[sea] (16.34+1.35*\i,{4.12+3.46*(\i==0)}) circle(.09);\node at (16.34+1.35*\i,2.77){$\i$};}
+\node[font=\large] at (16.36,8.63){Ideal zero-roll-off pulse};
+\node at (16.36,2.12){Time in symbol periods};
+\footline{The code uses finite root-raised-cosine pulses. Inspect the residual interference in \texttt{session2\_pulses()}.}
+\end{tikzpicture}
+\begin{tikzpicture}
+\pagehead{SESSION 4}{05}{A line-of-sight component changes the envelope}
+\node[body] at (1.03,8.66){A circular Gaussian draw $v$ gives diffuse fading. A fixed phasor adds a coherent path. The power ratio $K$ determines the mixture.
+\formula{h=\sqrt{\frac{K}{K+1}}e^{j\pi}+\frac{v}{\sqrt{K+1}}}
+Both models have $\mathbb E|h|^2=1$. The Rician case shifts the center of the cloud and reduces its spread as $K$ increases.};
+\foreach \x/\m/\c/\lab in {13.64/0/lake/Rayleigh,18.79/-1.15/sea/Rician}{
+\begin{scope}[shift={(\x,5.73)}]
+\draw[ax] (-2.17,0)--(2.07,0) node[right]{$I$};\draw[ax](0,-2.16)--(0,2.15)node[above]{$Q$};
+\foreach \i in {1,...,65}{\fill[\c] ({\m+(1.72+.75*\m)*sin(21*\i)*cos(51*\i)},{(1.72+.75*\m)*cos(93*\i)*sin(9*\i)}) circle(.047);}
+\node[font=\large] at (0,-2.77){\lab};
+\end{scope}}
+\node[slate] at (16.28,8.91){Illustrative complex gains};
+\footline{Use \texttt{session4\_fading(-3,100000)} to compare the two empirical envelope distributions at a common mean power.}
+\end{tikzpicture}
+\begin{tikzpicture}
+\pagehead{SESSION 5}{06}{Pilot energy matters in 16-QAM}
+\node[body] at (1.03,8.66){With $z_k=h p_k+w_k$, dividing by a small pilot increases the contribution of noise. Least squares weights each ratio by its pilot energy.
+\formula{\widehat h=\frac{\sum p_k^*z_k}{\sum|p_k|^2}}
+The equalizer divides each data sample by $\widehat h$. At 20 dB the payload BER fell from 0.229\% to 0.213\% in the seeded run.};
+\node[font=\large\bfseries] at (16.34,8.35){Mean squared gain error};
+\barrow{14.1}{6.48}{Mean ratio}{5.55}{lake}
+\barrow{14.1}{4.86}{LS}{3.145}{sea}
+\node[right] at (20.09,6.48){0.001557};\node[right] at (17.67,4.86){0.000882};
+\node[align=center] at (16.48,2.89){100 frames with 10 pilots and 1,000 data symbols each\\[4pt]Rician fading with $K=6$ dB};
+\footline{Compare the two columns of \texttt{r.link.mse} and \texttt{r.link.meanBer} after \texttt{r = run\_sessions(false)}.}
+\end{tikzpicture}
+\begin{tikzpicture}
+\pagehead{SESSION 6}{07}{Find a complete frame before decoding}
+\node[body] at (1.03,8.66){An IQ capture can start between frames. Search over lags for which the entire known waveform fits.
+\formula{\widehat d=\arg\max_d\left|\sum_n r[n+d]x^*[n]\right|}
+The simulated delay is 37 samples. At 5 MS/s the offset is $7.4\,\mu$s. After cropping, reuse the matched filter, pilot estimator and slicer.};
+\fill[slate!23](11.44,6.74)rectangle(12.52,7.64);
+\fill[lake!17](12.52,6.74)rectangle(18.86,7.64);
+\fill[sea!13](18.86,6.74)rectangle(21.29,7.64);
+\node at (15.69,7.19){Complete frame};\node at (20.08,7.19){Partial copy};
+\draw[<->,slate] (11.44,8.04)--(12.52,8.04)node[midway,above]{$37$};
+\draw[slate,dashed] (12.52,6.73)--(12.52,3.39);
+\draw[ax] (11.44,3.4)--(21.36,3.4)node[below left]{Lag};
+\draw[lake,curve] (11.51,3.49)--(12.35,3.62)--(12.52,6.11)--(12.69,3.55)--(14,3.45)--(15,3.58)--(16.2,3.47)--(17.6,3.52)--(18.75,3.46);
+\node[slate] at (16.27,2.52){Schematic correlation peak};
+\footline{The example uses a known transmit frame. A receiver operating on unknown data would normally rely on a preamble.}
+\end{tikzpicture}

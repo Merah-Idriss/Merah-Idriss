@@ -1,5 +1,5 @@
 function check_portfolio()
-% CHECK_PORTFOLIO Run the eight portable numerical checks without opening any figures.
+% CHECK_PORTFOLIO Run the ten portable numerical checks without opening any figures.
 root = fileparts(mfilename('fullpath'));
 cwd = pwd;
 old = path;
@@ -7,7 +7,9 @@ seed = rng;
 restore = onCleanup(@() restore_session(cwd,old,seed)); %#ok<NASGU>
 cd(fullfile(root,'research','ran-pruning')); test_ndi();
 cd(fullfile(root,'research','mu-mimo')); check_mu_mimo();
-cd(fullfile(root,'engineering','mimo-link')); run_tests();
+cd(fullfile(root,'engineering','wireless-chain')); test_sessions(); test_extensions();
+cd(fullfile(root,'engineering','esprit')); clear run_tests; run_tests();
+cd(fullfile(root,'engineering','mimo-link')); clear run_tests; run_tests();
 cd(fullfile(root,'engineering','predistortion')); test_dpd();
 cd(fullfile(root,'engineering','rician-estimation'));
 r = run_rician(false);
@@ -31,7 +33,7 @@ for snr = [Inf 20]
     assert(isequal(d.estimate,d.truth) && max(d.score(:))<=1+1e-12);
 end
 fprintf('PASS  K estimates, antenna current, mobile paths and direction finding\n');
-fprintf('All eight projects passed.\n');
+fprintf('All ten projects passed.\n');
 end
 
 function restore_session(cwd,old,seed)

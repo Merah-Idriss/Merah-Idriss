@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+\palette{lake}{sea}
+\wide
+\foreach \x/\n in {1.34/0,4.59/1,7.84/2,11.09/3,14.34/4}
+{\draw[draw=a,fill=a!6,thick] (\x,3.19) circle(.43);\node at (\x,3.19){$\n$};}
+\foreach \x/\n in {1.34/1,4.59/2,7.84/3,11.09/4}{
+\draw[arr,a] (\x+.35,3.49) to[bend left=22] node[above]{$\lambda$} (\x+2.9,3.49);
+\draw[arr,b] (\x+2.9,2.89) to[bend left=22] node[below]{$\mu_{\n}$} (\x+.35,2.89);}
+\node at (15.36,3.19){$\cdots$};
+\node[lbl,anchor=west] at (.6,4.84){Files in progress};
+\node[sm,anchor=east] at (15.43,4.84){Departure rate $\mu_n=\overline C_n/\overline F$};
+\draw[mist] (.58,1.84)--(15.39,1.84);
+\node[box=a,minimum width=3.45cm] (rank) at (2.51,.94){Groups given $n$\\$p_{i,n}$};
+\node[box=b,minimum width=3.45cm] (rate) at (7.85,.94){Cell service\\$\overline C_n$};
+\node[box=plum,minimum width=3.45cm] (busy) at (13.22,.94){Busy fraction\\$\Theta=1-\pi_0$};
+\draw[arr] (rank)--(rate);\draw[arr] (rate)--(busy);
+\end{tikzpicture}

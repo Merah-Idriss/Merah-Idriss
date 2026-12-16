@@ -1,0 +1,10 @@
+\begin{tikzpicture}
+\palette{sea}{sun}
+\card
+\plotaxes{.78}{.85}{7.53}{3.37}
+\draw[a,ray,->] (.78,.85)--(4.45,2.03) node[midway,above]{$\mu$};
+\foreach \i in {0,...,56}{\fill[b,opacity=.7] ({4.45+1.23*sin(21*\i)*cos(51*\i)},{2.03+.91*cos(93*\i)*sin(9*\i)}) circle(.043);}
+\draw[arr,b] (4.45,2.03)--(5.42,2.84) node[right]{$w_i$};
+\node[dot=a] at (4.45,2.03){};\node[left] at (.78,3.27){$Q$};\node[below] at (7.43,.85){$I$};
+\node[sm] at (4,.38){$K=|\mu|^2/\mathbb{E}|w|^2$};
+\end{tikzpicture}

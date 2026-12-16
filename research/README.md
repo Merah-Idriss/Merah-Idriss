@@ -6,6 +6,16 @@
 
 How much radio infrastructure does a network need to keep downloads fast as traffic changes? I study three decisions at different scales. An operator can remove a site, schedule users together on one array, or split a download between two transmitters. In each case, the decision changes how long transmitters stay busy and how much interference other users see.
 
+## The common calculation
+
+For a single-stream link, a convenient starting point is an activity-weighted interference model. If $\Theta_j$ is the probability that transmitter $j$ is busy and $C_u$ is the rate available to user $u$, then
+
+$$
+C_u=B\,\mathbb E\!\left[\log_2\!\left(1+\frac{S_u}{N+\sum_j\Theta_j I_{ju}}\right)\right].
+$$
+
+Service rates determine how quickly transfers leave the queues. The resulting busy probabilities enter the next interference calculation. The three projects change different terms in this loop. Pruning changes the serving regions, grouping changes the number of simultaneous streams, and file splitting changes which queues receive work together.
+
 ## Conference papers
 
 ### [RAN pruning for sustainability](ran-pruning/)
@@ -16,11 +26,11 @@ How much radio infrastructure does a network need to keep downloads fast as traf
 
 Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac
 
-<a href="ran-pruning/"><img src="../assets/ran.png" width="560" alt="Two users reconnect to neighbouring base stations when the middle site closes."></a>
+<a href="ran-pruning/"><img src="../assets/illustrations/rendered/ran-card.png" width="560" alt="Two users reconnect to neighbouring base stations when the middle site closes."></a>
 
 The search retained 10 of 14 sites. One layout reached 79.4% coverage and a fifth-percentile throughput of 5.00 Mbit/s. A second layout raised that throughput to 5.45 Mbit/s while coverage fell to 76.8%.
 
-[Paper](ran-pruning/docs/ICC-2026-paper.pdf) · [Code](ran-pruning/run_icc2026.m) · [Slides](ran-pruning/docs/ICC-2026-presentation.pdf) · [Poster](ran-pruning/docs/ICC-2026-poster.pdf) · [Publisher DOI](https://doi.org/10.1109/ICC59461.2026.11587681) · [DBLP](https://dblp.org/rec/conf/icc/MerahKECS26)
+[Author manuscript](ran-pruning/docs/ICC-2026-paper.pdf) · [Code](ran-pruning/run_icc2026.m) · [Slides](ran-pruning/docs/ICC-2026-presentation.pdf) · [Poster](ran-pruning/docs/ICC-2026-poster.pdf) · [Publisher DOI](https://doi.org/10.1109/ICC59461.2026.11587681) · [DBLP](https://dblp.org/rec/conf/icc/MerahKECS26)
 
 ### [MU-MIMO scheduling and energy efficiency](mu-mimo/)
 
@@ -30,7 +40,7 @@ The search retained 10 of 14 sites. One layout reached 79.4% coverage and a fift
 
 Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac
 
-<a href="mu-mimo/"><img src="../assets/queues.svg" width="560" alt="Three files are active. Two compatible users share this resource block."></a>
+<a href="mu-mimo/"><img src="../assets/illustrations/rendered/mu-card.png" width="560" alt="Three files are active. Two compatible users share this resource block."></a>
 
 The set of active downloads changes when a file finishes. Modeling this feedback links the grouping threshold to throughput and array power. In the reported sweep, a 16 × 8 array at ε = 0.4 achieved about 4.62 Mbit/J.
 
@@ -44,7 +54,7 @@ The set of active downloads changes when a file finishes. Modeling this feedback
 
 Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Berna Sayrac and Thierry Clessienne
 
-<a href="split-to-assist/"><img src="../assets/split-to-assist.svg" width="560" alt="The base station sends 65% and the inter-cell transmission point sends 35% of one file to the same phone."></a>
+<a href="split-to-assist/"><img src="../assets/illustrations/rendered/split-card.png" width="560" alt="The base station sends 65% and the inter-cell transmission point sends 35% of one file to the same phone."></a>
 
 The two queues receive parts of the same request. Their activity can overlap, changing interference on both links. In the preprint’s scenario, all three activity models favor a split near 65% from the base station and 35% from the assisting point.
 
@@ -58,7 +68,7 @@ The two queues receive parts of the same request. Their activity can overlap, ch
 
 Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac
 
-<a href="ran-pruning/journal/"><img src="../assets/pruning-policies.svg" width="560" alt="Site availability under the original deployment, pruning, sleep and sleep after pruning."></a>
+<a href="ran-pruning/journal/"><img src="../assets/illustrations/rendered/policy-card.png" width="560" alt="Site availability under the original deployment, pruning, sleep and sleep after pruning."></a>
 
 A site that can sleep overnight may still be needed at peak demand. The extension tracks traffic across time and evaluates coverage, throughput, energy and operational carbon. The public simulator compares four deployment and sleep policies on generated demand.
 

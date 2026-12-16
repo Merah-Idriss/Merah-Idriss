@@ -1,6 +1,6 @@
-![Idriss Merah • Sustainable 6G networks • PHY–MAC modeling, MU-MIMO and RAN design](assets/profile.png)
+![Idriss Merah • Sustainable 6G networks • PHY–MAC modeling, MU-MIMO and RAN design](assets/illustrations/rendered/profile.png)
 
-[**Research CV**](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Research internships](internships/) &nbsp; · &nbsp; [Engineering](engineering/)
+[**Research CV**](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Research internships](internships/) &nbsp; · &nbsp; [Engineering projects](engineering/)
 
 I’m **Idriss Merah**, a PhD candidate at **Orange Innovation** and **L2S, CentraleSupélec, Université Paris-Saclay**. I study how many radio sites and antennas a network needs to give people reliable service as traffic changes.
 
@@ -12,7 +12,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 
 <table>
 <tr>
-<td width="37%" valign="middle"><a href="research/ran-pruning/"><img width="100%" src="assets/ran.png" alt="Two users reconnect to neighbouring base stations when the middle site closes."></a></td>
+<td width="37%" valign="middle"><a href="research/ran-pruning/"><img width="100%" src="assets/illustrations/rendered/ran-card.png" alt="Two users reconnect to neighbouring base stations when the middle site closes."></a></td>
 <td width="63%" valign="middle">
 <sub>IEEE ICC 2026 · Glasgow &nbsp;·&nbsp; Published</sub><br>
 <a href="research/ran-pruning/"><strong>RAN pruning for sustainability</strong></a>
@@ -21,7 +21,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="research/mu-mimo/"><img width="100%" src="assets/queues.svg" alt="Three files are active. Two compatible users share this resource block."></a></td>
+<td width="37%" valign="middle"><a href="research/mu-mimo/"><img width="100%" src="assets/illustrations/rendered/mu-card.png" alt="Three files are active. Two compatible users share this resource block."></a></td>
 <td width="63%" valign="middle">
 <sub>IEEE GLOBECOM 2026 · Macao &nbsp;·&nbsp; Accepted manuscript</sub><br>
 <a href="research/mu-mimo/"><strong>MU-MIMO scheduling and energy efficiency</strong></a>
@@ -30,7 +30,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="research/split-to-assist/"><img width="100%" src="assets/split-to-assist.svg" alt="The base station sends 65% and the inter-cell transmission point sends 35% of one file to the same phone."></a></td>
+<td width="37%" valign="middle"><a href="research/split-to-assist/"><img width="100%" src="assets/illustrations/rendered/split-card.png" alt="The base station sends 65% and the inter-cell transmission point sends 35% of one file to the same phone."></a></td>
 <td width="63%" valign="middle">
 <sub>IEEE ICC 2027 &nbsp;·&nbsp; Submitted · Under peer review</sub><br>
 <a href="research/split-to-assist/"><strong>Split to Assist</strong></a>
@@ -44,7 +44,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 
 <table>
 <tr>
-<td width="37%" valign="middle"><a href="research/ran-pruning/journal/"><img width="100%" src="assets/pruning-policies.svg" alt="Site availability under four policies as demand changes."></a></td>
+<td width="37%" valign="middle"><a href="research/ran-pruning/journal/"><img width="100%" src="assets/illustrations/rendered/policy-card.png" alt="Site availability under four policies as demand changes."></a></td>
 <td width="63%" valign="middle">
 <sub>Extension of IEEE ICC 2026 &nbsp;·&nbsp; In preparation</sub><br>
 <a href="research/ran-pruning/journal/"><strong>A Cross-Layer RAN Pruning Methodology for Sustainability</strong></a>
@@ -60,7 +60,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 
 <table>
 <tr>
-<td width="37%" valign="middle"><a href="internships/spatial-consistency/"><img width="100%" src="assets/channel-mobility.svg" alt="The direct path and a reflection change as the receiver moves past a base station."></a></td>
+<td width="37%" valign="middle"><a href="internships/spatial-consistency/"><img width="100%" src="assets/illustrations/rendered/mobility-card.png" alt="The direct path and a reflection change as the receiver moves past a base station."></a></td>
 <td width="63%" valign="middle">
 <sub>Orange Innovation · Sorbonne Université &nbsp;·&nbsp; 2024</sub><br>
 <a href="internships/spatial-consistency/"><strong>5G Channels, Spatial Consistency and Mobility</strong></a>
@@ -69,7 +69,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="internships/blind-speech-separation/"><img width="100%" src="assets/speech-separation.svg" alt="Seven microphones feed an adaptive whitening filter and online IVA to estimate three voices."></a></td>
+<td width="37%" valign="middle"><a href="internships/blind-speech-separation/"><img width="100%" src="assets/illustrations/rendered/bss-card.png" alt="Seven microphones feed an adaptive whitening filter and online IVA to estimate three voices."></a></td>
 <td width="63%" valign="middle">
 <sub>École Nationale Polytechnique · Algiers &nbsp;·&nbsp; 2023</sub><br>
 <a href="internships/blind-speech-separation/"><strong>Blind Speech Separation (BSS)</strong></a>
@@ -78,7 +78,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="internships/langevin/"><img width="100%" src="assets/langevin.svg" alt="A single port feeds sixteen resonators. The correlation with the simulated field peaks at 50 degrees."></a></td>
+<td width="37%" valign="middle"><a href="internships/langevin/"><img width="100%" src="assets/illustrations/rendered/langevin-card.png" alt="A single port feeds sixteen resonators. The correlation with the simulated field peaks at 50 degrees."></a></td>
 <td width="63%" valign="middle">
 <sub>Institut Langevin · Sorbonne Université &nbsp;·&nbsp; 2023–2024</sub><br>
 <a href="internships/langevin/"><strong>Angular Localization with a Metamaterial Antenna</strong></a>
@@ -88,17 +88,64 @@ I connect the radio link to the time it takes to finish a download. When a base 
 </tr>
 </table>
 
-## Engineering
+## Engineering projects
 
-[![MIMO wireless communications, from pulse-shaped samples to the receiver](engineering/mimo-link/figures/cover.png)](engineering/mimo-link/)
-
-**[MIMO wireless communications](engineering/mimo-link/)** · Two antennas can send a space–time coded symbol pair or carry independent streams. I compare Alamouti coding, ZF and MMSE at equal payload rates, with the same pilots, pulse shaping and channel estimation. [Receiver model](engineering/mimo-link/docs/MODEL.md) · [BER curves](engineering/mimo-link/figures/ber_comparison.png)
-
-| Project | Question behind the code |
-| --- | --- |
-| [Rician K-factor estimation](engineering/rician-estimation/) | How much does estimating diffuse power bias the result in a reverberation chamber? |
-| [Digital predistortion](engineering/predistortion/) | What does a low magnitude error conceal about phase distortion at the amplifier output? |
-| [Wire antennas](engineering/dipole/) | How does current vary along a centre-fed dipole? |
+<table>
+<tr>
+<td width="37%" valign="middle"><a href="engineering/wireless-chain/"><img width="100%" src="assets/illustrations/rendered/chain-card.png" alt="A 16-QAM constellation becomes a train of shaped pulses and discrete receiver samples."></a></td>
+<td width="63%" valign="middle">
+<sub>Digital communications · Six MATLAB sessions</sub><br>
+<a href="engineering/wireless-chain/"><strong>End-to-End Wireless Communication Chain</strong></a>
+<p>How do we recover bits from noisy samples? Follow QAM mapping, pulse shaping, sampling, fading, synchronization and equalization.</p>
+<a href="engineering/wireless-chain/run_sessions.m">Code</a>&nbsp;· <a href="engineering/wireless-chain/docs/wireless-chain-slides.pdf">Slides</a>&nbsp;· <a href="engineering/wireless-chain/docs/wireless-chain-poster.pdf">Poster</a>
+</td>
+</tr>
+<tr>
+<td width="37%" valign="middle"><a href="engineering/esprit/"><img width="100%" src="assets/illustrations/rendered/esprit-card.png" alt="Three plane waves arrive at ten sensors grouped into two shifted subarrays."></a></td>
+<td width="63%" valign="middle">
+<sub>Array signal processing · Sorbonne Université</sub><br>
+<a href="engineering/esprit/"><strong>Angle of Arrival Estimation Using ESPRIT</strong></a>
+<p>Three transmitters use the wireless chain. Two overlapping subarrays recover their arrival angles from the phase shift between sensors.</p>
+<a href="engineering/esprit/Generation.m">Code</a>&nbsp;· <a href="engineering/esprit/docs/esprit-presentation.pdf">Slides</a>&nbsp;· <a href="engineering/esprit/docs/esprit-poster.pdf">Poster</a>
+</td>
+</tr>
+<tr>
+<td width="37%" valign="middle"><a href="engineering/mimo-link/"><img width="100%" src="assets/illustrations/rendered/mimo-card.png" alt="Four complex channel coefficients connect two transmit antennas to two receive antennas."></a></td>
+<td width="63%" valign="middle">
+<sub>Multi-antenna receivers · Sorbonne Université</sub><br>
+<a href="engineering/mimo-link/"><strong>MIMO Wireless Communications Processing</strong></a>
+<p>With four payload bits per slot, when should two antennas send independent streams? Compare Alamouti coding with ZF and MMSE spatial multiplexing.</p>
+<a href="engineering/mimo-link/main.m">Code</a>&nbsp;· <a href="engineering/mimo-link/docs/mimo-link-slides.pdf">Slides</a>&nbsp;· <a href="engineering/mimo-link/docs/mimo-link-poster.pdf">Poster</a>&nbsp;· <a href="engineering/mimo-link/docs/mimo-report.pdf">Report</a>
+</td>
+</tr>
+<tr>
+<td width="37%" valign="middle"><a href="engineering/predistortion/"><img width="100%" src="assets/illustrations/rendered/dpd-card.png" alt="A learned inverse drives the amplifier and receives feedback from its output."></a></td>
+<td width="63%" valign="middle">
+<sub>RF signal processing · Sorbonne Université</sub><br>
+<a href="engineering/predistortion/"><strong>Digital Predistortion by Indirect Learning</strong></a>
+<p>Fit a memory polynomial to a power amplifier and compare complex output distortion with feedback magnitude error.</p>
+<a href="engineering/predistortion/run_dpd.m">Code</a>&nbsp;· <a href="engineering/predistortion/docs/DPD-presentation.pdf">Slides</a>&nbsp;· <a href="engineering/predistortion/docs/predistortion-poster.pdf">Poster</a>
+</td>
+</tr>
+<tr>
+<td width="37%" valign="middle"><a href="engineering/dipole/"><img width="100%" src="assets/illustrations/rendered/dipole-card.png" alt="Current magnitude along a centre-fed dipole with zero current at both tips."></a></td>
+<td width="63%" valign="middle">
+<sub>Antennas and propagation · Sorbonne Université</sub><br>
+<a href="engineering/dipole/"><strong>Thin-Wire Antennas and the Method of Moments</strong></a>
+<p>How does the feed excite current along a dipole? Integrate the wire kernel, solve the impedance system and check the current at both ends.</p>
+<a href="engineering/dipole/wire_current.m">Code</a>&nbsp;· <a href="engineering/dipole/docs/method-of-moments-presentation.pdf">Slides</a>&nbsp;· <a href="engineering/dipole/docs/dipole-poster.pdf">Poster</a>
+</td>
+</tr>
+<tr>
+<td width="37%" valign="middle"><a href="engineering/rician-estimation/"><img width="100%" src="assets/illustrations/rendered/rician-card.png" alt="A coherent phasor and a scattered field add to form the received complex signal."></a></td>
+<td width="63%" valign="middle">
+<sub>Electromagnetic compatibility · Sorbonne Université</sub><br>
+<a href="engineering/rician-estimation/"><strong>Rician K-Factor Estimation</strong></a>
+<p>Estimate coherent and diffuse power in a reverberation chamber. See how finite samples bias the ratio and how frequency averaging changes its spread.</p>
+<a href="engineering/rician-estimation/run_rician.m">Code</a>&nbsp;· <a href="engineering/rician-estimation/docs/rician-k-factor-presentation.pdf">Slides</a>&nbsp;· <a href="engineering/rician-estimation/docs/rician-estimation-poster.pdf">Poster</a>
+</td>
+</tr>
+</table>
 
 ## Teaching & educational writing
 
@@ -108,6 +155,6 @@ At **CentraleSupélec**, I give lectures and lead tutorials and practical labs i
 
 ## Reproducibility and scope
 
-Eight [portable examples](engineering/) use synthetic inputs. Run **check_portfolio** from the repository root to exercise them without opening figures. [Validation notes](checks/) cover the test environments and the separate MATLAB research drivers. The [internship code](internships/) includes separate checks for channel simulation and speech separation.
+Ten [portable examples](engineering/) use synthetic inputs. Run **check_portfolio** from the repository root to exercise them without opening figures. [Validation notes](checks/) cover the test environments and the separate MATLAB research drivers. The [internship code](internships/) includes separate checks for channel simulation, speech separation and angular localization.
 
-[Education and experience](CV.md) &nbsp; · &nbsp; [Publications and presentations](research/) &nbsp; · &nbsp; [ESP32 robot](remote%20controlled%20robot%20using%20ESP32%20and%20Dabble)
+[Education and experience](CV.md) &nbsp; · &nbsp; [Publications and presentations](research/) &nbsp; · &nbsp; [ESP32 robot](engineering/esp32/) &nbsp; · &nbsp; [LaTeX illustrations](assets/illustrations/)

@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+\palette{lake}{sea}
+
+\fill[ink] (0,0) rectangle (18,5.1);
+\begin{scope}
+\clip (9.3,.01)rectangle (18,5.09);
+\foreach \r in {1,...,12}\draw[white,opacity=.085,line width=.42pt] (11.28,2.52) circle(.69*\r);
+\foreach \a in {-65,-55,...,65}\draw[white,opacity=.09,line width=.4pt] (11.28,2.52)--++(\a:8.61);
+\end{scope}
+\draw[mint,ray] (.72,4.35)--(1.37,4.35);
+\node[white,anchor=west,font=\sffamily\bfseries\small] at (1.56,4.35){WIRELESS COMMUNICATIONS};
+\node[white,anchor=west,font=\sffamily\bfseries\fontsize{31}{32}\selectfont] at (.62,3.16){Idriss Merah};
+\node[mint,anchor=west,font=\sffamily\bfseries\Large] at (.68,1.87){Sustainable 6G networks};
+\node[white,anchor=west,font=\sffamily\normalsize] at (.68,.86){PHY--MAC modeling \quad MU-MIMO \quad RAN design};
+\foreach \ang/\clr in {15/cyan!39!white,-15/mint}{
+\begin{scope}[shift={(11.28,2.52)},rotate=\ang]
+\foreach \n in {1,...,8}{\fill[\clr,opacity=.13] (0,0)..controls (2,.09*\n) and (4.91,.067*\n)..(5.4,0)..controls (4.91,-.067*\n) and (2,-.09*\n)..cycle;}
+\draw[\clr,arr] (0,0)--(5.43,0);
+\end{scope}}
+\panel{10.83}{2.41}{sky}
+\phone{17.08}{4.02}{sky}\phone{17.08}{1.02}{sea}
+\node[white] at (13.81,4.18){$\mathbf h_1^H \mathbf w_1$};
+\node[mint] at (13.81,.87){$\mathbf h_2^H \mathbf w_2$};
+\end{tikzpicture}

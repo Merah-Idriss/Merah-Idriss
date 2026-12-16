@@ -4,13 +4,48 @@
 
 [MATLAB code](matlab/) · [Channel mobility](../../engineering/spatial-consistency/) · [Defense slides](docs/defense-slides.pdf) · [Poster](docs/spatial-consistency-poster.pdf) · [Internship manuscript](docs/internship-report.pdf)
 
-![A moving phone receives a direct signal and another signal reflected by the same surface at two locations.](../../assets/channel-mobility.svg)
+![A common reflection point changes delay along the trajectory. The receiver compares covariance over consecutive metres.](../../assets/illustrations/rendered/mobility.png)
 
 ## What changes when the receiver moves?
 
 Two phones on the same street can receive echoes from the same building. If a simulator generates an independent channel at every position, it loses that shared geometry. I studied how this affects the channel estimates used to select transmission rank and predict user throughput.
 
 I first generated spatially correlated channel parameters, then tracked the path lengths and arrival angles as the receiver moved. I connected this channel model to a network simulator to measure the effect on coverage and throughput.
+
+## From a shared street to a channel matrix
+
+A nearby receiver should sample the same random field. The [field generator](matlab/+sc/field.m) draws a bank of wave vectors and phases once, then evaluates that bank at every position $\mathbf r$. For correlation distance $d_c$ it targets
+
+$$
+Z(\mathbf r)=\sqrt{\frac{2}{M}}\sum_{m=1}^M
+\cos(\mathbf k_m^\top\mathbf r+\phi_m),
+\qquad
+\mathbb E[Z(\mathbf r)Z(\mathbf r+\Delta\mathbf r)]
+=e^{-\|\Delta\mathbf r\|/d_c}.
+$$
+
+Large-scale parameters vary across the route. At the ray level, the changing length $L_p(t)$ sets both delay and Doppler. With a frequency offset $\nu$ from the carrier, the [wideband response](matlab/+sc/track.m) can be written as
+
+$$
+H(t,\nu)=\sum_p A_p(t)\,
+e^{-j2\pi(f_c+\nu)L_p(t)/c},
+\qquad f_{D,p}=-\frac{f_c}{c}\frac{dL_p}{dt}.
+$$
+
+The matrix $A_p$ contains the ray amplitude, initial phase, polarization and array responses. Motion already changes the carrier phase. Multiplying by another Doppler phasor would count that motion twice.
+
+### How much does the spatial pattern change?
+
+[run_segments.m](matlab/run_segments.m) pools snapshots and frequency bins within each metre $j$ and compares the receive covariance to the first metre.
+
+$$
+R_j=\frac{1}{N_t N_f}\sum_{t,\nu} H(t,\nu)H(t,\nu)^H,
+\qquad
+s_j=\frac{\operatorname{Re}\operatorname{tr}(R_1^H R_j)}
+{\|R_1\|_F\|R_j\|_F}.
+$$
+
+Here $N_t$ counts time snapshots. Equal spatial patterns give $s_j=1$ even if the received powers differ. The normalization removes overall gain so the score captures the spatial structure.
 
 ## What the simulations showed
 
@@ -47,3 +82,5 @@ This figure comes from the public implementation with seed 24. The [code guide](
 **Supervisors** · Thierry Clessienne, Orange Innovation · Julien Sarrazin, Sorbonne Université
 
 [Research internships](../) · [Portfolio](../../)
+
+[TikZ source](../../assets/illustrations/drawings/mobility.tex) · [Illustrations](../../assets/illustrations/) · [Portfolio](../../)

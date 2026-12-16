@@ -4,13 +4,36 @@
 
 [MATLAB code](matlab/) · [Python code](python/) · [Field data](data/) · [Research poster](docs/angular-localization-poster.pdf) · [Internship manuscript](docs/internship-report.pdf)
 
-![A 4 × 4 array feeds a single receive port. The best frequency match for one simulated signal occurs at 50 degrees.](../../assets/langevin.svg)
+![The resonator array supplies a dictionary. The simulated score peaks at 50 degrees.](../../assets/illustrations/rendered/langevin.png)
 
 ## How can a single port reveal an arrival angle?
 
 An antenna array can estimate direction by comparing signals at several ports. I studied a compact antenna with **16 coupled resonators and a single port**. Its radiation pattern changes with frequency. A source arriving from a particular direction therefore leaves a characteristic pattern of amplitudes and phases across the band.
 
 I built a dictionary of these patterns from the simulated electric field. With azimuth fixed at 30°, each of the 37 candidate polar angles has a complex signature sampled at 220 frequencies. The receiver finds the signature that best matches the observation.
+
+## How a frequency sweep encodes direction
+
+The antenna has one output port. Across frequency, its responses form a vector. At fixed azimuth $\phi$, the default [field projection](matlab/+doa/dictionary.m) uses the Cartesian $y$ component of the spherical field and the propagation phase for range $r$.
+
+$$
+e_y(f,\theta)=\sin\phi\cos\theta\,E_\theta(f,\theta)+\cos\phi\,E_\phi(f,\theta),
+$$
+
+$$
+d_\theta(f)=e_y(f,\theta)e^{-j2\pi fr/c},
+\qquad \widetilde{\mathbf d}_\theta=
+\mathbf d_\theta/\|\mathbf d_\theta\|_2.
+$$
+
+An unknown complex gain can rotate or scale the entire vector. Eliminating it from the least-squares fit leaves a normalized correlation search,
+
+$$
+\widehat\theta=\underset{\theta\in\mathcal G}{\arg\max}\,
+\frac{|\mathbf d_\theta^H\mathbf y|}{\|\mathbf d_\theta\|_2\|\mathbf y\|_2}.
+$$
+
+For three simultaneous sources, [the receiver](matlab/+doa/match.m) first fits $Y=AS+N$ using the known three-row pilot matrix $S$. With independent rows, $\widehat A=YS^H(SS^H)^{-1}$. Each fitted column then gets its own angle search. A range error introduces a phase slope across frequency, which a single complex gain cannot absorb.
 
 ## What the experiments show
 
@@ -40,3 +63,5 @@ The supplied [complex field cuts](data/) let you run the examples without instal
 **Supervisors** · Julien de Rosny and Abdelwaheb Ourir, Institut Langevin
 
 [Research internships](../) · [Portfolio](../../)
+
+[TikZ source](../../assets/illustrations/drawings/langevin.tex) · [Illustrations](../../assets/illustrations/) · [Portfolio](../../)

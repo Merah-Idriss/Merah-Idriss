@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+\palette{lake}{sun}
+\wide
+\node[lbl] at (3.95,4.9){Decision time within one symbol};
+\draw[ax] (.56,2.35)--(7.43,2.35);
+\draw[a,ray] plot[domain=-2.25:2.25,samples=99] ({3.92+1.41*\x},{2.35+1.6*sin(180*\x+.005)/(\x*pi+.00008727)});
+\foreach \x in {-2,...,2}\fill[a] (3.92+1.41*\x,{2.35+1.6*(\x==0)}) circle(.067);
+\draw[b,ray] (4.625,2.35)--(4.625,3.369);
+\fill[b](4.625,3.369) circle(.07);
+\node[sm,b] at (5.71,3.57){$T/2$ late};
+\node[sm] at (3.96,1.1){Ideal Nyquist pulse};
+\draw[mist] (7.91,.54)--(7.91,4.86);
+\node[lbl] at (11.78,4.9){Simulated QPSK without noise};
+\plotaxes{9.2}{1.02}{15.43}{4.4}
+\foreach \y in {0,.5,1.0}\node[sm,left] at (9.2,1.02+2.33*\y){$\y$};
+\foreach \x in {0,2,4,6,7}\node[sm] at (9.2+.838*\x,.71){$\x/8$};
+\node[sm] at (12.13,.33){Timing offset divided by $T$};\node[sm,rotate=90] at (8.36,2.66){RMS EVM};
+\draw[b,line width=1.05pt] plot[mark=*,mark size=1.5pt] coordinates {(9.200,1.025) (10.038,1.413) (10.876,1.837) (11.714,2.302) (12.552,2.794) (13.390,3.277) (14.228,3.710) (15.066,4.056)};
+\end{tikzpicture}
