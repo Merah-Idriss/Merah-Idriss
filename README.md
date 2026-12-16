@@ -1,6 +1,6 @@
 [![Idriss Merah • Sustainable 6G networks • PHY–MAC modeling, MU-MIMO and RAN design](assets/illustrations/rendered/profile.png)](https://merah-idriss.github.io/Merah-Idriss/)
 
-[**Portfolio**](https://merah-idriss.github.io/Merah-Idriss/) &nbsp; · &nbsp; [Research CV](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [HAL](https://cv.hal.science/idriss-merah) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Research internships](internships/) &nbsp; · &nbsp; [Engineering projects](engineering/) &nbsp; · &nbsp; [Teaching](#teaching)
+[**Portfolio**](https://merah-idriss.github.io/Merah-Idriss/) &nbsp; · &nbsp; [CV (PDF)](Idriss-Merah-CV.pdf) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [HAL](https://hal.science/search/index?q=idriss+merah) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Research internships](internships/) &nbsp; · &nbsp; [Engineering projects](engineering/) &nbsp; · &nbsp; [Teaching](#teaching)
 
 I’m **Idriss Merah**, a PhD candidate at **Orange Innovation** and **L2S, CentraleSupélec, Université Paris-Saclay**. I study how many radio sites and antennas a network needs to give people reliable service as traffic changes.
 
@@ -17,7 +17,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 <sub>IEEE ICC 2026 · Glasgow &nbsp;·&nbsp; Published</sub><br>
 <a href="research/ran-pruning/"><strong>RAN pruning for sustainability</strong></a>
 <p>Which sites can we retire while preserving coverage and throughput at the cell edge?</p>
-<a href="research/ran-pruning/docs/ICC-2026-paper.pdf">Paper</a>&nbsp;· <a href="research/ran-pruning/run_icc2026.m">Code</a>&nbsp;· <a href="research/ran-pruning/docs/ICC-2026-presentation.pdf">Slides</a>&nbsp;· <a href="research/ran-pruning/docs/ICC-2026-poster.pdf">Poster</a>
+<a href="research/ran-pruning/docs/ICC-2026-paper.pdf">Paper</a>&nbsp;· <a href="https://hal.science/hal-05646634v1">HAL</a>&nbsp;· <a href="research/ran-pruning/run_icc2026.m">Code</a>&nbsp;· <a href="research/ran-pruning/docs/ICC-2026-presentation.pdf">Slides</a>&nbsp;· <a href="research/ran-pruning/docs/ICC-2026-poster.pdf">Poster</a>
 </td>
 </tr>
 <tr>
@@ -26,7 +26,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 <sub>IEEE GLOBECOM 2026 · Macao &nbsp;·&nbsp; Accepted manuscript</sub><br>
 <a href="research/mu-mimo/"><strong>MU-MIMO scheduling and energy efficiency</strong></a>
 <p>Which users can share a radio block, and when do extra antennas save energy per bit?</p>
-<a href="research/mu-mimo/docs/GLOBECOM-2026-paper.pdf">Paper</a>&nbsp;· <a href="research/mu-mimo/run_grouping.m">Code</a>&nbsp;· <a href="research/mu-mimo/docs/GLOBECOM-2026.pdf">Slides</a>&nbsp;· <a href="research/mu-mimo/docs/GLOBECOM-2026-poster.pdf">Poster</a>
+<a href="research/mu-mimo/docs/GLOBECOM-2026-paper.pdf">Paper</a>&nbsp;· <a href="https://hal.science/hal-05911868v1">HAL</a>&nbsp;· <a href="research/mu-mimo/run_grouping.m">Code</a>&nbsp;· <a href="research/mu-mimo/docs/GLOBECOM-2026.pdf">Slides</a>&nbsp;· <a href="research/mu-mimo/docs/GLOBECOM-2026-poster.pdf">Poster</a>
 </td>
 </tr>
 <tr>
@@ -35,7 +35,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 <sub>IEEE ICC 2027 &nbsp;·&nbsp; Submitted · Under peer review</sub><br>
 <a href="research/split-to-assist/"><strong>Split to Assist</strong></a>
 <p>How should two transmitters split a download when the phone needs both parts?</p>
-<a href="research/split-to-assist/docs/ICC-2027-preprint.pdf">Preprint</a>&nbsp;· <a href="research/split-to-assist/run_split_network.m">Code</a>&nbsp;· <a href="research/split-to-assist/docs/ICC-2027-presentation.pdf">Slides</a>&nbsp;· <a href="research/split-to-assist/docs/ICC-2027-poster.pdf">Poster</a>
+<a href="research/split-to-assist/docs/ICC-2027-preprint.pdf">Preprint</a>&nbsp;· <a href="https://hal.science/hal-05911906v1">HAL</a>&nbsp;· <a href="research/split-to-assist/run_split_network.m">Code</a>&nbsp;· <a href="research/split-to-assist/docs/ICC-2027-presentation.pdf">Slides</a>&nbsp;· <a href="research/split-to-assist/docs/ICC-2027-poster.pdf">Poster</a>
 </td>
 </tr>
 </table>
@@ -74,7 +74,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 <sub>École Nationale Polytechnique · Algiers &nbsp;·&nbsp; 2023</sub><br>
 <a href="internships/blind-speech-separation/"><strong>Blind Speech Separation (BSS)</strong></a>
 <p>Can seven microphones help separate three voices in a reverberant room? Joint work with Ahmed-Zakaria Ghecham.</p>
-<a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab">Code</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf">Slides</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf">Poster</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf">Manuscript</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-preprint.pdf">Paper (preprint)</a>
+<a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab">Code</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf">Slides</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf">Poster</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf">Manuscript</a>&nbsp;· <a href="internships/blind-speech-separation/docs/adaptive-whitening-preprint.pdf">Preprint (PDF)</a>&nbsp;· <a href="https://hal.science/hal-05911921v1">HAL</a>
 </td>
 </tr>
 <tr>

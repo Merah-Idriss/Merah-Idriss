@@ -2,7 +2,7 @@
 
 **Idriss Merah and Ahmed-Zakaria Ghecham** · École Nationale Polytechnique, Algiers · Engineering degree project defended on 26 June 2023
 
-[MATLAB code](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab) · [Defense slides](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf) · [Poster](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf) · [Engineering manuscript](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf) · [Paper preprint](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-preprint.pdf)
+[MATLAB code](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab) · [Defense slides](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf) · [Poster](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf) · [Engineering manuscript](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf) · [Preprint (PDF)](docs/adaptive-whitening-preprint.pdf) · [HAL record](https://hal.science/hal-05911921v1)
 
 ![Seven microphone channels pass through a time-frequency transform, adaptive whitening and IVA.](../../assets/illustrations/rendered/bss.png)
 
@@ -48,7 +48,9 @@ The diagonal cancels, leaving the cross-component terms. The final projection ex
 
 ## From the testbed to the preprint
 
-The [engineering dissertation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf) and [defense](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf) cover the algorithms and our experiments with a **UMA-16 v2** array. The [preprint](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-preprint.pdf), *Adaptive Whitening for Online Independent Vector Analysis in Blind Speech Separation Scenarios*, evaluates simulated reverberant mixtures with **seven microphones**.
+[Adaptive Whitening for Online Independent Vector Analysis in Blind Speech Separation Scenarios](https://hal.science/hal-05911921v1) · [Read the paper (PDF)](docs/adaptive-whitening-preprint.pdf)
+
+The [engineering dissertation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf) and [defense](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf) cover the algorithms and our experiments with a **UMA-16 v2** array. The preprint evaluates simulated reverberant mixtures with **seven microphones**.
 
 | Mean signal-to-interference ratio after convergence | Conventional NG-IVA | Adaptive whitening and NG-IVA |
 | --- | ---: | ---: |
