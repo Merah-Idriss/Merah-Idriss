@@ -1,51 +1,71 @@
-# Publications and conference material
+# PhD thesis research
 
-[Profile](../README.md) · [ORCID](https://orcid.org/0009-0009-4468-1497)
+[Profile](../README.md) · [Documents](../documents/) · [BibTeX](publications.bib) · [ORCID](https://orcid.org/0009-0009-4468-1497)
 
-[Research projects](../README.md#research) · [Document library](../documents/)
+**Idriss Merah** · Orange Innovation and L2S, CentraleSupélec, Université Paris-Saclay
 
-## IEEE GLOBECOM 2026 · Macao
+How much radio infrastructure does a network need to keep downloads fast as traffic changes? I study three decisions at different scales. An operator can remove a site, schedule users together on one array, or split a download between two transmitters. In each case, the decision changes how long transmitters stay busy and how much interference other users see.
 
-**A Unified PHY–MAC Queuing Theoretical Framework for MU-MIMO Optimization**
+## Conference papers
 
-Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac.
+### [RAN pruning for sustainability](ran-pruning/)
 
-The number of simultaneous beams depends on which files are still in progress. This work connects the choice of a user group to file completion times and array power.
+**IEEE ICC 2026 · Glasgow** · Published
 
-[Conference slides with appendix](mu-mimo/docs/GLOBECOM-2026.pdf) · [Two-cell MATLAB example](mu-mimo/)
+*Towards Network Design-to-Impact: RAN Pruning for Sustainability*
 
-[L2S announcement](https://l2s.centralesupelec.fr/sustainable-6g-research-chair/)
+Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac
 
-## IEEE ICC 2026 · Glasgow
+<a href="ran-pruning/"><img src="../assets/ran.png" width="560" alt="Two users reconnect to neighbouring base stations when the middle site closes."></a>
 
-**Towards Network Design-to-Impact: RAN Pruning for Sustainability**
+The search retained 10 of 14 sites. One layout reached 79.4% coverage and a fifth-percentile throughput of 5.00 Mbit/s. A second layout raised that throughput to 5.45 Mbit/s while coverage fell to 76.8%.
 
-Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac.
+[Paper](ran-pruning/docs/ICC-2026-paper.pdf) · [Code](ran-pruning/run_icc2026.m) · [Slides](ran-pruning/docs/ICC-2026-presentation.pdf) · [Poster](ran-pruning/docs/ICC-2026-poster.pdf) · [Publisher DOI](https://doi.org/10.1109/ICC59461.2026.11587681) · [DBLP](https://dblp.org/rec/conf/icc/MerahKECS26)
 
-A site with little traffic can still protect users near a cell boundary. This work asks which sites can be permanently decommissioned under coverage and throughput constraints.
+### [MU-MIMO scheduling and energy efficiency](mu-mimo/)
 
-[Click-through slides](ran-pruning/docs/ICC-2026-presentation.pdf) · [Poster](ran-pruning/docs/ICC-2026-poster.pdf) · [Public simulator](ran-pruning/)
+**IEEE GLOBECOM 2026 · Macao** · Accepted manuscript
 
-[Published paper and DOI](https://doi.org/10.1109/ICC59461.2026.11587681) · [BibTeX](publications.bib)
+*A Unified PHY–MAC Queuing Theoretical Framework for MU-MIMO Optimization*
 
-## Under review
+Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac
 
-**A Cross-Layer RAN Pruning Methodology for Sustainability** · IEEE Transactions on Wireless Communications
+<a href="mu-mimo/"><img src="../assets/queues.svg" width="560" alt="Three files are active. Two compatible users share this resource block."></a>
 
-Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac.
+The set of active downloads changes when a file finishes. Modeling this feedback links the grouping threshold to throughput and array power. In the reported sweep, a 16 × 8 array at ε = 0.4 achieved about 4.62 Mbit/J.
 
-The model follows spatial demand across changing cell boundaries and separates long-term deployment decisions from short-term sleep control. [Read the theoretical chapter](ran-pruning/theory/radio-network-design.pdf)
+[Paper](mu-mimo/docs/GLOBECOM-2026-paper.pdf) · [Code](mu-mimo/run_grouping.m) · [Slides](mu-mimo/docs/GLOBECOM-2026.pdf) · [Poster](mu-mimo/docs/GLOBECOM-2026-poster.pdf) · [L2S announcement](https://l2s.centralesupelec.fr/sustainable-6g-research-chair/)
 
-**Split to Assist: A Cross layer model for Inter-Cell Transmission Points in Massive MIMO Networks** · IEEE ICC 2027, Washington, D.C.
+### [Split to Assist](split-to-assist/)
 
-Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Berna Sayrac and Thierry Clessienne.
+**IEEE ICC 2027** · Submitted · Under peer review
 
-[A file-splitting example](split-to-assist/) asks how splitting a file across cooperating transmission points affects the time until both parts have arrived.
+*Split to Assist: A Cross layer model for Inter-Cell Transmission Points in Massive MIMO Networks*
 
-## Citation
+Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Berna Sayrac and Thierry Clessienne
 
-I. Merah, M. Kieffer, S.-E. Elayoubi, T. Clessienne and B. Sayraç, “Towards Network Design-to-Impact: RAN Pruning for Sustainability,” in *2026 IEEE International Conference on Communications (ICC)*, pp. 1–6, 2026. [Publisher DOI](https://doi.org/10.1109/ICC59461.2026.11587681) · [DBLP metadata](https://dblp.org/rec/conf/icc/MerahKECS26).
+<a href="split-to-assist/"><img src="../assets/split-to-assist.svg" width="560" alt="The base station sends 65% and the inter-cell transmission point sends 35% of one file to the same phone."></a>
 
-See [publications.bib](publications.bib) for the verified ICC citation. For GLOBECOM, use the official proceedings metadata when it becomes available.
+The two queues receive parts of the same request. Their activity can overlap, changing interference on both links. In the preprint’s scenario, all three activity models favor a split near 65% from the base station and 35% from the assisting point.
 
-The conference material and educational examples are public. The journal contribution is represented by its theory chapter. The original research datasets and unpublished results are excluded.
+[Preprint](split-to-assist/docs/ICC-2027-preprint.pdf) · [Code](split-to-assist/run_split_network.m) · [Slides](split-to-assist/docs/ICC-2027-presentation.pdf) · [Poster](split-to-assist/docs/ICC-2027-poster.pdf)
+
+## Journal extension
+
+### [A Cross-Layer RAN Pruning Methodology for Sustainability](ran-pruning/journal/)
+
+**Working draft** · In preparation for journal submission
+
+Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac
+
+<a href="ran-pruning/journal/"><img src="../assets/pruning-policies.svg" width="560" alt="Site availability under the original deployment, pruning, sleep and sleep after pruning."></a>
+
+A site that can sleep overnight may still be needed at peak demand. The extension tracks traffic across time and evaluates coverage, throughput, energy and operational carbon. The public simulator compares four deployment and sleep policies on generated demand.
+
+[Working draft](ran-pruning/journal/RAN-pruning-working-draft.pdf) · [Simulator](ran-pruning/run_ndi.m) · [Model source](ran-pruning/+ndi/) · [Illustrated chapter](ran-pruning/theory/radio-network-design.pdf)
+
+## Running and citing the work
+
+Start with the instructions on each project page. Run one project at a time to keep similarly named MATLAB functions separate. [Validation notes](../checks/) describe the checks on the public code. The values above come from the respective manuscripts. Public examples use generated networks and smaller simulation budgets.
+
+[Publication records](publications.bib) distinguish the published ICC paper, the accepted GLOBECOM manuscript, the submitted preprint and the working draft.

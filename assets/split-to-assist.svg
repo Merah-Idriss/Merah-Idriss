@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title description">
+  <title id="title">One file delivered over two concurrent links</title>
+  <desc id="description">At the approximate best split in the preprint, the serving base station sends 65 percent of the file and an inter-cell transmission point sends 35 percent to the same receiver. Both pieces must arrive.</desc>
+  <rect width="1200" height="480" fill="#fff0de"/>
+  <path d="M936 0 877 216 913 480H1200V0Z" fill="#ffe5c7"/>
+  <path d="M936 0 877 216 913 480" fill="none" stroke="#ad7351" stroke-width="3" stroke-dasharray="11 12"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- The two transmitters feed a common receiver. -->
+    <g stroke="#3941a0" stroke-width="9">
+      <path d="M78 310H228 M92 310 153 126 214 310 M112 253 193 253M132 190H174 M94 307 190 255 133 192 M211 307 115 255 173 192"/>
+      <path d="M124 92Q92 122 124 152 M182 92Q214 122 182 152 M101 64Q44 122 101 180 M205 64Q262 122 205 180"/>
+      <circle cx="153" cy="122" r="13" fill="#3941a0"/>
+    </g>
+    <g stroke="#007864" stroke-width="9">
+      <path d="M969 310H1097M1033 309V177 M994 308 1033 265 1072 308"/>
+      <rect x="1008" y="106" width="50" height="100" rx="10" fill="white"/>
+      <path d="M983 124Q951 156 983 188 M1083 124Q1115 156 1083 188M960 98Q900 156 960 214 M1106 98Q1166 156 1106 214"/>
+    </g>
+    <path d="M261 130 471 214 M454 179 471 214 434 226" stroke="#3941a0" stroke-width="10"/>
+    <path d="M909 162 721 217 M744 185 721 217 758 232" stroke="#007864" stroke-width="10"/>
+    <rect x="508" y="56" width="176" height="269" rx="27" stroke="#18234c" stroke-width="10" fill="white"/>
+    <path d="M570 81H622 M573 299H619" stroke="#18234c" stroke-width="9"/>
+    <path d="M550 121 H616 L646 151 V251 H550Z M616 121V151H646" stroke="#18234c" stroke-width="6" fill="#f3f5ff"/>
+    <path d="M570 176H625 M570 198H625 M570 220H596" stroke="#3941a0" stroke-width="8"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="bold" text-anchor="middle" fill="#18234c">
+    <text x="365" y="109" font-size="54" fill="#3941a0">65%</text>
+    <text x="809" y="121" font-size="54" fill="#007864">35%</text>
+    <text x="157" y="405" font-size="39">Base station</text>
+    <text x="1032" y="405" font-size="39">I-TRP</text>
+  </g>
+  <!-- The two lengths encode 65% and 35% of the same file. -->
+  <rect x="300" y="368" width="390" height="51" rx="7" fill="#3941a0"/>
+  <rect x="690" y="368" width="210" height="51" rx="7" fill="#007864"/>
+  <path d="M690 368V419" stroke="#fff0de" stroke-width="6"/>
+</svg>

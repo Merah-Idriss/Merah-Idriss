@@ -1,5 +1,18 @@
 # Validation notes
 
+## PhD research examples
+
+Run these commands from the respective project folders. Each row was checked in GNU Octave 9.4.0 with generated inputs.
+
+| Project | Checks | Scope |
+| --- | --- | --- |
+| [ICC 2026](../research/ran-pruning/) | `test_icc2026()` | Expected retained count, association, load limits, throughput and coverage priorities |
+| [GLOBECOM 2026](../research/mu-mimo/) | `check_mu_mimo()` | Analytical fixtures, rank, queue activity, per-realization processing and the two-cell example |
+| [Split to Assist](../research/split-to-assist/) | `test_split()` | Conditional activity, rate bounds, I-TRP placement, channel caching and an 18-configuration network run |
+| [Journal extension](../research/ran-pruning/journal/) | `test_ndi()` | Load balance, site retention, SVD power allocation, sleep and wake transitions |
+
+The Split to Assist driver also completed the 41-point split grid for three activity models with the small example settings. These checks cover the public examples. Full conference simulation budgets, private operator studies and native MATLAB execution remain unverified.
+
 ## Eight portable projects
 
 With the repository root as the current directory in MATLAB or GNU Octave, run

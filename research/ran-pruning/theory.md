@@ -2,7 +2,7 @@
 
 *An educational note — Idriss Merah's research portfolio*
 
-This guide introduces the modeling chain behind the design-to-impact research direction. It is an independently phrased introduction, not a copy or complete derivation of the manuscript under review. No manuscript-specific experimental settings, figures or numerical conclusions are reproduced.
+This guide explains how site placement, radio rates and traffic determine service quality. The [journal extension](journal/) develops the full methodology. The [public simulator](run_ndi.m) illustrates the four policies with generated demand.
 
 ## 1. From physical infrastructure to service regions
 
@@ -113,4 +113,3 @@ Power multiplied by time gives energy; the units must be consistent. Operational
 5. Compare designs with a common reference demand, recording assumptions.
 
 The small [Python demonstration](network.py) and [MATLAB load solver](solve_load.m) implement a scalar, discretized illustration of this chain, not the operator simulator or the full journal methodology.
-

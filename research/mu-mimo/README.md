@@ -1,10 +1,18 @@
-# How traffic changes MU-MIMO scheduling
+# A Unified PHY–MAC Queuing Theoretical Framework for MU-MIMO Optimization
 
-![Three files in progress and two users sharing one resource block](../../assets/queues.svg)
+**IEEE GLOBECOM 2026 · Macao** · Accepted manuscript
 
-[IEEE GLOBECOM 2026 slides](docs/GLOBECOM-2026.pdf) · [Model entry point](run_grouping.m) · [Analytical checks](tests/test_metrics.m)
+Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac
+
+[Paper](docs/GLOBECOM-2026-paper.pdf) · [Code](run_grouping.m) · [Slides](docs/GLOBECOM-2026.pdf) · [Poster](docs/GLOBECOM-2026-poster.pdf) · [All PhD research](../)
+
+<img src="../../assets/queues.svg" width="760" alt="Three files are active. Two compatible users share this resource block.">
 
 A base station has three transfers in progress. Two users have nearly orthogonal channels and can share a resource block. If one finishes, the next pair might be harder to separate. A model that fixes the number of simultaneous beams misses that change.
+
+In Figure 5 of the [accepted manuscript](docs/GLOBECOM-2026-paper.pdf), the best tested combination is a 16 × 8 array with a grouping threshold of 0.4, reaching approximately 4.62 Mbit/J. The two-cell example below isolates the feedback between grouping, service rates and queue occupancy.
+
+[Network experiments](experiments/) · [Source code](src/) · [Analytical checks](tests/test_metrics.m) · [BibTeX](../publications.bib)
 
 ## Change the grouping threshold
 
@@ -44,39 +52,34 @@ The [integration test](tests/test_unpooled.m) compares a constant-rate queue wit
 
 ```mermaid
 flowchart TD
- A[Spatial network and channel samples] --> B[Rank PMF]
- A --> C[Per-realization cached link powers]
- B --> D[State-dependent service rates]
- C --> D
- D --> E[Queue occupancy and activity]
- E --> D
- E --> F[Throughput and coverage]
- F --> G[Power and energy-efficiency indicators]
+    A["User locations and channels"] --> B["Scheduled group sizes"]
+    A --> C["Signal and interference powers"]
+    B --> D["Service rates by queue state"]
+    C --> D
+    D --> E["Queue occupancy and cell activity"]
+    E --> D
+    E --> F["Coverage and throughput"]
+    F --> G["Energy efficiency"]
 ```
 
-- `src/`: channel model, bounded Voronoi geometry, per-realization physical layer, queue iteration, power model.
-- `restored/`: reconstructed or compatibility functions, including rank calibration, metrics and plotting.
-- `experiments/`: orthogonality, traffic and antenna-configuration sweeps.
-- `tests/`: small numerical fixtures.
-- `figures/`: plotting utilities.
+## Network experiments in MATLAB
 
-## Full network experiments in MATLAB
+Run the following commands with **research/mu-mimo** as the current folder.
 
-Use a recent MATLAB release; the network generation uses Statistics and Machine Learning Toolbox (`poissrnd`) and `polyshape`. Parallel Computing Toolbox is optional for the drivers.
-
-```matlab
-cd research/mu-mimo
+~~~matlab
 setup_project
 check_project
-```
+~~~
 
-The longer scripts in `experiments/` run research sweeps. They write new locally generated files to `results/`. Begin with small Monte Carlo counts and inspect stability and convergence independently.
+The network generator uses `poissrnd` from Statistics and Machine Learning Toolbox and MATLAB’s `polyshape`. Parallel Computing Toolbox is optional. The [experiment scripts](experiments/) vary orthogonality, traffic and array size. They write generated outputs under `results/`.
 
-## Technical notes
+| Directory | Contents |
+| --- | --- |
+| [src](src/) | Spatial channels, bounded Voronoi geometry, per-realization link powers, queues and power |
+| [restored](restored/) | Reconstructed rank calibration, service rates, metrics and plotting functions |
+| [tests](tests/) | Small numerical checks for the solver and reporting functions |
+| [figures](figures/) | Network, cell and distribution plots |
 
-The abstraction conditions scheduled rank on queue occupancy and uses state-dependent aggregate service rates in a birth–death-style approximation. A geometric tail is used past the finite queue-state head. Activity is solved separately per user realization. Coverage and rate summaries are then aggregated rather than pooling all geometries before solving.
+The public code includes reconstructed routines. Site placement enforces a minimum spacing, and the rank model uses an approximate admission probability. Some historical plotting scripts apply display scaling. Use the underlying numerical metrics when comparing designs. The small checks validate special cases and the two-cell workflow. They do not establish numerical reproduction of the conference experiments.
 
-**Provenance and limitations:** this is a curated, partly reconstructed MATLAB version, not a certified byte-identical copy of the conference code. The geometry generator samples planar Poisson user counts and then marks each position with a height; its site placement uses a spacing constraint rather than an unrestricted PPP. Compatibility names for alternative rank PMFs can alias the same reconstructed PMF. Some reporting scripts retain historical scaling conventions; these should not be confused with physical throughput or energy-efficiency gains. The interference closure and channel calibration are approximations; the smaller numerical checks do not establish reproduction of the full conference study. No archived simulation results are distributed.
-
-
-[Back to the profile](../../README.md)
+[PhD thesis research](../) · [Profile](../../README.md)

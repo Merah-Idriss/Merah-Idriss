@@ -1,60 +1,48 @@
-# Network Design to Impact
+# Towards Network Design-to-Impact: RAN Pruning for Sustainability
 
-![The middle cell disappears and its users associate with the remaining sites](../../assets/ran.png)
+**IEEE ICC 2026 · Glasgow** · Published
 
-[Theory chapter](theory/radio-network-design.pdf) · [LaTeX source](theory/radio-network-design.tex) · [IEEE ICC 2026 slides](docs/ICC-2026-presentation.pdf) · [Poster](docs/ICC-2026-poster.pdf)
+Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac
 
-A lightly used base station can still be important. A user who moves to the next cell may require much more airtime for the same file. That extra activity increases interference elsewhere. This MATLAB simulator follows the effect of a site decision through the whole network.
+[Paper](docs/ICC-2026-paper.pdf) · [Code](run_icc2026.m) · [Slides](docs/ICC-2026-presentation.pdf) · [Poster](docs/ICC-2026-poster.pdf) · [All PhD research](../)
 
-[Published ICC paper](https://doi.org/10.1109/ICC59461.2026.11587681) · [Short mathematical guide](theory.md)
+<img src="../../assets/ran.png" width="760" alt="Two users reconnect to neighbouring base stations when the middle site closes.">
 
-## Try it
+A lightly loaded site can still be important to users near a cell boundary. When it closes, they move to neighbouring sites. The extra traffic and longer links change interference across the network. Every proposed removal therefore requires a new load equilibrium.
 
-Run from **research/ran-pruning** in MATLAB or GNU Octave. The example creates a grid, nine sites with randomized offsets and a moving traffic hotspot. It has no file inputs.
+[Publisher DOI](https://doi.org/10.1109/ICC59461.2026.11587681) · [BibTeX](../publications.bib) · [Journal extension](journal/)
+
+## From 14 sites to 10
+
+Table I in the [paper](docs/ICC-2026-paper.pdf) compares two ways to choose among the smallest feasible deployments. Giving priority to coverage protects more of the area. Giving priority to throughput improves service for the slowest users.
+
+| Deployment in the paper | Sites | Coverage | Fifth-percentile rate |
+| --- | ---: | ---: | ---: |
+| Original | 14 | 86.2% | 6.90 Mbit/s |
+| Bernoulli, throughput priority | 10 | 76.8% | 5.45 Mbit/s |
+| Bernoulli, coverage priority | 10 | 79.4% | 5.00 Mbit/s |
+| Greedy | 11 | 81.9% | 6.08 Mbit/s |
+
+## Run the conference example
+
+Open **research/ran-pruning** in MATLAB or GNU Octave. The first call checks the retention law and the service constraints. The second prints a comparison. The third returns the selected masks and per-user metrics.
 
 ~~~matlab
-test_ndi();
-run_ndi();                     % Compare the four policies
-c = ndi_config();
-c.power = 'waterfill';         % Allocate power across singular modes
-r = run_ndi(c);
-t = r.search.peakPeriod;
-disp([r.baseline.period(t).rho r.pruned.period(t).rho])
+test_icc2026()
+run_icc2026()
+r = run_icc2026(4000, 34);
+disp(find(~r.edgePriority.active))
 ~~~
 
-The baseline keeps all sites available. **Sleep** temporarily deactivates some sites. **Pruning** permanently decommissions sites. **Combined** allows the remaining sites to sleep. The output shows installed site count, worst-period coverage, worst-period fifth-percentile throughput and energy across the time horizon.
+[run_icc2026.m](run_icc2026.m) adapts Algorithm 1 to an independent, generated layout. It calibrates $p_x=\min(1,\xi\rho_x)$ so that the expected retained count equals $\lceil 0.7N\rceil$. Each distinct candidate passes through the [load solver](+ndi/solve.m). A feasible layout must remain stable and retain at least 88% of baseline coverage and 73% of baseline fifth-percentile throughput. Greedy removal re-ranks site loads after every accepted change.
 
-## How to read the model
+The public example conditions on 14 sites in a 1.6 km square. It uses a fixed spatial grid, single-stream Rayleigh channel norms, independent shadowing and a numerical exterior-interference integral. The paper uses a larger stochastic study with a finite-ray channel. The table above reports the paper’s values. The code produces its own comparison.
 
-1. [Generate the scenario](+ndi/scenario.m). Each grid point keeps its own demand when service boundaries change. The same small-scale fading draws are reused to compare policies. Channel power is normalized in expectation.
-2. [Solve the coupled loads](+ndi/solve.m). Each terminal selects its nearest available site. The desired signal uses SVD beamforming. Interference uses an isotropic mean weighted by neighbouring activity.
-3. [Search for a deployment](+ndi/plan.m). Score sites by load, local outage, edge-service deficit and isolation. Explore single removals and random masks. Test the peak interval first, then verify every period. Prefer fewer installed sites and use the minimum service margin to break ties.
-4. [Operate the deployment](+ndi/operate.m). Try sleeping lightly loaded sites in turn. Recompute the equilibrium before accepting each move. Record wake-up energy only on actual transitions. Check service after the sleep decision.
+## Related models
 
-At point $i$, demand $d_i$ and peak rate $C_i$ are both in bit/s. If $a(i)$ is the serving site, required service time per second and the actual activity fraction are
+- [Journal extension and simulator](journal/) adds multi-layer MIMO, a moving demand hotspot, sleep decisions and energy accounting.
+- [Illustrated chapter](theory/radio-network-design.pdf) · [LaTeX source](theory/radio-network-design.tex) · [Mathematical guide](theory.md)
+- [Single-site removal](ran_demo.m) uses a compact scalar MATLAB model and demand-weighted edge rates. Run `ran_demo(false)` and `test_load()` in MATLAB.
+- [Python model](network.py) uses the standard library. Run `python network.py` and `python -m unittest -v test_network.py` in this folder with Python 3.10 or later.
 
-$$
-u_x=\sum_{i:a(i)=x}\frac{d_i}{C_i(\boldsymbol{\rho})},
-\qquad \rho_x=\min(1,u_x).
-$$
-
-A converged solution can still be overloaded. Inspect **offered** for the uncapped values. The reported coverage averages the event that at least one layer meets the SINR threshold. The throughput distribution uses equal-area samples.
-
-## Scope of the public edition
-
-This compact adaptation of the NDI simulator retains the offered-load, SVD power and nearest-neighbour calculations. The scenario generator, sequential solver and policy loop are written for a reproducible teaching example. It uses flat Rayleigh fading, fixed rank and a finite observation region. The water-filling option considers thermal noise when allocating power. It does not optimize inter-cell interference jointly.
-
-The [chapter](theory/radio-network-design.pdf) develops the model behind the journal work currently under review. Its diagrams are conceptual. The example uses independent illustrative settings and cannot reproduce the operator study. The conference slides and poster cover the earlier ICC paper.
-
-## Other examples
-
-For a compact [Python model](network.py) with a single traffic field, run the following in this folder with Python 3.10 or later.
-
-~~~bash
-python network.py
-python -m unittest -v test_network.py
-~~~
-
-For a single-site-removal comparison in MATLAB, run **ran_demo(false)** and **test_load()**. [solve_load.m](solve_load.m) computes demand-weighted edge rates in that example. The main simulator above uses area weighting.
-
-[Back to the profile](../../README.md)
+[PhD thesis research](../) · [Profile](../../README.md)

@@ -3,10 +3,13 @@ function out = split_demo(showPlot)
 %   Fixed peak rates isolate the queueing effect. Each column is a design.
 %   The background traffic and the additional stream are in Mbit/s.
     if nargin<1, showPlot=true; end
-    beta = 0:.01:1;
+    % Keep the original column order and helper-fraction output. In the
+    % preprint beta is the serving BS share, complementary to that fraction.
+    helperShare = 0:.01:1;
+    beta = 1 - helperShare;
     links.ue = [1;1];
     links.toUE = sparse([1 1]);
-    links.fraction = [1-beta; beta];
+    links.fraction = [beta; helperShare];
     peak = [24;9]*ones(size(beta));
     background = [13;1];
     volume = 6;
@@ -22,12 +25,12 @@ function out = split_demo(showPlot)
         loadByLink(2,both),'load_dependent');
     assert(all(bounds.tightLower<=bounds.tightUpper+1e-10));
     assert(all(abs(bounds.tightLower([1 end])-bounds.tightUpper([1 end]))<1e-10));
-    out = struct('fraction',beta,'rate',bounds,'load',loadByLink,'busyUpper',busyUpper);
+    out = struct('fraction',helperShare,'beta',beta,'rate',bounds,'load',loadByLink,'busyUpper',busyUpper);
     if showPlot
         figure('Color','w');
         plot(beta,bounds.tightLower,'LineWidth',2,'Color',[.18 .19 .57]); hold on;
         plot(beta,bounds.tightUpper,'--','LineWidth',2,'Color',[.91 .43 .08]);
-        xlabel('Fraction sent by the helper'); ylabel('File throughput bound (Mbit/s)');
+        xlabel('File fraction sent by the base station'); ylabel('File throughput bound (Mbit/s)');
         legend('Lower','Upper','Location','best'); grid on; box off;
     end
 end

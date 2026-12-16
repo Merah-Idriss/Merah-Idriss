@@ -1,37 +1,60 @@
 ![Idriss Merah • Sustainable 6G networks • PHY–MAC modeling, MU-MIMO and RAN design](assets/profile.png)
 
-[**Research CV**](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [Conference talks](research/) &nbsp; · &nbsp; [Run the code](engineering/)
+[**Research CV**](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Engineering](engineering/)
 
 I’m **Idriss Merah**, a PhD candidate at **Orange Innovation** and **L2S, CentraleSupélec, Université Paris-Saclay**. I study how many radio sites and antennas a network needs to give people reliable service as traffic changes.
 
-A question I keep coming back to is what happens to a download when the nearest base station disappears. The next site takes over the file. It may now stay busy longer, creating interference for users in another cell. I build MATLAB models that follow that chain from the radio link to the time it takes to finish a transfer.
+I connect the radio link to the time it takes to finish a download. When a base station closes, its users move to neighbouring cells. Those stations may then transmit for longer, changing the interference and waiting times that other users experience.
 
-## Research
+<a name="research"></a>
+
+## PhD thesis research
 
 <table>
 <tr>
-<td width="50%" valign="top">
-<a href="research/ran-pruning/"><img src="assets/ran.png" alt="The two marked users switch to neighbouring cells after the middle site closes"></a>
-<br><br>
-<strong>Which sites can we decommission?</strong>
-<br><sub>IEEE ICC 2026 &nbsp;·&nbsp; Glasgow</sub>
-<p>Compare permanent site removal with sleep mode. Follow the same traffic through both decisions and check coverage, cell-edge throughput and energy use.</p>
-<a href="research/ran-pruning/"><strong>Simulator</strong></a> · <a href="research/ran-pruning/theory/radio-network-design.pdf">Book chapter</a> · <a href="research/ran-pruning/docs/ICC-2026-presentation.pdf">Slides</a>
+<td width="37%" valign="middle"><a href="research/ran-pruning/"><img width="100%" src="assets/ran.png" alt="Two users reconnect to neighbouring base stations when the middle site closes."></a></td>
+<td width="63%" valign="middle">
+<sub>IEEE ICC 2026 · Glasgow &nbsp;·&nbsp; Published</sub><br>
+<a href="research/ran-pruning/"><strong>RAN pruning for sustainability</strong></a>
+<p>Which sites can we retire while preserving coverage and throughput at the cell edge?</p>
+<a href="research/ran-pruning/docs/ICC-2026-paper.pdf">Paper</a>&nbsp;· <a href="research/ran-pruning/run_icc2026.m">Code</a>&nbsp;· <a href="research/ran-pruning/docs/ICC-2026-presentation.pdf">Slides</a>&nbsp;· <a href="research/ran-pruning/docs/ICC-2026-poster.pdf">Poster</a>
 </td>
-<td width="50%" valign="top">
-<a href="research/mu-mimo/"><img src="assets/queues.svg" alt="Two of three active transfers share a radio block"></a>
-<br><br>
-<strong>Which users should share a beamforming array?</strong>
-<br><sub>IEEE GLOBECOM 2026 &nbsp;·&nbsp; Macao</sub>
-<p>Change the MU-MIMO grouping threshold. Trace its effect on spatial interference, the number of transfers in progress and the power drawn by the array.</p>
-<a href="research/mu-mimo/"><strong>MATLAB model</strong></a> · <a href="research/mu-mimo/src/queue/">Queue solver</a> · <a href="research/mu-mimo/docs/GLOBECOM-2026.pdf">Slides</a>
+</tr>
+<tr>
+<td width="37%" valign="middle"><a href="research/mu-mimo/"><img width="100%" src="assets/queues.svg" alt="Three files are active. Two compatible users share this resource block."></a></td>
+<td width="63%" valign="middle">
+<sub>IEEE GLOBECOM 2026 · Macao &nbsp;·&nbsp; Accepted manuscript</sub><br>
+<a href="research/mu-mimo/"><strong>MU-MIMO scheduling and energy efficiency</strong></a>
+<p>Which users can share a radio block, and when do extra antennas save energy per bit?</p>
+<a href="research/mu-mimo/docs/GLOBECOM-2026-paper.pdf">Paper</a>&nbsp;· <a href="research/mu-mimo/run_grouping.m">Code</a>&nbsp;· <a href="research/mu-mimo/docs/GLOBECOM-2026.pdf">Slides</a>&nbsp;· <a href="research/mu-mimo/docs/GLOBECOM-2026-poster.pdf">Poster</a>
+</td>
+</tr>
+<tr>
+<td width="37%" valign="middle"><a href="research/split-to-assist/"><img width="100%" src="assets/split-to-assist.svg" alt="The base station sends 65% and the inter-cell transmission point sends 35% of one file to the same phone."></a></td>
+<td width="63%" valign="middle">
+<sub>IEEE ICC 2027 &nbsp;·&nbsp; Submitted · Under peer review</sub><br>
+<a href="research/split-to-assist/"><strong>Split to Assist</strong></a>
+<p>How should two transmitters split a download when the phone needs both parts?</p>
+<a href="research/split-to-assist/docs/ICC-2027-preprint.pdf">Preprint</a>&nbsp;· <a href="research/split-to-assist/run_split_network.m">Code</a>&nbsp;· <a href="research/split-to-assist/docs/ICC-2027-presentation.pdf">Slides</a>&nbsp;· <a href="research/split-to-assist/docs/ICC-2027-poster.pdf">Poster</a>
 </td>
 </tr>
 </table>
 
-**[Split to Assist](research/split-to-assist/)** · If two transmission points share a file, completion depends on the slower part. This [small example](research/split-to-assist/split_demo.m) explores how to choose the split. The associated paper is under review.
+### Journal extension
 
-[Publications and conference presentations](research/) · [Document library](documents/)
+<table>
+<tr>
+<td width="37%" valign="middle"><a href="research/ran-pruning/journal/"><img width="100%" src="assets/pruning-policies.svg" alt="Site availability under four policies as demand changes."></a></td>
+<td width="63%" valign="middle">
+<sub>Extension of IEEE ICC 2026 &nbsp;·&nbsp; In preparation</sub><br>
+<a href="research/ran-pruning/journal/"><strong>A Cross-Layer RAN Pruning Methodology for Sustainability</strong></a>
+<p>Which sites can close permanently, and which should wake up when demand rises?</p>
+<a href="research/ran-pruning/journal/RAN-pruning-working-draft.pdf">Working draft</a>&nbsp;· <a href="research/ran-pruning/run_ndi.m">Simulator</a>&nbsp;· <a href="research/ran-pruning/theory/radio-network-design.pdf">Illustrated chapter</a>
+</td>
+</tr>
+</table>
+
+[Research overview and citations](research/) · [Document library](documents/)
 
 ## Engineering
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title description">
+<title id="title">Permanent pruning and temporary sleep over three demand periods</title>
+<desc id="description">The same three site positions are shown at low, peak and low demand. Pruning removes a site permanently. Sleeping equipment can resume service at the peak. The diagram is conceptual.</desc>
+<rect width="1200" height="480" fill="#eaf3ff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#18234c"><g font-size="36" text-anchor="middle" font-weight="bold">
+<text x="480" y="57">Quiet</text><text x="746" y="57">Peak</text><text x="1012" y="57">Quiet</text>
+</g>
+<rect x="627" y="78" width="238" height="289" rx="20" fill="#d2e4ff"/>
+<path d="M48 77H1152 M48 370H1152" stroke="#91abd0" stroke-width="2"/>
+<text x="58" y="130" font-size="38" font-weight="bold">Original</text>
+<circle cx="417" cy="118" r="20" fill="#087965"/>
+<circle cx="480" cy="118" r="20" fill="#087965"/>
+<circle cx="543" cy="118" r="20" fill="#087965"/>
+<circle cx="683" cy="118" r="20" fill="#087965"/>
+<circle cx="746" cy="118" r="20" fill="#087965"/>
+<circle cx="809" cy="118" r="20" fill="#087965"/>
+<circle cx="949" cy="118" r="20" fill="#087965"/>
+<circle cx="1012" cy="118" r="20" fill="#087965"/>
+<circle cx="1075" cy="118" r="20" fill="#087965"/>
+<text x="58" y="200" font-size="38" font-weight="bold">Pruning</text>
+<circle cx="417" cy="188" r="20" fill="#087965"/>
+<circle cx="480" cy="188" r="20" fill="#087965"/>
+<path d="M530 175l26 26m0-26l-26 26" stroke="#c14c0b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="683" cy="188" r="20" fill="#087965"/>
+<circle cx="746" cy="188" r="20" fill="#087965"/>
+<path d="M796 175l26 26m0-26l-26 26" stroke="#c14c0b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="949" cy="188" r="20" fill="#087965"/>
+<circle cx="1012" cy="188" r="20" fill="#087965"/>
+<path d="M1062 175l26 26m0-26l-26 26" stroke="#c14c0b" stroke-width="8" stroke-linecap="round"/>
+<text x="58" y="270" font-size="38" font-weight="bold">Sleep</text>
+<circle cx="417" cy="258" r="20" fill="#087965"/>
+<circle cx="480" cy="258" r="20" fill="#087965"/>
+<circle cx="543" cy="258" r="18" stroke="#3941a0" fill="#fff" stroke-width="5"/><path d="M534 258h18" stroke="#3941a0" stroke-linecap="round" stroke-width="5"/>
+<circle cx="683" cy="258" r="20" fill="#087965"/>
+<circle cx="746" cy="258" r="20" fill="#087965"/>
+<circle cx="809" cy="258" r="20" fill="#087965"/>
+<circle cx="949" cy="258" r="20" fill="#087965"/>
+<circle cx="1012" cy="258" r="20" fill="#087965"/>
+<circle cx="1075" cy="258" r="18" stroke="#3941a0" fill="#fff" stroke-width="5"/><path d="M1066 258h18" stroke="#3941a0" stroke-linecap="round" stroke-width="5"/>
+<text x="58" y="340" font-size="38" font-weight="bold">Combined</text>
+<circle cx="417" cy="328" r="20" fill="#087965"/>
+<circle cx="480" cy="328" r="18" stroke="#3941a0" fill="#fff" stroke-width="5"/><path d="M471 328h18" stroke="#3941a0" stroke-linecap="round" stroke-width="5"/>
+<path d="M530 315l26 26m0-26l-26 26" stroke="#c14c0b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="683" cy="328" r="20" fill="#087965"/>
+<circle cx="746" cy="328" r="20" fill="#087965"/>
+<path d="M796 315l26 26m0-26l-26 26" stroke="#c14c0b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="949" cy="328" r="20" fill="#087965"/>
+<circle cx="1012" cy="328" r="18" stroke="#3941a0" fill="#fff" stroke-width="5"/><path d="M1003 328h18" stroke="#3941a0" stroke-linecap="round" stroke-width="5"/>
+<path d="M1062 315l26 26m0-26l-26 26" stroke="#c14c0b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="150" cy="423" r="20" fill="#087965"/><text x="190" y="435" font-size="36">Active</text>
+<circle cx="495" cy="423" r="18" stroke="#3941a0" fill="#fff" stroke-width="5"/><path d="M486 423h18" stroke="#3941a0" stroke-linecap="round" stroke-width="5"/><text x="535" y="435" font-size="36">Asleep</text>
+<path d="M817 410l26 26m0-26l-26 26" stroke="#c14c0b" stroke-width="8" stroke-linecap="round"/><text x="870" y="435" font-size="36">Removed</text>
+</g></svg>
