@@ -1,6 +1,6 @@
 ![Idriss Merah • Sustainable 6G networks • PHY–MAC modeling, MU-MIMO and RAN design](assets/illustrations/rendered/profile.png)
 
-[**Research CV**](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Research internships](internships/) &nbsp; · &nbsp; [Engineering projects](engineering/)
+[**Research CV**](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [HAL](https://cv.hal.science/idriss-merah) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Research internships](internships/) &nbsp; · &nbsp; [Engineering projects](engineering/)
 
 I’m **Idriss Merah**, a PhD candidate at **Orange Innovation** and **L2S, CentraleSupélec, Université Paris-Saclay**. I study how many radio sites and antennas a network needs to give people reliable service as traffic changes.
 
