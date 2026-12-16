@@ -1,7 +1,7 @@
 # Idriss Merah
 
 **Wireless communications researcher** · Île-de-France, France<br>
-[LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) · [ORCID](https://orcid.org/0009-0009-4468-1497) · [GitHub](https://github.com/Merah-Idriss)
+[LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) · [ORCID](https://orcid.org/0009-0009-4468-1497) · [HAL](https://cv.hal.science/idriss-merah) · [GitHub](https://github.com/Merah-Idriss)
 
 ## Research and engineering
 
