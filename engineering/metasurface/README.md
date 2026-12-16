@@ -1,6 +1,6 @@
 # Direction finding with a frequency-diverse aperture
 
-**Institut Langevin · Array signal processing**
+Part of the [Institut Langevin research internship](../../internships/langevin/) · [CST field data](../../internships/langevin/data/) · [MATLAB experiments](../../internships/langevin/matlab/)
 
 ![Matched frequency signatures for three on-grid emitters](../../assets/direction-finding.svg)
 
@@ -25,8 +25,8 @@ The peak is insensitive to an unknown complex gain. The example assumes linearly
 
 The [single-source model](localize.m) uses a resonant aperture. Run **localize(true)** to compare it with the three-pilot example above.
 
-[All projects](../README.md)
+## Use the simulated fields
 
-## Research poster
+The [internship project](../../internships/langevin/) replaces the analytical examples above with the original complex field samples. It also examines noise and range mismatch.
 
-[Angular Localization of Radio Frequency Sources Using Metasurface Antennas (PDF)](docs/metasurface-research-poster.pdf). The original poster presents the CST antenna geometry, frequency-diverse dictionary and angular localization.
+[Research poster](../../internships/langevin/docs/angular-localization-poster.pdf) · [Internship report](../../internships/langevin/docs/internship-report.pdf) · [Engineering examples](../)

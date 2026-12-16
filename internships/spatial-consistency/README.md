@@ -14,12 +14,13 @@ I first generated spatially correlated channel parameters, then tracked the path
 
 ## What the simulations showed
 
-In the experiment reported in [Table 5.4 of the manuscript](docs/internship-report.pdf), spatial consistency reduced fifth-percentile throughput by **39.6%**. The highest-throughput users saw a small increase. The choice of channel model changed different parts of the distribution in different directions.
+In the simulation shown on [slide 40 of the defense](docs/defense-slides.pdf) and the [research poster](docs/spatial-consistency-poster.pdf), including spatial consistency lowered the predicted fifth-percentile throughput by **39.6%**. The 95th percentile rose by **3.5%**. The choice of channel model mattered most for users with the lowest rates.
 
 | User throughput | Without spatial consistency | With spatial consistency |
 | --- | ---: | ---: |
 | 5th percentile | 26.5 Mbit/s | 16.0 Mbit/s |
 | Median | 60.45 Mbit/s | 47.2 Mbit/s |
+| 75th percentile | 86.65 Mbit/s | 75.2 Mbit/s |
 | 95th percentile | 142.5 Mbit/s | 147.5 Mbit/s |
 
 These figures come from the original network study. The public MATLAB project covers the channel and mobility calculations. It uses synthetic geometry and does not include the operator’s network simulator or data.
@@ -29,6 +30,19 @@ These figures come from the original network study. The public MATLAB project co
 1. **[Channel mobility](../../engineering/spatial-consistency/)** follows a direct path and two reflections. Look for the instant when each Doppler shift changes sign.
 2. **[Spatial consistency](matlab/spatial_correlation.m)** measures correlation as a function of distance and compares it with the exponential model.
 3. **[Wideband MIMO](matlab/)** expands the channel into 12 clusters of 20 rays plus a direct component. Run a fixed-user grid, a continuous trajectory or a trajectory with periodic updates to the scatterers.
+
+## Run the defense route
+
+From the [MATLAB directory](matlab/), run the [25 m track study](matlab/run_track_study.m) to see how quickly the spatial pattern at the receiver changes. Each point summarises a one-metre segment, with the first segment as the reference.
+
+~~~matlab
+s = run_track_study(true);
+disp([s.startM(:) s.similarity(:)])
+~~~
+
+![Simulated covariance similarity and RMS delay spread over the 25 m route at 3.5 GHz.](docs/track-study.svg)
+
+This figure comes from the public implementation with seed 24. The [code guide](matlab/#follow-the-25-m-route-from-the-defense) explains the calculation and how it relates to the original study.
 
 **Supervisors** · Thierry Clessienne, Orange Innovation · Julien Sarrazin, Sorbonne Université
 

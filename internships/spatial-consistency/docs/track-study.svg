@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="591" viewBox="0 0 1160 591" role="img" aria-labelledby="name detail">
+<title id="name">Receive covariance and delay spread on a 25 m route</title><desc id="detail">One simulation at 3.5 GHz. Delay spread peaks at 242 ns in the segment starting at 17 m. Covariance similarity to the first segment is lowest at 19 m.</desc>
+<rect width="1160" height="591" fill="#f7faff" rx="20"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40.0" y="52.0" fill="#172958" text-anchor="start" font-size="33" font-weight="700">One metre at a time</text>
+<text x="1118.0" y="51.0" fill="#52637d" text-anchor="end" font-size="23" font-weight="400">3.5 GHz   /   9 × 4 MIMO   /   10 km/h</text>
+<text x="40.0" y="99.0" fill="#3945b2" text-anchor="start" font-size="25" font-weight="700">Receive covariance similarity to the first segment</text>
+<path d="M110.0 262.0 L1090.0 262.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="93.0" y="269.0" fill="#52637d" text-anchor="end" font-size="21" font-weight="400">0.5</text>
+<path d="M110.0 195.0 L1090.0 195.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="93.0" y="202.0" fill="#52637d" text-anchor="end" font-size="21" font-weight="400">0.75</text>
+<path d="M110.0 128.0 L1090.0 128.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="93.0" y="135.0" fill="#52637d" text-anchor="end" font-size="21" font-weight="400">1</text>
+<path d="M110.0 128.0 L110.0 262.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<path d="M273.3 128.0 L273.3 262.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<path d="M436.7 128.0 L436.7 262.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<path d="M600.0 128.0 L600.0 262.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<path d="M763.3 128.0 L763.3 262.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<path d="M926.7 128.0 L926.7 262.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<path d="M1090.0 128.0 L1090.0 262.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<polyline points="110.00,128.00 150.83,160.95 191.67,157.57 232.50,152.36 273.33,160.07 314.17,155.86 355.00,147.20 395.83,151.03 436.67,160.07 477.50,160.49 518.33,153.96 559.17,156.69 600.00,152.04 640.83,156.79 681.67,163.76 722.50,140.57 763.33,157.76 804.17,158.85 845.00,182.27 885.83,232.65 926.67,195.62 967.50,203.52 1008.33,162.91 1049.17,169.38 1090.00,156.75" fill="none" stroke="#3945b2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110.0" cy="128.0" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="150.8" cy="161.0" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="191.7" cy="157.6" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="232.5" cy="152.4" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="273.3" cy="160.1" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="314.2" cy="155.9" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="355.0" cy="147.2" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="395.8" cy="151.0" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="436.7" cy="160.1" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="477.5" cy="160.5" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="518.3" cy="154.0" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="559.2" cy="156.7" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="600.0" cy="152.0" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="640.8" cy="156.8" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="681.7" cy="163.8" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="722.5" cy="140.6" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="763.3" cy="157.8" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="804.2" cy="158.9" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="845.0" cy="182.3" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="885.8" cy="232.6" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="926.7" cy="195.6" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="967.5" cy="203.5" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="1008.3" cy="162.9" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="1049.2" cy="169.4" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<circle cx="1090.0" cy="156.8" r="5" stroke="white" stroke-width="1.5" fill="#3945b2"/>
+<text x="40.0" y="321.0" fill="#007667" text-anchor="start" font-size="25" font-weight="700">Mean RMS delay spread (ns)</text>
+<path d="M110.0 484.0 L1090.0 484.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="93.0" y="491.0" fill="#52637d" text-anchor="end" font-size="21" font-weight="400">0</text>
+<path d="M110.0 417.0 L1090.0 417.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="93.0" y="424.0" fill="#52637d" text-anchor="end" font-size="21" font-weight="400">125</text>
+<path d="M110.0 350.0 L1090.0 350.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="93.0" y="357.0" fill="#52637d" text-anchor="end" font-size="21" font-weight="400">250</text>
+<path d="M110.0 350.0 L110.0 484.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="110.0" y="520.0" fill="#52637d" text-anchor="middle" font-size="22" font-weight="400">0</text>
+<path d="M273.3 350.0 L273.3 484.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="273.3" y="520.0" fill="#52637d" text-anchor="middle" font-size="22" font-weight="400">4</text>
+<path d="M436.7 350.0 L436.7 484.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="436.7" y="520.0" fill="#52637d" text-anchor="middle" font-size="22" font-weight="400">8</text>
+<path d="M600.0 350.0 L600.0 484.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="600.0" y="520.0" fill="#52637d" text-anchor="middle" font-size="22" font-weight="400">12</text>
+<path d="M763.3 350.0 L763.3 484.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="763.3" y="520.0" fill="#52637d" text-anchor="middle" font-size="22" font-weight="400">16</text>
+<path d="M926.7 350.0 L926.7 484.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="926.7" y="520.0" fill="#52637d" text-anchor="middle" font-size="22" font-weight="400">20</text>
+<path d="M1090.0 350.0 L1090.0 484.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="1090.0" y="520.0" fill="#52637d" text-anchor="middle" font-size="22" font-weight="400">24</text>
+<polyline points="110.00,469.79 150.83,467.50 191.67,463.57 232.50,458.75 273.33,442.46 314.17,454.93 355.00,457.27 395.83,451.79 436.67,467.15 477.50,468.02 518.33,469.07 559.17,470.33 600.00,457.71 640.83,467.90 681.67,436.85 722.50,417.57 763.33,397.41 804.17,354.12 845.00,432.43 885.83,415.58 926.67,445.25 967.50,442.89 1008.33,452.24 1049.17,459.55 1090.00,453.45" fill="none" stroke="#007667" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110.0" cy="469.8" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="150.8" cy="467.5" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="191.7" cy="463.6" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="232.5" cy="458.7" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="273.3" cy="442.5" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="314.2" cy="454.9" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="355.0" cy="457.3" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="395.8" cy="451.8" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="436.7" cy="467.2" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="477.5" cy="468.0" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="518.3" cy="469.1" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="559.2" cy="470.3" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="600.0" cy="457.7" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="640.8" cy="467.9" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="681.7" cy="436.8" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="722.5" cy="417.6" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="763.3" cy="397.4" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="804.2" cy="354.1" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="845.0" cy="432.4" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="885.8" cy="415.6" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="926.7" cy="445.3" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="967.5" cy="442.9" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="1008.3" cy="452.2" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="1049.2" cy="459.5" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<circle cx="1090.0" cy="453.5" r="5" stroke="white" stroke-width="1.5" fill="#007667"/>
+<text x="590.0" y="565.0" fill="#52637d" text-anchor="middle" font-size="23" font-weight="400">Distance to the start of each segment (m)</text>
+</g>
+</svg>

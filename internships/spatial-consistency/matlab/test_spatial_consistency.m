@@ -43,8 +43,33 @@ function test_spatial_consistency()
     grid = run_spatial_grid([cfg.rxM, cfg.rxM + [1;0;0], cfg.rxM], cfg);
     assert(max(abs(grid.similarity([1 3])-1)) < 1e-12);
     assert(grid.similarity(2) < 1);
+    scalar = cfg;
+    scalar.txShape = [1 1];
+    scalar.rxShape = [1 1];
+    scalar.velocityMps = zeros(3,1);
+    pair = run_spatial_grid([scalar.rxM scalar.rxM+[1;0;0]], scalar);
+    assert(max(abs(pair.similarity-1)) < 1e-12);
+    cfg.toneCount = 4;
     cfg.correlationM = .25 * ones(1,7);
-    parts = run_segments(cfg);
+    [parts, stats] = run_segments(cfg);
+    [dropped, reduced] = run_segments(cfg, false);
+    assert(isempty(dropped) && isequal(stats, reduced));
+    assert(abs(stats.similarity(1)-1) < 1e-12);
+    assert(all(stats.similarity >= 0 & stats.similarity <= 1));
+    h = parts{1}.H;
+    manual = zeros(size(h,1));
+    for t = 1:size(h,4)
+        for f = 1:size(h,3)
+            sample = h(:,:,f,t);
+            manual = manual + sample*sample';
+        end
+    end
+    manual = manual/(size(h,3)*size(h,4));
+    assert(norm(stats.covariance(:,:,1)-manual, 'fro') < 1e-12*norm(manual, 'fro'));
+    reference = spatial_config('defense');
+    assert(reference.bandwidthHz/reference.toneCount == 30e3);
+    assert(reference.trackM/reference.segmentM == 25);
+
     assert(numel(parts) == 2);
     assert(norm(parts{1}.rxM(:,end) - parts{2}.rxM(:,1)) < 1e-12);
     assert(abs(parts{1}.timeS(end) - parts{2}.timeS(1)) < 1e-12);

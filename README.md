@@ -74,7 +74,16 @@ I connect the radio link to the time it takes to finish a download. When a base 
 <sub>École Nationale Polytechnique · Algiers &nbsp;·&nbsp; 2023</sub><br>
 <a href="internships/blind-speech-separation/"><strong>Blind Speech Separation (BSS)</strong></a>
 <p>Can seven microphones help separate three voices in a reverberant room? Joint work with Ahmed-Zakaria Ghecham.</p>
-<a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab">Code</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf">Slides</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf">Poster</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf">Manuscript</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-preprint.pdf">Preprint</a>
+<a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab">Code</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf">Slides</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf">Poster</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf">Manuscript</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-preprint.pdf">Paper (preprint)</a>
+</td>
+</tr>
+<tr>
+<td width="37%" valign="middle"><a href="internships/langevin/"><img width="100%" src="assets/langevin.svg" alt="A single port feeds sixteen resonators. The correlation with the simulated field peaks at 50 degrees."></a></td>
+<td width="63%" valign="middle">
+<sub>Institut Langevin · Sorbonne Université &nbsp;·&nbsp; 2023–2024</sub><br>
+<a href="internships/langevin/"><strong>Angular Localization with a Metamaterial Antenna</strong></a>
+<p>How can a single antenna port distinguish three radio sources arriving from different angles?</p>
+<a href="internships/langevin/matlab/">MATLAB</a>&nbsp;· <a href="internships/langevin/python/">Python</a>&nbsp;· <a href="internships/langevin/data/">Field data</a>&nbsp;· <a href="internships/langevin/docs/angular-localization-poster.pdf">Poster</a>&nbsp;· <a href="internships/langevin/docs/internship-report.pdf">Manuscript</a>
 </td>
 </tr>
 </table>
@@ -87,7 +96,6 @@ I connect the radio link to the time it takes to finish a download. When a base 
 
 | Project | Question behind the code |
 | --- | --- |
-| [Frequency-diverse direction finding](engineering/metasurface/) | Can one aperture distinguish multiple sources using their frequency signatures? |
 | [Rician K-factor estimation](engineering/rician-estimation/) | How much does estimating diffuse power bias the result in a reverberation chamber? |
 | [Digital predistortion](engineering/predistortion/) | What does a low magnitude error conceal about phase distortion at the amplifier output? |
 | [Wire antennas](engineering/dipole/) | How does current vary along a centre-fed dipole? |

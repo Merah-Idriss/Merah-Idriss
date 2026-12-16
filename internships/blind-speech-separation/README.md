@@ -23,9 +23,20 @@ The [engineering dissertation](https://github.com/Merah-Idriss/Blind-Speech-Sepa
 
 The baseline used one microphone per speaker. Adaptive whitening used all seven. The largest gain came in the three-speaker case, at the cost of an eigendecomposition for each frequency bin and frame.
 
-## Try the algorithms
+## Compare whitening and array size
 
 The [joint repository](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2) includes online NG-IVA, AuxIVA, offline IVA and ILRMA. The [one-second example](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/matlab/run_bss.m) creates synthetic sources in memory and needs no recording equipment.
+
+From the [MATLAB directory](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab), run the [controlled comparison](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/matlab/compare_whitening.m). It first holds the two microphones fixed and switches on whitening. It then uses all four microphones on the same synthetic signals.
+
+~~~matlab
+r = compare_whitening();
+disp([r.siSdrDb r.meanDb])
+~~~
+
+![Mean SI-SDR for three synthetic runs and the envelopes of source one and its estimate.](https://raw.githubusercontent.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/main/docs/whitening-comparison.svg)
+
+This example uses scale-invariant signal-to-distortion ratio (SI-SDR) and one second of synthetic signals. The [experiment guide](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab#what-does-each-microphone-contribute) explains how to run it with your own aligned recordings.
 
 **Supervisors** · Prof. Adel Belouchrani and Dr. Soufiane Tebache, LDCCP
 

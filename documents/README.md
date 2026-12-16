@@ -22,10 +22,11 @@ The [IEEE ICC 2026 version of record](https://doi.org/10.1109/ICC59461.2026.1158
 
 ## Research internships
 
-| Project | MATLAB | Manuscript | Presentation | Poster |
+| Project | Code | Manuscript | Slides or figures | Poster |
 | --- | --- | --- | --- | --- |
 | [5G Channels, Spatial Consistency and Mobility](../internships/spatial-consistency/) | [Simulator](../internships/spatial-consistency/matlab/) · [Mobility](../engineering/spatial-consistency/) | [Master’s report](../internships/spatial-consistency/docs/internship-report.pdf) | [Defense](../internships/spatial-consistency/docs/defense-slides.pdf) | [Spatial consistency](../internships/spatial-consistency/docs/spatial-consistency-poster.pdf) |
 | [Blind Speech Separation](../internships/blind-speech-separation/) | [Algorithms](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab) | [Engineering dissertation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf) · [Preprint](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-preprint.pdf) | [Defense](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf) | [Adaptive whitening](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf) |
+| [Institut Langevin](../internships/langevin/) | [MATLAB](../internships/langevin/matlab/) · [Python](../internships/langevin/python/) | [Internship report](../internships/langevin/docs/internship-report.pdf) | [Results and figures](../internships/langevin/#what-the-experiments-show) | [Angular localization](../internships/langevin/docs/angular-localization-poster.pdf) |
 
 ## Engineering
 
@@ -34,7 +35,6 @@ The [IEEE ICC 2026 version of record](https://doi.org/10.1109/ICC59461.2026.1158
 | Digital predistortion | [Original project presentation](../engineering/predistortion/docs/DPD-presentation.pdf) |
 | Thin-wire antenna modeling | [Method of Moments presentation](../engineering/dipole/docs/method-of-moments-presentation.pdf) |
 | Rician K-factor estimation | [Electromagnetic compatibility presentation](../engineering/rician-estimation/docs/rician-k-factor-presentation.pdf) |
-| Metasurface localization | [Research poster](../engineering/metasurface/docs/metasurface-research-poster.pdf) |
 
 ## Teaching and educational writing
 

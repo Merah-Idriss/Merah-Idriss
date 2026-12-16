@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="525" viewBox="0 0 1160 525" role="img" aria-labelledby="name detail">
+<title id="name">Matching a source and measuring estimation error</title><desc id="detail">The normalised correlation reaches its maximum at 50 degrees in one trial at 5 dB. At 0 dB the unsmoothed angular RMSE is 7.14 degrees versus 11.89 for the moving mean.</desc>
+<rect width="1160" height="525" fill="#f7faff" rx="20"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="36.0" y="53.0" fill="#172958" text-anchor="start" font-size="30" font-weight="700">Which angle fits best?</text>
+<text x="36.0" y="92.0" fill="#52637d" text-anchor="start" font-size="23" font-weight="400">Normalised correlation at 5 dB</text>
+<path d="M90.0 382.0 L537.0 382.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="77.0" y="389.0" fill="#52637d" text-anchor="end" font-size="20" font-weight="400">0</text>
+<path d="M90.0 324.2 L537.0 324.2" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="77.0" y="331.2" fill="#52637d" text-anchor="end" font-size="20" font-weight="400">0.25</text>
+<path d="M90.0 266.5 L537.0 266.5" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="77.0" y="273.5" fill="#52637d" text-anchor="end" font-size="20" font-weight="400">0.5</text>
+<path d="M90.0 208.8 L537.0 208.8" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="77.0" y="215.8" fill="#52637d" text-anchor="end" font-size="20" font-weight="400">0.75</text>
+<path d="M90.0 151.0 L537.0 151.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="77.0" y="158.0" fill="#52637d" text-anchor="end" font-size="20" font-weight="400">1</text>
+<path d="M90.0 382.0 L90.0 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="90.0" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">0</text>
+<path d="M164.5 382.0 L164.5 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="164.5" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">30</text>
+<path d="M239.0 382.0 L239.0 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="239.0" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">60</text>
+<path d="M313.5 382.0 L313.5 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="313.5" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">90</text>
+<path d="M388.0 382.0 L388.0 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="388.0" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">120</text>
+<path d="M462.5 382.0 L462.5 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="462.5" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">150</text>
+<path d="M537.0 382.0 L537.0 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="537.0" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">180</text>
+<text x="313.5" y="460.0" fill="#172958" text-anchor="middle" font-size="23" font-weight="700">Candidate angle (°)</text>
+<polyline points="90.00,257.81 102.42,242.27 114.83,228.57 127.25,217.07 139.67,207.77 152.08,200.52 164.50,195.07 176.92,191.14 189.33,188.50 201.75,186.93 214.17,186.26 226.58,186.37 239.00,187.13 251.42,188.49 263.83,190.41 276.25,192.89 288.67,195.96 301.08,199.68 313.50,204.13 325.92,209.35 338.33,215.32 350.75,221.89 363.17,228.74 375.58,235.43 388.00,241.51 400.42,246.57 412.83,250.41 425.25,253.06 437.67,254.82 450.08,256.12 462.50,257.51 474.92,259.55 487.33,262.76 499.75,267.61 512.17,274.55 524.58,283.94 537.00,295.96" fill="none" stroke="#3945b2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M214.16666666666669 186.26426266319547V382" stroke="#007667" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="214.16666666666669" cy="186.26426266319547" r="8" stroke="white" stroke-width="2" fill="#007667"/>
+<text x="214.2" y="162.3" fill="#007667" text-anchor="middle" font-size="26" font-weight="700">50°</text>
+<text x="606.0" y="53.0" fill="#172958" text-anchor="start" font-size="30" font-weight="700">How much does noise matter?</text>
+<text x="606.0" y="92.0" fill="#52637d" text-anchor="start" font-size="23" font-weight="400">Angular RMSE (°) for a 60° source</text>
+<path d="M660.0 382.0 L1107.0 382.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="647.0" y="389.0" fill="#52637d" text-anchor="end" font-size="20" font-weight="400">0</text>
+<path d="M660.0 335.8 L1107.0 335.8" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="647.0" y="342.8" fill="#52637d" text-anchor="end" font-size="20" font-weight="400">10</text>
+<path d="M660.0 289.6 L1107.0 289.6" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="647.0" y="296.6" fill="#52637d" text-anchor="end" font-size="20" font-weight="400">20</text>
+<path d="M660.0 243.4 L1107.0 243.4" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="647.0" y="250.4" fill="#52637d" text-anchor="end" font-size="20" font-weight="400">30</text>
+<path d="M660.0 197.2 L1107.0 197.2" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="647.0" y="204.2" fill="#52637d" text-anchor="end" font-size="20" font-weight="400">40</text>
+<path d="M660.0 151.0 L1107.0 151.0" fill="none" stroke="#dce4f1" stroke-width="1.5"/>
+<text x="647.0" y="158.0" fill="#52637d" text-anchor="end" font-size="20" font-weight="400">50</text>
+<path d="M660.0 382.0 L660.0 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="660.0" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">−15</text>
+<path d="M715.9 382.0 L715.9 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="715.9" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">−10</text>
+<path d="M771.8 382.0 L771.8 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="771.8" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">−5</text>
+<path d="M827.6 382.0 L827.6 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="827.6" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">0</text>
+<path d="M883.5 382.0 L883.5 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="883.5" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">5</text>
+<path d="M939.4 382.0 L939.4 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="939.4" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">10</text>
+<path d="M995.2 382.0 L995.2 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="995.2" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">15</text>
+<path d="M1051.1 382.0 L1051.1 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="1051.1" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">20</text>
+<path d="M1107.0 382.0 L1107.0 389.0" fill="none" stroke="#52637d" stroke-width="1.4"/>
+<text x="1107.0" y="414.0" fill="#52637d" text-anchor="middle" font-size="20" font-weight="400">25</text>
+<text x="883.5" y="460.0" fill="#172958" text-anchor="middle" font-size="23" font-weight="700">Signal-to-noise ratio (dB)</text>
+<polyline points="660.00,168.47 715.88,240.18 771.75,286.64 827.62,327.06 883.50,355.45 939.38,368.55 995.25,375.14 1051.12,380.50 1107.00,382.00" fill="none" stroke="#007667" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="660.0" cy="168.4680181331143" r="7" stroke="white" stroke-width="1.8" fill="#3945b2"/>
+<circle cx="715.875" cy="235.58171097844368" r="7" stroke="white" stroke-width="1.8" fill="#3945b2"/>
+<circle cx="771.75" cy="316.5042689177379" r="7" stroke="white" stroke-width="1.8" fill="#3945b2"/>
+<circle cx="827.625" cy="349.0308694382154" r="7" stroke="white" stroke-width="1.8" fill="#3945b2"/>
+<circle cx="883.5" cy="363.63586321113894" r="7" stroke="white" stroke-width="1.8" fill="#3945b2"/>
+<circle cx="939.375" cy="370.5660833482135" r="7" stroke="white" stroke-width="1.8" fill="#3945b2"/>
+<circle cx="995.25" cy="377.49698101269826" r="7" stroke="white" stroke-width="1.8" fill="#3945b2"/>
+<circle cx="1051.125" cy="382.0" r="7" stroke="white" stroke-width="1.8" fill="#3945b2"/>
+<circle cx="1107.0" cy="382.0" r="7" stroke="white" stroke-width="1.8" fill="#3945b2"/>
+<text x="795.0" y="177.0" fill="#3945b2" text-anchor="start" font-size="21" font-weight="700">●  Raw RMSE</text>
+<text x="795.0" y="211.0" fill="#007667" text-anchor="start" font-size="21" font-weight="700">―  Moving mean</text>
+<path d="M834.6 344.0 L889.6 300.0" fill="none" stroke="#52637d" stroke-width="1.7"/>
+<text x="897.6" y="305.0" fill="#3945b2" text-anchor="start" font-size="23" font-weight="700">7.14°</text>
+<path d="M579.0 34.0 L579.0 470.0" fill="none" stroke="#dce4f1" stroke-width="2"/>
+<text x="36.0" y="504.0" fill="#52637d" text-anchor="start" font-size="20" font-weight="400">Poster calculation   /   220 frequencies   /   1,000 trials per SNR   /   5° search grid</text>
+</g>
+</svg>

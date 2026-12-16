@@ -25,7 +25,6 @@ The numerical checks were run with GNU Octave 9.4.0 before integration into thes
 |---|---|
 | [MIMO link](mimo-link/) | `run_study(mimo_config('quick'))` |
 | [Digital predistortion](predistortion/) | `run_dpd('script',true)` |
-| [Metasurface localization](metasurface/) | `localize(true)` |
 | [Dipole method of moments](dipole/) | `dipole_mom(25,true)` |
 | [Rician estimation](rician-estimation/) | `estimate_k(true)` |
 
@@ -33,7 +32,7 @@ Run commands from the corresponding directory. See the project notes for scope a
 
 ## Research internships
 
-The original [channel mobility example](spatial-consistency/) remains here. The [5G internship](../internships/spatial-consistency/) adds the clustered MIMO simulator and the two spatial experiments. The [blind speech separation project](../internships/blind-speech-separation/) covers the microphone array and online and offline algorithms.
+The original [channel mobility example](spatial-consistency/) remains here. The [5G internship](../internships/spatial-consistency/) adds the clustered MIMO simulator and the two spatial experiments. The [blind speech separation project](../internships/blind-speech-separation/) covers the microphone array and online and offline algorithms. The [Institut Langevin internship](../internships/langevin/) uses the original simulated fields to extend the [direction-finding example](metasurface/).
 
 ## Academic presentations and posters
 

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="name detail">
+<title id="name">One port, many frequency signatures</title><desc id="detail">A 4 by 4 array of printed resonators connects to a single port. The normalised correlation between the observation and each candidate signature peaks at 50 degrees.</desc>
+<rect width="1200" height="480" fill="#fff1df"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="60" y="52" width="344" height="298" rx="18" fill="#1e326e"/>
+<path d="M109 75 h-22 v38 h45 v-38 h-7 M109 75 v38 M109 93 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M188 75 h-22 v38 h45 v-38 h-7 M188 75 v38 M188 93 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M267 75 h-22 v38 h45 v-38 h-7 M267 75 v38 M267 93 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M346 75 h-22 v38 h45 v-38 h-7 M346 75 v38 M346 93 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M109 144 h-22 v38 h45 v-38 h-7 M109 144 v38 M109 162 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M188 144 h-22 v38 h45 v-38 h-7 M188 144 v38 M188 162 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M267 144 h-22 v38 h45 v-38 h-7 M267 144 v38 M267 162 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M346 144 h-22 v38 h45 v-38 h-7 M346 144 v38 M346 162 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M109 213 h-22 v38 h45 v-38 h-7 M109 213 v38 M109 231 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M188 213 h-22 v38 h45 v-38 h-7 M188 213 v38 M188 231 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M267 213 h-22 v38 h45 v-38 h-7 M267 213 v38 M267 231 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M346 213 h-22 v38 h45 v-38 h-7 M346 213 v38 M346 231 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M109 282 h-22 v38 h45 v-38 h-7 M109 282 v38 M109 300 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M188 282 h-22 v38 h45 v-38 h-7 M188 282 v38 M188 300 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M267 282 h-22 v38 h45 v-38 h-7 M267 282 v38 M267 300 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M346 282 h-22 v38 h45 v-38 h-7 M346 282 v38 M346 300 h23" stroke="#ffca78" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M404 199H511 M485 174L513 199L485 224" fill="none" stroke="#19264f" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="407" cy="199" r="13" fill="#ffc16b" stroke="#19264f" stroke-width="6"/>
+<text x="233.0" y="427.0" fill="#172958" text-anchor="middle" font-size="40" font-weight="700">4 × 4 array</text>
+<path d="M568.0 60.0 L568.0 347.0" fill="none" stroke="#172958" stroke-width="5"/>
+<path d="M568.0 347.0 L1134.0 347.0" fill="none" stroke="#172958" stroke-width="5"/>
+<polyline points="580.00,194.08 595.00,175.45 610.00,159.02 625.00,145.23 640.00,134.08 655.00,125.39 670.00,118.84 685.00,114.13 700.00,110.96 715.00,109.08 730.00,108.29 745.00,108.41 760.00,109.33 775.00,110.96 790.00,113.26 805.00,116.23 820.00,119.91 835.00,124.37 850.00,129.71 865.00,135.97 880.00,143.13 895.00,151.00 910.00,159.22 925.00,167.25 940.00,174.53 955.00,180.60 970.00,185.20 985.00,188.39 1000.00,190.49 1015.00,192.05 1030.00,193.72 1045.00,196.17 1060.00,200.02 1075.00,205.84 1090.00,214.16 1105.00,225.42 1120.00,239.83" fill="none" stroke="#3945b2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M730.0 108.28658336668894V347" stroke="#007464" stroke-width="6" stroke-dasharray="12 10"/><circle cx="730.0" cy="108.28658336668894" r="15" fill="#007464" stroke="white" stroke-width="4"/>
+<text x="730.0" y="76.3" fill="#007667" text-anchor="middle" font-size="47" font-weight="700">50°</text>
+<text x="850.0" y="427.0" fill="#172958" text-anchor="middle" font-size="40" font-weight="700">Angle estimate</text>
+</g>
+</svg>

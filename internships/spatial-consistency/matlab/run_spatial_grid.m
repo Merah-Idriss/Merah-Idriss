@@ -27,6 +27,6 @@ function out = run_spatial_grid(rxM, cfg)
     out.frequencyOffsetHz = sample.frequencyOffsetHz;
     % Normalised inner product of channel vectors against the first user.
     channels = reshape(out.H, [], users);
-    normalised = channels ./ max(vecnorm(channels), realmin);
+    normalised = channels ./ max(vecnorm(channels, 2, 1), realmin);
     out.similarity = abs(normalised(:,1)' * normalised);
 end

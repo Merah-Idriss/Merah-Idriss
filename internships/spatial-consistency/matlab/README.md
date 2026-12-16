@@ -23,7 +23,8 @@ The two-metre run returns a **9 × 4 × 9 × 241** array. Its axes are receive a
 | [spatial_correlation](spatial_correlation.m) | Distance between samples of a random field | Measured autocorrelation and exponential target |
 | [run_spatial_grid](run_spatial_grid.m) | Location of each fixed user | Channel matrix per location and similarity to the first user |
 | [run_spatial_consistency](run_spatial_consistency.m) | Location of one receiver on a continuous path | Wideband MIMO response, delays, Doppler and powers |
-| [run_segments](run_segments.m) | Geometry refreshed at quasi-stationary intervals | A cell array of track segments with global timestamps |
+| [run_segments](run_segments.m) | Geometry refreshed at quasi-stationary intervals | Segments with global timestamps and optional covariance statistics |
+| [run_track_study](run_track_study.m) | 25 m route at 3.5 GHz from the defense | Receive covariance similarity and delay spread every metre |
 
 ~~~matlab
 acf = spatial_correlation(false);
@@ -35,6 +36,30 @@ parts = run_segments();
 The default grid samples five points using 600 tones spaced by 30 kHz over 18 MHz at 3 GHz. To study other locations, pass a 3 × U matrix of Cartesian coordinates in metres to `run_spatial_grid`. Each location uses the same random field realisation. Similarity is the magnitude of the normalised inner product of the two vectorised channel matrices.
 
 The long track travels 50 m in nine seconds. The continuous version keeps the scattering geometry fixed and evaluates 6,001 receiver positions. The segmented version sets the target segment length to half the RMS correlation distance. Neighbouring segments share an endpoint and a spatial field, while the scatterers are reinitialised. Doppler is evaluated within each segment to avoid differentiating across a geometry change.
+
+## Follow the 25 m route from the defense
+
+[Slide 29](../docs/defense-slides.pdf) places a receiver at $(50,100)$ m moving along the positive $y$ axis at 10 km/h. The [track experiment](run_track_study.m) uses the 3.5 GHz carrier, 18 MHz bandwidth and 9 × 4 channel from the slides. It refreshes the geometry at one-metre intervals and uses 600 tones, 30 kHz apart.
+
+~~~matlab
+s = run_track_study(false);
+disp([s.startM(:) s.similarity(:) 1e9*s.meanDelaySpreadS(:)])
+~~~
+
+How similar is each segment to the first one? Following equations (5.9) and (5.10) of the report, average the receive covariance over the $F$ tones and $T$ snapshots of segment $k$, then take the normalised matrix inner product.
+
+$$
+R_k = \frac{1}{FT}\sum_{f,t} H_k(f,t) H_k(f,t)^{\mathrm H},
+\qquad
+\rho_k = \frac{\mathrm{Re}\,\mathrm{tr}(R_1^{\mathrm H}R_k)}
+{\lVert R_1\rVert_F\lVert R_k\rVert_F}.
+$$
+
+![In one simulation, the delay spread peaks in the segment starting at 17 m and covariance similarity reaches its minimum at 19 m.](../docs/track-study.svg)
+
+The two features describe different aspects of the channel. The delay spread measures the time dispersion of the echoes. Covariance similarity measures the spatial pattern across the receive antennas. In this example their extremes occur two metres apart.
+
+The plot shows one new realisation in GNU Octave 9.4.0 with seed 24. Random numbers can vary across environments. To keep memory use small, the driver releases each channel after computing its statistics. To inspect individual snapshots, use `[parts, s] = run_segments(spatial_config('defense'));`.
 
 ## Read the channel
 

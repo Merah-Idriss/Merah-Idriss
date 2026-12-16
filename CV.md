@@ -18,9 +18,9 @@ I work on **Network Design to Impact (NDI)** within the [Sustainable 6G Chair](h
 
 Developed a dynamic, spatially consistent channel model based on 3GPP TR 38.901. Updated cluster delays, arrival and departure angles and Doppler phase along a terminal trajectory. Integrated the model into a system simulator to study rank selection, SINR, coverage and throughput. [5G Channels, Spatial Consistency and Mobility](internships/spatial-consistency/)
 
-**Institut Langevin** · Research project · October 2023–January 2024
+**Institut Langevin** · Research internship · October 2023–January 2024
 
-Studied direction finding with a frequency-diverse metasurface antenna. Used simulated field patterns as a dictionary and evaluated angle estimates for multiple sources. [Explore a synthetic example](engineering/metasurface/)
+Studied direction finding with a frequency-diverse metasurface antenna. Used simulated field patterns as a dictionary and evaluated angle estimates for multiple sources. [Angular localization](internships/langevin/) · [Research poster](internships/langevin/docs/angular-localization-poster.pdf)
 
 **École Nationale Polytechnique d’Alger** · Engineering thesis · 2023
 
