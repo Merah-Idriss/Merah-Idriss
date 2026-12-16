@@ -1,6 +1,6 @@
 # Spatial consistency along a terminal trajectory
 
-**Dynamic channel modeling · Mobility and Doppler**
+Part of [5G Channels, Spatial Consistency and Mobility](../../internships/spatial-consistency/) · [Clustered MIMO simulator](../../internships/spatial-consistency/matlab/)
 
 ![Doppler shift on direct and reflected paths along the same trajectory](../../assets/spatial-consistency.svg)
 
@@ -25,4 +25,4 @@ Phase is relative to the first sample. Doppler is stored at interval midpoints. 
 
 The [sum-of-sinusoids example](mobile_channel.m) compares a coherent sequence of fades against independent channel redraws. Run **mobile_channel(true)** to inspect the spatial correlation.
 
-[All projects](../README.md)
+[Research internships](../../internships/) · [Engineering examples](../README.md)

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="heading description">
+<title id="heading">A mobile receiver and one shared reflector</title>
+<desc id="description">Two snapshots of a moving phone. The direct radio path and the path via a fixed reflector change as the phone moves to the right.</desc>
+<rect width="1200" height="480" fill="#edf2ff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#19264f" text-anchor="middle" font-weight="bold" font-size="38">
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<!-- A common interaction point and two positions on the ground track. -->
+<path d="M253 193 L579 108 L704 289" stroke="#068275" opacity=".7" stroke-width="8" stroke-dasharray="14 15"/>
+<path d="M253 193 L579 108 L1026 289" stroke="#007768" stroke-width="9"/>
+<path d="M253 193 L704 289" stroke="#4149b7" stroke-width="7" stroke-dasharray="14 15" opacity=".7"/>
+<path d="M253 193 L1026 289" stroke="#3944ac" stroke-width="9"/>
+<path d="M517 82 H641 M517 82 L541 58 M563 82 L587 58 M609 82 L633 58" stroke="#007768" stroke-width="9"/>
+<circle cx="579" cy="108" r="13" stroke="#fff" stroke-width="5" fill="#007768"/>
+<g stroke="#3944ac" stroke-width="9">
+<path d="M71 353 H231 M90 353 L151 174 L212 353 M105 313 L184 270 M197 313 L118 270 M125 247 L166 222 M177 247 L136 222"/>
+<path d="M115 140 Q83 174 115 207 M87 110 Q31 174 87 237 M187 140 Q219 174 187 207 M215 110 Q271 174 215 237"/>
+<circle cx="151" cy="174" r="12" fill="#3944ac"/>
+</g>
+<g stroke="#8595bf" stroke-width="8" fill="#fff">
+<rect x="668" y="249" width="76" height="120" rx="14"/>
+<path d="M694 264 h24 M694 353 h24"/>
+</g>
+<g stroke="#19264f" stroke-width="9" fill="#fff">
+<rect x="997" y="237" width="82" height="132" rx="14"/>
+<path d="M1026 253 h24 M1026 353 h24 M783 330 H949 M919 307 L950 330 L919 353"/>
+</g>
+</g>
+<text x="151" y="426">Base station</text>
+<text x="824" y="83" fill="#007768">Reflection</text>
+<text x="433" y="317" fill="#3944ac">Direct path</text>
+<text x="870" y="426">Receiver motion</text>
+</g>
+</svg>

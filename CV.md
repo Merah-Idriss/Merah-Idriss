@@ -16,7 +16,7 @@ I work on **Network Design to Impact (NDI)** within the [Sustainable 6G Chair](h
 
 **Orange Innovation** · 5G PHY research internship · March–August 2024
 
-Developed a dynamic, spatially consistent channel model based on 3GPP TR 38.901. Updated cluster delays, arrival and departure angles and Doppler phase along a terminal trajectory. Integrated the model into a system simulator to study rank selection, SINR, coverage and throughput. [Explore a geometric example](engineering/spatial-consistency/)
+Developed a dynamic, spatially consistent channel model based on 3GPP TR 38.901. Updated cluster delays, arrival and departure angles and Doppler phase along a terminal trajectory. Integrated the model into a system simulator to study rank selection, SINR, coverage and throughput. [5G Channels, Spatial Consistency and Mobility](internships/spatial-consistency/)
 
 **Institut Langevin** · Research project · October 2023–January 2024
 
@@ -24,7 +24,7 @@ Studied direction finding with a frequency-diverse metasurface antenna. Used sim
 
 **École Nationale Polytechnique d’Alger** · Engineering thesis · 2023
 
-Worked with Ahmed-Zakaria Ghecham on online blind speech separation, adaptive whitening and independent vector analysis with a UMA-16 microphone array. [Project repository](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2)
+Worked with Ahmed-Zakaria Ghecham on online blind speech separation, adaptive whitening and independent vector analysis with a UMA-16 microphone array. [Blind Speech Separation](internships/blind-speech-separation/) · [Preprint](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-preprint.pdf)
 
 [Teaching materials](teaching/) · [Academic presentations](documents/)
 

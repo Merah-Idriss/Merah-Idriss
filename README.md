@@ -1,6 +1,6 @@
 ![Idriss Merah • Sustainable 6G networks • PHY–MAC modeling, MU-MIMO and RAN design](assets/profile.png)
 
-[**Research CV**](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Engineering](engineering/)
+[**Research CV**](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Research internships](internships/) &nbsp; · &nbsp; [Engineering](engineering/)
 
 I’m **Idriss Merah**, a PhD candidate at **Orange Innovation** and **L2S, CentraleSupélec, Université Paris-Saclay**. I study how many radio sites and antennas a network needs to give people reliable service as traffic changes.
 
@@ -56,6 +56,29 @@ I connect the radio link to the time it takes to finish a download. When a base 
 
 [Research overview and citations](research/) · [Document library](documents/)
 
+## Research internships
+
+<table>
+<tr>
+<td width="37%" valign="middle"><a href="internships/spatial-consistency/"><img width="100%" src="assets/channel-mobility.svg" alt="The direct path and a reflection change as the receiver moves past a base station."></a></td>
+<td width="63%" valign="middle">
+<sub>Orange Innovation · Sorbonne Université &nbsp;·&nbsp; 2024</sub><br>
+<a href="internships/spatial-consistency/"><strong>5G Channels, Spatial Consistency and Mobility</strong></a>
+<p>How do shared reflections affect the throughput of nearby users as they move?</p>
+<a href="internships/spatial-consistency/matlab/">Code</a>&nbsp;· <a href="engineering/spatial-consistency/">Channel mobility</a>&nbsp;· <a href="internships/spatial-consistency/docs/defense-slides.pdf">Slides</a>&nbsp;· <a href="internships/spatial-consistency/docs/spatial-consistency-poster.pdf">Poster</a>&nbsp;· <a href="internships/spatial-consistency/docs/internship-report.pdf">Manuscript</a>
+</td>
+</tr>
+<tr>
+<td width="37%" valign="middle"><a href="internships/blind-speech-separation/"><img width="100%" src="assets/speech-separation.svg" alt="Seven microphones feed an adaptive whitening filter and online IVA to estimate three voices."></a></td>
+<td width="63%" valign="middle">
+<sub>École Nationale Polytechnique · Algiers &nbsp;·&nbsp; 2023</sub><br>
+<a href="internships/blind-speech-separation/"><strong>Blind Speech Separation (BSS)</strong></a>
+<p>Can seven microphones help separate three voices in a reverberant room? Joint work with Ahmed-Zakaria Ghecham.</p>
+<a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab">Code</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf">Slides</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf">Poster</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf">Manuscript</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-preprint.pdf">Preprint</a>
+</td>
+</tr>
+</table>
+
 ## Engineering
 
 [![MIMO wireless communications, from pulse-shaped samples to the receiver](engineering/mimo-link/figures/cover.png)](engineering/mimo-link/)
@@ -64,12 +87,10 @@ I connect the radio link to the time it takes to finish a download. When a base 
 
 | Project | Question behind the code |
 | --- | --- |
-| [5G channel mobility](engineering/spatial-consistency/) | How do delays, arrival angles and Doppler evolve together as a terminal moves? |
 | [Frequency-diverse direction finding](engineering/metasurface/) | Can one aperture distinguish multiple sources using their frequency signatures? |
 | [Rician K-factor estimation](engineering/rician-estimation/) | How much does estimating diffuse power bias the result in a reverberation chamber? |
 | [Digital predistortion](engineering/predistortion/) | What does a low magnitude error conceal about phase distortion at the amplifier output? |
 | [Wire antennas](engineering/dipole/) | How does current vary along a centre-fed dipole? |
-| [Blind speech separation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2) | How can adaptive whitening help separate concurrent speakers on a microphone array? |
 
 ## Teaching & educational writing
 
@@ -79,6 +100,6 @@ At **CentraleSupélec**, I give lectures and lead tutorials and practical labs i
 
 ## Reproducibility and scope
 
-Eight [portable examples](engineering/) use synthetic inputs. Run **check_portfolio** from the repository root to exercise them without opening figures. [Validation notes](checks/) cover the test environments and the separate MATLAB research drivers. Conference materials retain their original attribution.
+Eight [portable examples](engineering/) use synthetic inputs. Run **check_portfolio** from the repository root to exercise them without opening figures. [Validation notes](checks/) cover the test environments and the separate MATLAB research drivers. The [internship code](internships/) includes separate checks for channel simulation and speech separation.
 
 [Education and experience](CV.md) &nbsp; · &nbsp; [Publications and presentations](research/) &nbsp; · &nbsp; [ESP32 robot](remote%20controlled%20robot%20using%20ESP32%20and%20Dabble)

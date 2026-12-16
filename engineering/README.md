@@ -25,13 +25,15 @@ The numerical checks were run with GNU Octave 9.4.0 before integration into thes
 |---|---|
 | [MIMO link](mimo-link/) | `run_study(mimo_config('quick'))` |
 | [Digital predistortion](predistortion/) | `run_dpd('script',true)` |
-| [Spatial consistency](spatial-consistency/) | `mobile_channel(true)` |
 | [Metasurface localization](metasurface/) | `localize(true)` |
 | [Dipole method of moments](dipole/) | `dipole_mom(25,true)` |
 | [Rician estimation](rician-estimation/) | `estimate_k(true)` |
-| [Speech separation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2) | Original collaborative repository |
 
 Run commands from the corresponding directory. See the project notes for scope and assumptions.
+
+## Research internships
+
+The original [channel mobility example](spatial-consistency/) remains here. The [5G internship](../internships/spatial-consistency/) adds the clustered MIMO simulator and the two spatial experiments. The [blind speech separation project](../internships/blind-speech-separation/) covers the microphone array and online and offline algorithms.
 
 ## Academic presentations and posters
 

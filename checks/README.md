@@ -13,6 +13,17 @@ Run these commands from the respective project folders. Each row was checked in 
 
 The Split to Assist driver also completed the 41-point split grid for three activity models with the small example settings. These checks cover the public examples. Full conference simulation budgets, private operator studies and native MATLAB execution remain unverified.
 
+## Research internships
+
+Run each command from its linked directory. Both suites use generated inputs and were checked with GNU Octave 9.4.0.
+
+| Directory | Command | Numerical checks |
+| --- | --- | --- |
+| [5G channel model](../internships/spatial-consistency/matlab/) | `test_spatial_consistency()` | Correlation, geometry, delay spread, path power, Doppler, static users and segment boundaries |
+| [Speech separation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab) | `test_bss()` | Audio reconstruction, whitening, source assignment, all five modes, silence and repeatability |
+
+The 50 m channel track, the nine-segment version and the five-position frequency grid also ran. The speech tests used synthetic mixtures and included the separate BSS Eval wrapper. Live UMA-16 acquisition, native MATLAB and the original system-level and speech experiments remain unverified.
+
 ## Eight portable projects
 
 With the repository root as the current directory in MATLAB or GNU Octave, run
