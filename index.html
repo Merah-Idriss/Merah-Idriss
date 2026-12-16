@@ -15,7 +15,7 @@
   <link rel="preload" href="assets/dm-700.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/dm-400.woff" as="font" type="font/woff" crossorigin>
   <script>try{if(localStorage.getItem('merah-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=teaching-1">
   <script src="main.js" defer></script>
 </head>
 <body>
@@ -182,9 +182,62 @@
       <div class="two-col"><div><h2>Experience</h2><ol class="timeline"><li><span>2025 – present</span><h4>CIFRE doctoral researcher</h4><strong>Orange Innovation · L2S, CentraleSupélec</strong><p>I work on Network Design to Impact within the <a href="https://www.centralesupelec.fr/chaire-6g-durable">Sustainable 6G Chair</a>. I also contribute to <a href="https://www.ericsson.com/fr/press-releases/3/2026/intention-6g">INTENTION-6G</a>. Orange has approved two patent proposals on which I am an inventor.</p></li><li><span>2023 – 2024</span><h4>Research internships</h4><strong>Orange Innovation · Institut Langevin · ENP</strong><p>My work moved from separating voices in a room to locating radio sources and modelling 5G channels for moving users.</p></li><li><span>2022</span><h4>R&amp;D intern</h4><strong>CDTA · Algiers</strong><p>I deployed a neural network on an Arduino Nano 33 BLE to detect falls from motion sensor signals.</p></li></ol></div><div><h2>Education</h2><ol class="timeline"><li><span>2025 – present</span><h4>PhD in Wireless Communications</h4><strong>CentraleSupélec · Université Paris-Saclay</strong><p>Supervised by Michel Kieffer and Salah-Eddine Elayoubi at the Laboratoire des Signaux et Systèmes.</p></li><li><span>2023 – 2024</span><h4>MSc in Telecommunications</h4><strong>Sorbonne Université · Paris</strong><p>WaveWiCom programme, specialising in wireless channels, antennas and advanced physical layer techniques. Ranked 3rd of 32.</p></li><li><span>2020 – 2023</span><h4>Engineering and master’s degrees</h4><strong>École Nationale Polytechnique d’Alger</strong><p>Electronics, signals and telecommunications. Ranked 3rd of 1,961 in the national engineering entrance examination.</p></li></ol></div></div>
       <div class="skills"><h3>Methods &amp; tools</h3><p>Signal processing, stochastic geometry, queueing theory, Markov chains and constrained optimisation</p><p>MATLAB, Python, C/C++, CST Studio Suite, TensorFlow Lite and LaTeX</p></div>
     </div></section>
-    <section id="teaching" class="section wrap"><h2>Teaching &amp; writing</h2>
-      <p class="lead">I give lectures, tutorials and practical labs in the engineering programme at CentraleSupélec.</p>
-      <div class="lessons"><article><h3>Digital Communications</h3><p>I teach how a receiver recovers symbols from a noisy waveform, from matched filtering to channel estimation and OFDM equalisation.</p><div class="refs"><a href="https://github.com/Merah-Idriss/Merah-Idriss/tree/main/teaching/digital-communications/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#book"/></svg>Course</a><a href="https://raw.githubusercontent.com/Merah-Idriss/Merah-Idriss/main/teaching/digital-communications/td1-transmission-en.pdf"><svg class="icon" aria-hidden="true" focusable="false"><use href="#file"/></svg>Tutorial</a><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/digital-communications/matched_filter_lab.m"><svg class="icon" aria-hidden="true" focusable="false"><use href="#code"/></svg>Lab</a></div></article><article><h3>From Information Theory to IoT Networks</h3><p>My LoRa exercises connect the link budget to network capacity. Students calculate which devices are in range and how often packets collide.</p><div class="refs"><a href="https://raw.githubusercontent.com/Merah-Idriss/Merah-Idriss/main/teaching/lora/lora-workbook-fr.pdf"><svg class="icon" aria-hidden="true" focusable="false"><use href="#file"/></svg>Workbook</a><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/lora/aloha_lab.m"><svg class="icon" aria-hidden="true" focusable="false"><use href="#code"/></svg>Lab</a></div></article><article><h3>La corde vibrante</h3><p>I wrote this 39-page book in French for preparatory students. It introduces travelling waves, reflections and the standing modes of a string.</p><div class="refs"><a href="https://raw.githubusercontent.com/Merah-Idriss/Merah-Idriss/main/teaching/physics/la-corde-vibrante.pdf"><svg class="icon" aria-hidden="true" focusable="false"><use href="#book"/></svg>Book</a></div></article></div>
+    <section id="teaching" class="section wrap" aria-labelledby="teaching-title">
+      <h2 id="teaching-title">Teaching &amp; writing</h2>
+      <p class="teaching-intro">At <strong>CentraleSupélec</strong>, I give lectures and lead tutorials and practical labs in <em>Digital Communications</em> and <em>From Information Theory to IoT Networks</em>. Topics range from QAM and OFDM receivers to LoRa link budgets and ALOHA access.</p>
+      <div class="teaching-grid">
+        <article class="course digital" aria-labelledby="digital-title">
+          <img class="course-cover" loading="lazy" src="assets/digital-card.png" width="977" height="464" alt="A QPSK constellation and an eye diagram with the sampling instant marked in orange.">
+          <div class="course-info">
+            <div class="course-kind">Tutorials &amp; solutions</div>
+            <h3 id="digital-title"><a href="https://github.com/Merah-Idriss/Merah-Idriss/tree/main/teaching/digital-communications/">Digital Communications</a></h3>
+            <p>How does a receiver recover symbols from a distorted waveform?</p>
+            <ul class="syllabus">
+              <li><span><b>TD1</b> Transmission</span><span class="languages"><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/digital-communications/td1-transmission-en.pdf" hreflang="en" aria-label="EN · Transmission, English PDF">EN</a><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/digital-communications/td1-transmission-fr.pdf" hreflang="fr" aria-label="FR · Transmission, French PDF">FR</a></span></li>
+              <li><span><b>TD2</b> Equalisation</span><span class="languages"><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/digital-communications/td2-equalization-fr.pdf" hreflang="fr" aria-label="FR · Equalisation, French PDF">FR</a></span></li>
+              <li><span><b>TD3</b> OFDM</span><span class="languages"><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/digital-communications/td3-ofdm-fr.pdf" hreflang="fr" aria-label="FR · OFDM, French PDF">FR</a></span></li>
+            </ul>
+            <div class="refs">
+              <a href="https://github.com/Merah-Idriss/Merah-Idriss/tree/main/teaching/digital-communications/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#book"/></svg>Course notes</a>
+              <a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/digital-communications/matched_filter_lab.m"><svg class="icon" aria-hidden="true" focusable="false"><use href="#code"/></svg>MATLAB lab</a>
+            </div>
+          </div>
+        </article>
+        <article class="course iot" aria-labelledby="iot-title">
+          <img class="course-cover" loading="lazy" src="assets/iot-card.png" width="977" height="464" alt="A LoRa gateway, five sensors and coverage rings across an industrial site.">
+          <div class="course-info">
+            <div class="course-kind">Tutorial &amp; lab slides</div>
+            <h3 id="iot-title"><a href="https://github.com/Merah-Idriss/Merah-Idriss/tree/main/teaching/lora/">From Information Theory to IoT Networks</a></h3>
+            <p>How many sensors can share one gateway before collisions limit delivery?</p>
+            <ul class="syllabus">
+              <li><span><b>TD1</b> LoRa</span><span class="languages"><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/lora/td1-lora-en.pdf" hreflang="en" aria-label="EN · LoRa, English PDF">EN</a><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/lora/td1-lora-fr.pdf" hreflang="fr" aria-label="FR · LoRa, French PDF">FR</a></span></li>
+              <li><span><b>TD2</b> NB-IoT</span><span class="languages"><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/lora/td2-nbiot-en.pdf" hreflang="en" aria-label="EN · NB-IoT, English PDF">EN</a><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/lora/td2-nbiot-fr.pdf" hreflang="fr" aria-label="FR · NB-IoT, French PDF">FR</a></span></li>
+              <li><span><b>TP</b> Industrial LoRa</span><span class="languages"><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/lora/tp-lora-en.pdf" hreflang="en" aria-label="EN · Industrial LoRa, English PDF">EN</a><a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/lora/tp-lora-fr.pdf" hreflang="fr" aria-label="FR · Industrial LoRa, French PDF">FR</a></span></li>
+            </ul>
+            <div class="refs">
+              <a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/lora/lora-workbook-fr.pdf"><svg class="icon" aria-hidden="true" focusable="false"><use href="#book"/></svg>Workbook (FR)</a>
+              <a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/lora/aloha_lab.m"><svg class="icon" aria-hidden="true" focusable="false"><use href="#code"/></svg>ALOHA lab</a>
+            </div>
+          </div>
+        </article>
+        <article class="course waves" aria-labelledby="waves-title">
+          <img class="course-cover" loading="lazy" src="assets/waves-card.png" width="977" height="464" alt="The third harmonic of a string with four nodes above an open book.">
+          <div class="course-info">
+            <div class="course-kind">Physics textbook</div>
+            <h3 id="waves-title"><a href="https://github.com/Merah-Idriss/Merah-Idriss/tree/main/teaching/physics/">Waves on a String</a></h3>
+            <p>Why does shortening a string raise its pitch?</p>
+            <div class="book-info">
+              <h4 lang="fr">La corde vibrante</h4>
+              <p>I wrote this book for second-year CP-ST students. It follows a wave along a string, through reflections and into resonance.</p>
+              <span>French · 39 pages · EasyCPST</span>
+            </div>
+            <div class="refs">
+              <a href="https://github.com/Merah-Idriss/Merah-Idriss/blob/main/teaching/physics/la-corde-vibrante.pdf"><svg class="icon" aria-hidden="true" focusable="false"><use href="#book"/></svg>Read the book (FR)</a>
+              <a href="https://github.com/Merah-Idriss/Merah-Idriss/tree/main/teaching/physics/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#file"/></svg>Derivation</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
   <footer id="contact"><div class="wrap">
