@@ -45,6 +45,12 @@ The six technical posters summarize the public examples. The two walkthroughs ac
 
 ## Teaching and educational writing
 
-- [Digital communications tutorials and OFDM instructor guide](../teaching/digital-communications/)
-- [IoT and LoRa workbook](../teaching/lora/)
-- [La corde vibrante — physics book](../teaching/physics/)
+[Teaching overview](../teaching/) · [Digital Communications tutorials and OFDM guide](../teaching/digital-communications/) · [From Information Theory to IoT Networks](../teaching/lora/)
+
+| IoT session | English | Français |
+| --- | --- | --- |
+| TD1 · Dimensioning a LoRa network | [Slides](../teaching/lora/td1-lora-en.pdf) | [Diapositives](../teaching/lora/td1-lora-fr.pdf) |
+| TD2 · Dimensioning an NB-IoT network | [Slides](../teaching/lora/td2-nbiot-en.pdf) | [Diapositives](../teaching/lora/td2-nbiot-fr.pdf) |
+| TP · Industrial LoRa lab | [Slides](../teaching/lora/tp-lora-en.pdf) | [Diapositives](../teaching/lora/tp-lora-fr.pdf) |
+
+[LoRa workbook (FR)](../teaching/lora/lora-workbook-fr.pdf) · [Waves on a String — La corde vibrante (FR)](../teaching/physics/la-corde-vibrante.pdf)

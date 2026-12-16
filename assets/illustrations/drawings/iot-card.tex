@@ -1,0 +1,45 @@
+% Coverage rings on the ground, with sensors reporting to one gateway.
+\begin{tikzpicture}
+\definecolor{field}{HTML}{E2F6F0}
+\definecolor{radio}{HTML}{007F72}
+\definecolor{lightfield}{HTML}{8DE1C7}
+\definecolor{sensor}{HTML}{EE842F}
+\fill[field] (0,0) rectangle (8,3.8);
+\clip (0,0) rectangle (8,3.8);
+\foreach \x in {-10,...,26}{
+  \draw[line width=.24pt,radio!12!field] (.5*\x,0)--++(8,3.8) (.5*\x,0)--++(-8,3.8);}
+\begin{scope}[shift={(4,1.43)}]
+\foreach \r/\s/\c in {3.53/1.17/17,2.69/.91/28,1.74/.62/45,.95/.33/66}{
+  \filldraw[fill=lightfield!\c!field,draw=radio!45!field,line width=.63pt] (0,0) ellipse[x radius=\r,y radius=\s];}
+\foreach \x/\y in {-2.6/.52,-2.14/-.62,1.37/-.83,2.91/-.13,2.17/.47}{
+  \draw[radio,densely dashed,line width=.7pt] (0,1.31)--(\x,\y);}
+\end{scope}
+% Factory and chimney.
+\begin{scope}[shift={(.48,1.06)},scale=.96]
+\path[fill=ink!15!field] (-.15,0)--(1.6,-.21)--(2.16,.09)--(1.85,.30)--cycle;
+\draw[draw=ink,fill=white] (.15,.58)--(.18,1.65)--(.43,1.65)--(.48,.58)--cycle;
+\draw[radio,line width=1.4pt] (.19,1.44)--(.42,1.44);
+\draw[ink,fill=radio!35!field] (1.55,0)--(2,.24)--(2,1.15)--(1.55,.91)--cycle;
+\draw[ink,fill=white] (0,0)--(1.55,0)--(1.55,.91)--(1.02,.58)--(1.02,.91)--(.52,.58)--(.52,.91)--(0,.58)--cycle;
+\foreach \x in {.12,.45,.78,1.11}{\fill[radio] (\x,.25) rectangle ++(.20,.17);}
+\draw[ink] (-.06,0)--(1.59,0);
+\end{scope}
+% Gateway and signal fronts.
+\fill[radio!55!field] (4,1.36) ellipse[x radius=.58,y radius=.13];
+\begin{scope}[shift={(4,1.40)}]
+\draw[ink,line width=1.1pt,fill=white] (-.36,0)--(-.06,1.34)--(.06,1.34)--(.36,0) --cycle;
+\draw[ink,line width=.76pt] (-.32,.08)--(.23,.48)--(-.14,.86)--(.087,1.2) (.32,.08)--(-.23,.48)--(.14,.86)--(-.087,1.2);
+\draw[ink,line width=1.45pt] (-.48,0)--(.48,0) (0,1.30)--(0,1.56);
+\draw[white,fill=radio,line width=1pt] (0,1.56) circle(.111);
+\foreach \r/\a in {.28/100,.52/75,.76/52}{
+  \foreach \d in {0,180}{\draw[radio!\a!field,line width=1.2pt] (0,1.56) ++({\d-41}:\r) arc[start angle=\d-41,end angle=\d+41,radius=\r];}}
+\end{scope}
+\foreach \x/\y in {1.40/1.95,1.86/.81,5.37/.60,6.91/1.30,6.17/1.90}{
+ \begin{scope}[shift={(\x,\y)}]
+ \fill[radio!27!field] (0,-.045) ellipse[x radius=.27,y radius=.075];
+ \draw[ink,fill=white,rounded corners=.9pt] (-.16,0) rectangle (.16,.35);
+ \draw[ink,line width=.8pt] (0,.35)--(0,.54);
+ \fill[sensor] (0,.54) circle(.058);
+ \fill[radio] (0,.175) circle(.07);
+ \end{scope}}
+\end{tikzpicture}

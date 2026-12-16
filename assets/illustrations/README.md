@@ -4,6 +4,14 @@
 
 Each profile illustration has a compact composition for the project index. The larger figures in the project READMEs show the signal paths, estimators and calculations. The source of each image is the file with the same base name in [drawings](drawings/). The [atlas](atlas.tex) defines the common palette, antennas, sensors and diagram styles.
 
+## Teaching illustrations
+
+| Subject | TikZ source | What the drawing shows |
+| --- | --- | --- |
+| [Digital Communications](../../teaching/digital-communications/) | [Constellation and eye diagram](drawings/digital-card.tex) | QPSK clusters and the in-phase traces of all 32 five-symbol sequences with a raised-cosine pulse of roll-off 0.5. |
+| [IoT networks](../../teaching/lora/) | [Industrial LoRa](drawings/iot-card.tex) | A schematic factory, five sensors and a gateway with coverage rings. |
+| [Waves on a String](../../teaching/physics/) | [Third harmonic](drawings/waves-card.tex) | The four nodes of $\sin(3\pi x/L)$ at successive phases above the open book. |
+
 ## Rebuild
 
 Install Python 3, a LaTeX distribution with pdfLaTeX, standalone, Latin Modern and TikZ, and Poppler with pdfinfo and pdftoppm. From this folder, run

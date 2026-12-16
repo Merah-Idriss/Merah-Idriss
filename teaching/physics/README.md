@@ -1,14 +1,18 @@
-# La corde vibrante | Cours de Physique 4
+# Waves on a String · La corde vibrante
 
-![First two standing wave modes of a string with fixed endpoints.](../../assets/illustrations/rendered/string.png)
+<p align="center"><img src="../../assets/illustrations/rendered/waves-card.png" width="520" alt="An open book beneath the third standing mode of a string with four fixed nodes."></p>
 
-**Author:** Idriss Merah. French-language educational book for second-year CP-ST engineering preparatory students, written while studying electronics at École Nationale Polytechnique d'Alger. EasyCPST.
+**Idriss Merah** · Cours de Physique 4 · EasyCPST · 39 pages
 
-[Read the 39-page book (PDF)](la-corde-vibrante.pdf)
+[Read *La corde vibrante* in French (PDF)](la-corde-vibrante.pdf)
 
-The book develops the one-dimensional wave equation, progressive and standing waves, characteristic impedance, energy and power, free and forced oscillations, reflection, transmission and impedance transformation. It provides a useful conceptual bridge from mechanical waves to transmission-line and communication-system reasoning.
+I wrote this book for second-year CP-ST preparatory students while studying electronics at École Nationale Polytechnique d’Alger. It starts with a short element of string under tension and follows the wave it carries through reflections, transmission and resonance.
+
+The cover illustration shows the third mode. Two interior points stay still while the three sections between nodes oscillate. The same boundary conditions explain the lower modes below.
 
 ## Why fixed ends select discrete frequencies
+
+![First two standing wave modes of a string with fixed endpoints.](../../assets/illustrations/rendered/string.png)
 
 For small transverse displacement $y(x,t)$, constant tension $\mathcal T$ and linear mass density $\mu$, force balance on a short element gives
 
@@ -28,4 +32,4 @@ Doubling the length halves the pitch. Quadrupling the tension doubles it. Both c
 
 The portfolio edition updates the author's old student-email contact in the preamble to point to GitHub. The original attribution and educational content are retained. The historical cover and dedication remain part of the work.
 
-[TikZ source](../../assets/illustrations/drawings/string.tex) · [Illustrations](../../assets/illustrations/) · [Portfolio](../../)
+[Cover illustration](../../assets/illustrations/drawings/waves-card.tex) · [Diagram source](../../assets/illustrations/drawings/string.tex) · [All teaching materials](../) · [Portfolio](../../)

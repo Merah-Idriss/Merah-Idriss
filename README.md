@@ -1,6 +1,6 @@
 [![Idriss Merah • Sustainable 6G networks • PHY–MAC modeling, MU-MIMO and RAN design](assets/illustrations/rendered/profile.png)](https://merah-idriss.github.io/Merah-Idriss/)
 
-[**Portfolio**](https://merah-idriss.github.io/Merah-Idriss/) &nbsp; · &nbsp; [Research CV](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [HAL](https://cv.hal.science/idriss-merah) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Research internships](internships/) &nbsp; · &nbsp; [Engineering projects](engineering/)
+[**Portfolio**](https://merah-idriss.github.io/Merah-Idriss/) &nbsp; · &nbsp; [Research CV](CV.md) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [HAL](https://cv.hal.science/idriss-merah) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Research internships](internships/) &nbsp; · &nbsp; [Engineering projects](engineering/) &nbsp; · &nbsp; [Teaching](#teaching)
 
 I’m **Idriss Merah**, a PhD candidate at **Orange Innovation** and **L2S, CentraleSupélec, Université Paris-Saclay**. I study how many radio sites and antennas a network needs to give people reliable service as traffic changes.
 
@@ -147,11 +147,45 @@ I connect the radio link to the time it takes to finish a download. When a base 
 </tr>
 </table>
 
+<a name="teaching"></a>
+
 ## Teaching & educational writing
 
 At **CentraleSupélec**, I give lectures and lead tutorials and practical labs in *Digital Communications* and *From Information Theory to IoT Networks*. Topics range from QAM and OFDM receivers to LoRa link budgets and ALOHA access.
 
-[Digital communications tutorials](teaching/digital-communications/) · [LoRa workbook](teaching/lora/) · [La corde vibrante, my physics book](teaching/physics/)
+<table>
+<tr>
+<td width="37%" valign="middle"><a href="teaching/digital-communications/"><img width="100%" src="assets/illustrations/rendered/digital-card.png" alt="Four QPSK symbol clusters and the sampling instant in a raised-cosine eye diagram."></a></td>
+<td width="63%" valign="middle">
+<sub>Tutorials and MATLAB lab</sub><br>
+<a href="teaching/digital-communications/"><strong>Digital Communications</strong></a>
+<p>When should a receiver sample a waveform? Follow the signal from the matched filter to QAM decisions, channel equalisation and OFDM reception.</p>
+TD1 · Transmission &nbsp;<a href="teaching/digital-communications/td1-transmission-en.pdf">EN</a> &nbsp;<a href="teaching/digital-communications/td1-transmission-fr.pdf">FR</a><br>
+<a href="teaching/digital-communications/td2-equalization-fr.pdf">TD2 · Equalisation (FR)</a> &nbsp;·&nbsp; <a href="teaching/digital-communications/td3-ofdm-fr.pdf">TD3 · OFDM (FR)</a><br>
+<a href="teaching/digital-communications/matched_filter_lab.m">Matched-filter lab</a> &nbsp;·&nbsp; <a href="teaching/digital-communications/">Notes and instructor guide</a>
+</td>
+</tr>
+<tr>
+<td width="37%" valign="middle"><a href="teaching/lora/"><img width="100%" src="assets/illustrations/rendered/iot-card.png" alt="A gateway collects readings from industrial sensors at different distances."></a></td>
+<td width="63%" valign="middle">
+<sub>Two tutorials and a practical lab</sub><br>
+<a href="teaching/lora/"><strong>From Information Theory to IoT Networks</strong></a>
+<p>A sensor can be in range and still lose a packet. Use link budgets and ALOHA to find out how many sensors a gateway can serve.</p>
+TD1 · LoRa &nbsp;<a href="teaching/lora/td1-lora-en.pdf">EN</a> &nbsp;<a href="teaching/lora/td1-lora-fr.pdf">FR</a><br>
+TD2 · NB-IoT &nbsp;<a href="teaching/lora/td2-nbiot-en.pdf">EN</a> &nbsp;<a href="teaching/lora/td2-nbiot-fr.pdf">FR</a><br>
+Lab · Industrial LoRa &nbsp;<a href="teaching/lora/tp-lora-en.pdf">EN</a> &nbsp;<a href="teaching/lora/tp-lora-fr.pdf">FR</a>
+</td>
+</tr>
+<tr>
+<td width="37%" valign="middle"><a href="teaching/physics/"><img width="100%" src="assets/illustrations/rendered/waves-card.png" alt="An open book beneath the third standing mode of a string with four fixed nodes."></a></td>
+<td width="63%" valign="middle">
+<sub>Physics textbook · CP-ST · 39 pages</sub><br>
+<a href="teaching/physics/"><strong>Waves on a String · <em>La corde vibrante</em></strong></a>
+<p>Why does shortening a string raise its pitch? In this French textbook, I derive the wave equation and use it to explain standing waves, reflections and energy transfer.</p>
+<a href="teaching/physics/la-corde-vibrante.pdf">Read the book in French (PDF)</a> &nbsp;·&nbsp; <a href="teaching/physics/">Standing waves</a>
+</td>
+</tr>
+</table>
 
 ## Reproducibility and scope
 
