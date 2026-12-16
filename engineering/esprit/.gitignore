@@ -1,7 +1,0 @@
-*.asv
-*.m~
-*.fig
-*.mat
-octave-workspace
-my_experiment.csv
-results/
