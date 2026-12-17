@@ -146,3 +146,80 @@ function renderArray() {
 angle.oninput = count.oninput = renderArray;
 renderArray();
 
+
+// Keep the playhead at the same instant when comparing aligned recordings.
+(() => {
+  const panel = document.querySelector('.listening');
+  const buttons = Array.from(panel.querySelectorAll('.listen'));
+  const tracks = Array.from(panel.querySelectorAll('audio'));
+  const seek = byId('scrub');
+  const note = byId('audio-note');
+  let chosen = 0;
+  let frame;
+  let serial = 0;
+  const stamp = time => Math.floor(time / 60) + ':' + String(Math.floor(time % 60)).padStart(2, '0');
+  function paint() {
+    const active = tracks[chosen];
+    const elapsed = active.currentTime;
+    const duration = Number.isFinite(active.duration) ? active.duration : +seek.max;
+    seek.max = duration;
+    seek.value = elapsed;
+    seek.setAttribute('aria-valuetext',stamp(elapsed) + ' of ' + stamp(duration));
+    byId('elapsed').textContent = stamp(elapsed);
+    byId('duration').textContent = stamp(duration);
+    panel.style.setProperty('--cursor', 100 * elapsed / duration + '%');
+    buttons.forEach((button, i) => {
+      const playing = i === chosen && !active.paused;
+      button.classList.toggle('active', i === chosen);
+      button.classList.toggle('playing', playing);
+      button.setAttribute('aria-label',(playing ? 'Pause ' : 'Play ') + button.dataset.label);
+    });
+  }
+  function follow() {
+    cancelAnimationFrame(frame);
+    paint();
+    if (!tracks[chosen].paused) frame = requestAnimationFrame(follow);
+  }
+  function stop() {
+    serial++;
+    tracks[chosen].pause();
+    follow();
+  }
+  function play(i, fromStart = false) {
+    const previous = tracks[chosen];
+    const t = fromStart || previous.ended ? 0 : previous.currentTime;
+    const request = ++serial;
+    previous.pause();
+    chosen = i;
+    const next = tracks[i];
+    note.textContent = '';
+    if (t !== next.currentTime) next.currentTime = t;
+    next.play().then(() => {
+      if (chosen !== i) next.pause();
+      else follow();
+    }).catch(() => {
+      if (request === serial) note.textContent = 'Playback unavailable. Open the MP3 links below.';
+      follow();
+    });
+    follow();
+  }
+  buttons.forEach((button,i) => {
+    button.hidden = false;
+    tracks[i].hidden = true;
+    button.onclick = () => chosen === i && !tracks[i].paused ? stop() : play(i);
+    for(const ev of ['loadedmetadata','pause','play','ended','seeked']) {
+      tracks[i].addEventListener(ev, () => { if (i === chosen) follow(); });
+    }
+  });
+  seek.oninput = () => {
+    tracks[chosen].currentTime = Number(seek.value);
+    paint();
+  };
+  panel.querySelector('.transport').hidden = false;
+  panel.querySelector('.restart').onclick = () => play(chosen, true);
+  const project = byId('work-bss');
+  project.addEventListener('toggle', () => { if (!project.open) stop(); });
+  for (const filter of filters) filter.addEventListener('click', () => { if (project.hidden) stop(); });
+  window.addEventListener('hashchange', () => { if (project.hidden) stop(); });
+  paint();
+})();
