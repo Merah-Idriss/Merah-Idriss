@@ -1,6 +1,6 @@
 # Research internships
 
-[Portfolio](../) · [PhD thesis research](../research/) · [Document library](../documents/#research-internships)
+[Portfolio](../) · [Internship supervision](../supervision/diversity-driven-ran-pruning/) · [PhD thesis research](../research/) · [Document library](../documents/#research-internships)
 
 At Orange, I studied how nearby users share propagation paths. At École Nationale Polytechnique, Ahmed-Zakaria Ghecham and I used differences between microphone recordings to separate voices. At Institut Langevin, I used changes in one antenna’s response across frequency to estimate where radio signals came from.
 
@@ -15,21 +15,23 @@ At Orange, I studied how nearby users share propagation paths. At École Nationa
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="blind-speech-separation/"><img width="100%" src="../assets/illustrations/rendered/bss-card.png" alt="Seven microphones feed an adaptive whitening filter and online IVA to estimate three voices."></a></td>
+<td width="37%" valign="middle"><a href="blind-speech-separation/"><img width="100%" src="../assets/illustrations/rendered/bss-card.png" alt="Adaptive whitening and online IVA recover speaker signals from microphone mixtures."></a></td>
 <td width="63%" valign="middle">
 <sub>École Nationale Polytechnique · Algiers &nbsp;·&nbsp; 2023</sub><br>
 <a href="blind-speech-separation/"><strong>Blind Speech Separation (BSS)</strong></a>
-<p>Can seven microphones help separate three voices in a reverberant room? Joint work with Ahmed-Zakaria Ghecham.</p>
-<a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab">Code</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf">Slides</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf">Poster</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf">Manuscript</a>&nbsp;· <a href="../internships/blind-speech-separation/docs/adaptive-whitening-preprint.pdf">Preprint (PDF)</a>&nbsp;· <a href="https://hal.science/hal-05911921v1">HAL</a>
+<p>How can a microphone array separate overlapping voices in a reverberant room? Joint work with Ahmed-Zakaria Ghecham.</p>
+<a href="blind-speech-separation/docs/engineering-degree-defense.pdf">Slides with audio</a>&nbsp;· <a href="https://merah-idriss.github.io/Merah-Idriss/#work-bss"><strong>▶ Listen online</strong></a><br>
+<strong>For in-slide audio, open the PDF in Adobe Acrobat Reader and go to page 26.</strong><br>
+<a href="blind-speech-separation/docs/adaptive-whitening-preprint.pdf">Preprint (PDF)</a>&nbsp;· <a href="https://hal.science/hal-05911921v1">HAL</a>&nbsp;· <a href="blind-speech-separation/#how-the-separation-works">Method</a>
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="langevin/"><img width="100%" src="../assets/illustrations/rendered/langevin-card.png" alt="A single port feeds sixteen resonators. The correlation with the simulated field peaks at 50 degrees."></a></td>
+<td width="37%" valign="middle"><a href="langevin/"><img width="100%" src="../assets/illustrations/rendered/langevin-card.png" alt="The angle estimate maximizes the match between a frequency sweep and the field dictionary."></a></td>
 <td width="63%" valign="middle">
 <sub>Institut Langevin · Sorbonne Université &nbsp;·&nbsp; 2023–2024</sub><br>
 <a href="langevin/"><strong>Angular Localization with a Metamaterial Antenna</strong></a>
-<p>How can a single antenna port distinguish three radio sources arriving from different angles?</p>
-<a href="langevin/matlab/">MATLAB</a>&nbsp;· <a href="langevin/python/">Python</a>&nbsp;· <a href="langevin/data/">Field data</a>&nbsp;· <a href="langevin/docs/angular-localization-poster.pdf">Poster</a>&nbsp;· <a href="langevin/docs/internship-report.pdf">Manuscript</a>
+<p>How can a single antenna port distinguish sources arriving from different angles?</p>
+<a href="langevin/matlab/">MATLAB</a>&nbsp;· <a href="langevin/python/">Python</a>&nbsp;· <a href="langevin/data/">Field data</a>&nbsp;· <a href="langevin/docs/langevin-slides.pdf">Slides</a>&nbsp;· <a href="langevin/docs/angular-localization-poster.pdf">Poster</a>&nbsp;· <a href="langevin/docs/internship-report.pdf">Manuscript</a>
 </td>
 </tr>
 </table>
@@ -46,12 +48,12 @@ The 5G simulator **generates** $H$ as a receiver moves. Blind speech separation 
 
 ## Run an experiment
 
-| From this directory | MATLAB or GNU Octave | What to look for |
+| Project | How to start | What to look for |
 | --- | --- | --- |
-| [5G channels](spatial-consistency/matlab/) | `r = run_spatial_consistency();` | Compare the delays and Doppler shifts of 241 paths along a moving receiver’s route. |
-| [Blind speech separation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab) | `r = run_bss('ngiva', false);` | Compare the synthetic sources with the estimated waveforms after matching their order. |
-| [Institut Langevin](langevin/matlab/) | `r = run_localization();` | Compare the peaks for three pilot sequences with the simulated angles of 10°, 20° and 30°. |
+| [5G channels](spatial-consistency/matlab/) | `r = run_spatial_consistency();` | Compare path delays and Doppler shifts as the receiver moves. |
+| [Blind speech separation](blind-speech-separation/) | [Open the audio player](https://merah-idriss.github.io/Merah-Idriss/#work-bss) | Switch between the mixture and each estimated voice at the same instant. |
+| [Institut Langevin](langevin/matlab/) | `r = run_localization();` | Match each pilot sequence to an arrival angle and compare with the simulated direction. |
 
-For a longer experiment, [follow the 25 m route](spatial-consistency/matlab/#follow-the-25-m-route-from-the-defense) from the 5G defense or [compare the same mixture on two and four microphones](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab#what-does-each-microphone-contribute).
+For a longer channel experiment, [follow the route from the defense](spatial-consistency/matlab/#follow-the-route-from-the-defense).
 
-Each implementation includes a deterministic numerical test. See the [validation notes](../checks/#research-internships) for the scope of the checks.
+The channel and localization packages include deterministic numerical tests. See the [validation notes](../checks/#research-internships) for the scope of the checks.

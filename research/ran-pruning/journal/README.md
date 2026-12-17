@@ -10,7 +10,7 @@ A station that can sleep when demand is low may still be essential during a peak
 
 ![Active, sleeping and retired sites under four policies in quiet and busy intervals.](../../../assets/illustrations/rendered/policy.png)
 
-*Each group of three symbols represents the same three site locations. The example illustrates the decisions available to each policy.*
+*The same positions track each site as demand changes. A retired site stays unavailable in every interval.*
 
 ## Which sites can wake up?
 
@@ -65,7 +65,7 @@ disp([sum(r.pruned.kWh) sum(r.combined.kWh)])
 
 [Configuration](../ndi_config.m) · [Scenario generation](../+ndi/scenario.m) · [Load equilibrium](../+ndi/solve.m) · [Site selection](../+ndi/plan.m) · [Sleep and wake decisions](../+ndi/operate.m) · [Tests](../test_ndi.m)
 
-The public simulator creates nine sites and a moving hotspot. It reports installed sites, worst-period coverage, worst-period fifth-percentile throughput and energy in kWh. Compare energy and service together. Sleep decisions can reduce power while also reducing edge throughput.
+The public simulator generates a site layout and a moving demand hotspot. It reports installed sites, worst-period coverage, worst-period lower-tail throughput and energy in kWh. Compare energy and service together. Sleep decisions can reduce power while also reducing edge throughput.
 
 The working draft develops traffic-weighted performance and operational carbon accounting. The public example uses equal-area samples, flat Rayleigh fading and fixed rank. It measures energy and leaves carbon conversion outside the code. No operator traffic, real site coordinates or private simulation outputs are included.
 

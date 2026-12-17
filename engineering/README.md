@@ -6,7 +6,7 @@ The first three studies share one wireless link. Start with a single stream, use
 
 <table>
 <tr>
-<td width="37%" valign="middle"><a href="wireless-chain/"><img width="100%" src="../assets/illustrations/rendered/chain-card.png" alt="A 16-QAM constellation becomes a train of shaped pulses and discrete receiver samples."></a></td>
+<td width="37%" valign="middle"><a href="wireless-chain/"><img width="100%" src="../assets/illustrations/rendered/chain-card.png" alt="QAM symbols become shaped pulses and discrete receiver samples."></a></td>
 <td width="63%" valign="middle">
 <sub>Digital communications · Six MATLAB sessions</sub><br>
 <a href="wireless-chain/"><strong>End-to-End Wireless Communication Chain</strong></a>
@@ -15,20 +15,20 @@ The first three studies share one wireless link. Start with a single stream, use
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="esprit/"><img width="100%" src="../assets/illustrations/rendered/esprit-card.png" alt="Three plane waves arrive at ten sensors grouped into two shifted subarrays."></a></td>
+<td width="37%" valign="middle"><a href="esprit/"><img width="100%" src="../assets/illustrations/rendered/esprit-card.png" alt="Incoming plane waves reach two overlapping subarrays."></a></td>
 <td width="63%" valign="middle">
 <sub>Array signal processing · Sorbonne Université</sub><br>
 <a href="esprit/"><strong>Angle of Arrival Estimation Using ESPRIT</strong></a>
-<p>Three transmitters use the wireless chain. Two overlapping subarrays recover their arrival angles from the phase shift between sensors.</p>
+<p>How do phase shifts between overlapping subarrays reveal the arrival angles of independent signals?</p>
 <a href="esprit/Generation.m">Code</a>&nbsp;· <a href="esprit/docs/esprit-presentation.pdf">Slides</a>&nbsp;· <a href="esprit/docs/esprit-poster.pdf">Poster</a>
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="mimo-link/"><img width="100%" src="../assets/illustrations/rendered/mimo-card.png" alt="Four complex channel coefficients connect two transmit antennas to two receive antennas."></a></td>
+<td width="37%" valign="middle"><a href="mimo-link/"><img width="100%" src="../assets/illustrations/rendered/mimo-card.png" alt="A channel matrix couples transmit and receive antennas."></a></td>
 <td width="63%" valign="middle">
 <sub>Multi-antenna receivers · Sorbonne Université</sub><br>
 <a href="mimo-link/"><strong>MIMO Wireless Communications Processing</strong></a>
-<p>With four payload bits per slot, when should two antennas send independent streams? Compare Alamouti coding with ZF and MMSE spatial multiplexing.</p>
+<p>At a fixed payload rate, when should antennas send independent streams? Compare Alamouti coding with ZF and MMSE spatial multiplexing.</p>
 <a href="mimo-link/main.m">Code</a>&nbsp;· <a href="mimo-link/docs/mimo-link-slides.pdf">Slides</a>&nbsp;· <a href="mimo-link/docs/mimo-link-poster.pdf">Poster</a>&nbsp;· <a href="mimo-link/docs/mimo-report.pdf">Report</a>
 </td>
 </tr>

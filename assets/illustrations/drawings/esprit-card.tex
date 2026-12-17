@@ -1,9 +1,9 @@
 \begin{tikzpicture}
 \palette{plum}{lake}
 \card
-\foreach \ang/\clr/\lab in {-20/a/-20,15/b/15,60/sea/60}{
+\foreach \ang/\clr/\lab in {-34/a/1,18/b/q,58/sea/K}{
 \draw[\clr,arr] (3.7,1.52) ++(90-\ang:1.75) -- (3.7,1.52);
-\node[\clr,lbl] at ($(3.7,1.52)+(90-\ang:2.04)$) {$\lab^\circ$};}
+\node[\clr,lbl] at ($(3.7,1.52)+(90-\ang:2.04)$) {$\theta_{\lab}$};}
 \draw[slate,densely dashed] (3.7,1.5)--(3.7,3.52);
 \draw[ink] (.51,1.43)--(7.52,1.43);
 \foreach \i in {0,...,9}{\filldraw[draw=ink,fill=white,line width=1pt] (.76+.72*\i,1.43) circle(.118);}

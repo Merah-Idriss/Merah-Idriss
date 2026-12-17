@@ -20,7 +20,7 @@ $$
 \widehat K=\frac{N-2}{N-1}\frac{|\bar h|^2}{s^2}-\frac1N,\qquad N>2.
 $$
 
-The [estimator](k_estimators.m) keeps negative estimates in linear units. Clipping them to zero increases the mean near the Rayleigh limit. [The experiment](run_rician.m) compares both estimators with and without correction, then averages ten independent frequency estimates at a common K. Real frequency bins may be correlated.
+The [estimator](k_estimators.m) keeps negative estimates in linear units. Clipping them to zero increases the mean near the Rayleigh limit. [The experiment](run_rician.m) compares both estimators with and without correction, then averages independent frequency estimates at a common K. Real frequency bins may be correlated.
 
 ## Where the bias comes from
 
@@ -40,7 +40,7 @@ $$
 \frac{N-1}{N-2}\left(K+\frac1N\right).
 $$
 
-At $K=1$ and $N=30$, the uncorrected mean should be $1.0702$. The [6,000-trial experiment](run_rician.m) gives **1.0685** before correction and **0.9984** afterward. Averaging ten independent frequency estimates reduces the simulated standard deviation from **0.3291** to **0.1008**. Correlated frequencies would generally give a smaller gain.
+Averaging $F$ independent, identically distributed estimates with finite variance divides their standard deviation by $\sqrt F$. Positive correlation between frequency bins reduces this gain. Compare the simulated and analytical means using [the estimator study](run_rician.m).
 
 ## Companion model
 

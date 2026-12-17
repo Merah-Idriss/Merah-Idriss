@@ -16,10 +16,10 @@
 \draw[mist] (8.19,.47)--(8.19,4.89);
 \node[lbl] at (12.11,4.93){Receive covariance along the route};
 \node[box=a,minimum width=3cm] (H) at (10.3,3.61){MIMO response\\$H(t,f)$};
-\node[box=b,minimum width=3.12cm] (R) at (14.01,3.61){One metre\\$R_j=\langle HH^H\rangle_j$};
+\node[box=b,minimum width=3.12cm] (R) at (14.01,3.61){Segment $j$\\$R_j=\langle HH^H\rangle_j$};
 \draw[arr] (H)--(R);
-\node[box=plum,minimum width=3.12cm] (s) at (14.01,1.43){Similarity\\$\langle\widetilde R_1,\widetilde R_j\rangle_F$};
-\node[box=b,minimum width=3cm] (ref) at (10.3,1.43){First metre\\$\widetilde R_1=R_1/\|R_1\|_F$};
+\node[box=plum,minimum width=3.12cm] (s) at (14.01,1.43){Similarity\\$\langle\widetilde R_r,\widetilde R_j\rangle_F$};
+\node[box=b,minimum width=3cm] (ref) at (10.3,1.43){Reference segment\\$\widetilde R_r=R_r/\|R_r\|_F$};
 \draw[arr] (R)--(s) node[right,midway,sm]{$\widetilde R_j$};
 \draw[arr] (ref)--(s);
 \end{tikzpicture}

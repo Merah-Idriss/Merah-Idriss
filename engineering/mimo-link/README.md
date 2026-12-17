@@ -2,11 +2,11 @@
 
 [Code](main.m) · [Slides](docs/mimo-link-slides.pdf) · [Poster](docs/mimo-link-poster.pdf) · [Report](docs/mimo-report.pdf)
 
-![Rows of the transmit block are time slots. A common two-antenna channel connects the encoder and detector.](../../assets/illustrations/rendered/mimo.png)
+![Rows of the transmit block are time slots. The space-time code and spatial multiplexer share the same channel model.](../../assets/illustrations/rendered/mimo.png)
 
 **Idriss Merah · Sorbonne Université · Digital communications**
 
-What is the best use of two transmit antennas at a fixed data rate? This MATLAB project compares **Alamouti space–time block coding** with **two-stream spatial multiplexing**. Both schemes use the same end-to-end single-carrier chain, down to the pulse-shaped samples, pilots and matched filters.
+At a fixed payload rate, should the transmitter use spatial diversity or send independent streams? This project compares **Alamouti space–time coding** and **spatial multiplexing** with the same pulse shaping, pilots and matched filters.
 
 The MIMO layer was reconstructed from the surviving digital communications labs. The [implementation notes](docs/MODEL.md) explain which parts came from the labs, what changed and how the model was checked.
 
@@ -14,19 +14,23 @@ The MIMO layer was reconstructed from the surviving digital communications labs.
 
 ## One waveform, two spatial strategies
 
-The [six-session chain](../wireless-chain/) supplies the mapper, pulse shaping, matched filter and symbol clock. Here each column of a transmitted frame drives its own antenna. With rows denoting time slots, [the encoder](+mimo/encode.m) constructs
+The [wireless chain](../wireless-chain/) supplies the mapper, pulse shaping and matched filter. Let $N_t$ and $N_r$ be the numbers of transmit and receive antennas. With one time slot per row and one transmit antenna per column, a block $X\in\mathbb C^{T\times N_t}$ gives
 
 $$
-X_{\rm A}=\frac1{\sqrt2}\begin{bmatrix}s_1&s_2\\-s_2^*&s_1^*\end{bmatrix},
-\qquad
-X_{\rm SM}=\frac1{\sqrt2}\begin{bmatrix}q_1&q_2\\q_3&q_4\end{bmatrix}.
+Y=XH^\top+W,\qquad H\in\mathbb C^{N_r\times N_t}.
 $$
 
-The factor $1/\sqrt2$ fixes total mean slot energy at one. With $s_i$ from normalized 16-QAM and $q_i$ from normalized QPSK, both matrices carry eight payload bits. The Alamouti columns are orthogonal, so the receiver can combine two slots. Spatial multiplexing uses two independent symbols in each slot and has to separate them from simultaneous observations.
+With independent unit-energy symbols in $S$, the spatial multiplexer sends $X_{\rm SM}=S/\sqrt{N_t}$ to normalize total mean slot energy. For the two transmit antennas required by the Alamouti code, the [encoder](+mimo/encode.m) sends
 
-### Pilots and the channel estimate
+$$
+X_{\rm A}=\frac1{\sqrt2}\begin{bmatrix}s_1&s_2\\-s_2^*&s_1^*\end{bmatrix}.
+$$
 
-Write $H\in\mathbb C^{N_r\times 2}$ with receive antennas on rows. The [estimator](+mimo/estimate_channel.m) stores time on rows of the ten-slot pilot matrix $P$. The forward model therefore uses an ordinary transpose.
+The columns are orthogonal. The receiver can combine both time slots if the channel stays constant over the block.
+
+### Channel estimation
+
+For a pilot matrix $P\in\mathbb C^{T_p\times N_t}$ with full column rank, the [least-squares estimator](+mimo/estimate_channel.m) uses
 
 $$
 Y_p=P H^\top+N_p,\qquad
@@ -42,7 +46,7 @@ $$
 \sum_r\left(\widehat h_{r1}^*y_{r,1}+\widehat h_{r2}y_{r,2}^*\right).
 $$
 
-For independent streams, put $A=\widehat H/\sqrt2$. Zero forcing inverts the spatial mixing. MMSE adds a noise term to the Gram matrix,
+For independent streams, put $A=\widehat H/\sqrt{N_t}$. Zero forcing inverts the spatial mixing. MMSE adds a noise term to the Gram matrix,
 
 $$
 W_{\rm ZF}=A^\dagger,\qquad
@@ -74,31 +78,18 @@ Use **plot_ber(out)** to display the new results. The [reference CSV](reference/
 
 ## What changes at the same payload rate?
 
-A pair of 16-QAM symbols carries eight bits. Alamouti sends that pair over two time slots. Spatial multiplexing sends two independent QPSK symbols per slot, also delivering eight bits in two slots. Both methods share one unit of average energy between their transmit antennas.
+A space–time code with symbol rate $R_c$ and constellation size $M_c$ carries $R_c\log_2 M_c$ bits per data slot. With $N_s$ independent streams of modulation order $M_s$, spatial multiplexing carries $N_s\log_2 M_s$. To compare reliability at equal payload rate, choose compatible alphabets and keep the total transmit energy fixed.
 
-![Bit error rate for three two-by-two receivers in Rayleigh and Rician fading](figures/ber_comparison.png)
+$$
+R_c\log_2 M_c=N_s\log_2 M_s,\qquad
+R_{\rm net}=\frac{T_d}{T_d+T_p}\,R_c\log_2 M_c.
+$$
 
-At **15 dB** the measured bit error rates were
-
-| Scheme | TX × RX | Payload bits per slot | Rayleigh | Rician, K = 6 dB |
-| --- | --- | ---: | ---: | ---: |
-| SISO, 16-QAM | 1 × 1 | 4 | 5.581% | 2.426% |
-| Alamouti, 16-QAM | 2 × 1 | 4 | 3.173% | 1.603% |
-| **Alamouti, 16-QAM** | **2 × 2** | **4** | **0.439%** | **0.143%** |
-| Spatial multiplexing, QPSK, ZF | 2 × 2 | 4 | 3.455% | 7.729% |
-| Spatial multiplexing, QPSK, MMSE | 2 × 2 | 4 | 2.355% | 4.425% |
-| Spatial multiplexing, 16-QAM, ZF | 2 × 2 | 8 | 10.059% | 17.660% |
-| Spatial multiplexing, 16-QAM, MMSE | 2 × 2 | 8 | 8.712% | 14.379% |
-
-In this Rician model, a single plane wave creates a rank-one line-of-sight component. The direct path reduces deep fades for Alamouti combining. It can also make the two streams harder to separate. MMSE limits noise amplification compared with ZF. Different antenna geometries can change these results.
-
-Each channel uses 12,000 independent frames. The last two rows double the payload rate at the same total energy per slot. Ten pilot slots and 96 data slots give 3.62 or 7.25 payload bits per slot including pilot overhead. At 24 dB, Rician Alamouti had zero observed errors in 4,608,000 bits. That point is omitted on the logarithmic plot. Four errors at 21 dB make the tail estimate uncertain.
+Here $T_d$ and $T_p$ count data and pilot slots. In the [reference BER curves](figures/ber_comparison.png), the Rician channel includes a rank-one line-of-sight component. It can reduce deep fades for diversity combining while making spatial streams harder to separate.
 
 ## Follow one frame through the receiver
 
-Run **inspect_frame(true)** to display the waveform and the three constellations.
-
-The first receive antenna sees a mixture of two streams. The two right panels show stream 1 after equalization using both antennas. Orange circles mark ideal 16-QAM points. All panels use one frame at 20 dB, with 1,000 payload slots and a 6 dB Rician factor. The receiver estimates the channel from ten pilots.
+Use `inspect_frame(true)` to compare observations before and after equalization with the ideal constellation. The frame inspector also returns both channel matrices and the bit error rates.
 
 ~~~matlab
 t = inspect_frame(false);
@@ -112,16 +103,14 @@ disp(t.ber)       % ZF and MMSE, both streams combined
 ~~~matlab
 cfg = mimo_config('quick');
 cfg.channels = {'Rician'};
-cfg.KdB = 10;
-cfg.pilots = 20;
-cfg.snrDb = 0:3:21;
 withPilots = run_study(cfg);
 cfg.csi = 'perfect';
 knownChannel = run_study(cfg);
-disp([cfg.snrDb(:), withPilots.ber(:,5), knownChannel.ber(:,5)])
+disp(withPilots.ber)
+disp(knownChannel.ber)
 ~~~
 
-This compares QPSK MMSE with estimated and perfect channel knowledge using the same frames, pilots and noise. The configuration also offers a **lab** profile with the original 1,000 data slots and a single 20 dB point.
+Compare estimated and perfect channel knowledge with the same frames, pilots and noise. The [configuration](mimo_config.m) selects the fading law, SNR grid and pilot overhead.
 
 | Location | Role |
 | --- | --- |

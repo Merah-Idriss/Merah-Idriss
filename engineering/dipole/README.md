@@ -4,18 +4,15 @@
 
 **Sorbonne Université · Antennas and propagation**
 
-![Feed, wire basis functions and normalized current for the 25-unknown model.](../../assets/illustrations/rendered/dipole.png)
+![Feed, wire basis functions and normalized current for a centre-fed dipole.](../../assets/illustrations/rendered/dipole.png)
 
 The feed excites a current along the entire wire. The method of moments turns the integral equation into a linear system whose unknowns are the current coefficients. A uniform mesh makes the interaction between two interior elements depend only on their separation.
 
 ~~~matlab
 wire_current();
-coarse = wire_current(25,100);
-fine = wire_current(25,200);
-disp(norm(coarse.current-fine.current,Inf))
 ~~~
 
-[The solver](wire_current.m) uses a thin wire of length $0.47\lambda$ and radius $0.005\lambda$. For segment spacing $d$ and wavenumber $k$, it integrates a combination of shifted Green functions over each test segment,
+[The solver](wire_current.m) models a thin wire of length $\ell$ and radius $a$. For segment spacing $d$ and wavenumber $k$, it integrates a combination of shifted Green functions over each test segment,
 
 $$
 G(z+d)+G(z-d)-2\cos(kd)G(z), \qquad
@@ -37,11 +34,11 @@ $$
 
 Every entry depends only on the separation. The kernel is even, so $Z=Z^\top$ although $Z$ is generally complex. The [midpoint solver](wire_current.m) computes just the first column and constructs the remaining diagonals.
 
-At 25 unknowns the unit-feed residual $\|Z\mathbf I-\mathbf e_{m_0}\|_2$ is about $9.3\times10^{-15}$. Increasing the quadrature order from 100 to 200 changes the normalized current by $1.1\times10^{-6}$ in the infinity norm. The first number checks the linear solve. The second isolates integration error at a fixed mesh size.
+Check the linear solve with the residual $\|Z\mathbf I-\mathbf e_{m_0}\|_2$. To isolate integration error at a fixed mesh size, increase the quadrature order $Q$ and compare the normalized current vectors in the infinity norm. Pass `wire_current(N,Q)` to vary either parameter.
 
 ## Companion model
 
-Run **dipole_mom(25,true)** for the [original reduced-kernel example](dipole_mom.m) in metres. The new implementation isolates the quadrature order as a separate input.
+See the [original reduced-kernel example](dipole_mom.m) in metres. The new implementation isolates the quadrature order as a separate input.
 
 ## Original project presentation
 

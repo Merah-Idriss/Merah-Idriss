@@ -4,7 +4,7 @@ At **CentraleSupélec**, I give lectures and lead tutorials and practical labs i
 
 <table>
 <tr>
-<td width="37%" valign="middle"><a href="digital-communications/"><img width="100%" src="../assets/illustrations/rendered/digital-card.png" alt="Four QPSK symbol clusters and the sampling instant in a raised-cosine eye diagram."></a></td>
+<td width="37%" valign="middle"><a href="digital-communications/"><img width="100%" src="../assets/illustrations/rendered/digital-card.png" alt="Constellation clusters and the sampling instant in a raised-cosine eye diagram."></a></td>
 <td width="63%" valign="middle">
 <sub>Tutorials and MATLAB lab</sub><br>
 <a href="digital-communications/"><strong>Digital Communications</strong></a>

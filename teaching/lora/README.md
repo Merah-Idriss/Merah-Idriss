@@ -37,13 +37,13 @@ The maximum is $1/e$ successful requests per slot at $x=1$. A successful request
 
 ## TP · Can one gateway serve a factory?
 
-At Flins and Valladolid, the lab compares gateway locations and spreading-factor assignments. A quick check is to double the sensor reporting rate $\lambda$ while keeping the assignments, packet lengths and channel count fixed. Under the pure ALOHA model, the load of each group doubles, so its success probability becomes
+At Flins and Valladolid, the lab compares gateway locations and spreading-factor assignments. Scale the reporting rate $\lambda$ by a factor $a>0$, keeping assignments, packet lengths and channel count fixed. Under pure ALOHA the success probability of group $s$ becomes
 
 $$
-P_s(2\lambda)=e^{-4G_s(\lambda)}=\bigl[P_s(\lambda)\bigr]^2.
+P_s(a\lambda)=e^{-2aG_s(\lambda)}=[P_s(\lambda)]^a.
 $$
 
-A group with 95% delivery would fall to 90.25%. In the lab, students check the worst group, retry stability and the gateway’s downlink duty cycle before choosing a deployment.
+Students check the worst group, retry stability and the gateway’s downlink duty cycle before choosing a deployment.
 
 ## Supplementary materials
 
@@ -56,6 +56,6 @@ cd teaching/lora
 out = aloha_lab(true);
 ~~~
 
-The example places synthetic devices in a disk. With its illustrative receiver sensitivities, only about 65.4% are in range even at zero load. The example isolates pure ALOHA and omits capture, inter-SF interference, acknowledgements, duty-cycle limits and retries. The industrial case studies are in the TP slides.
+The example places synthetic devices in a disk. As the load approaches zero, delivery approaches the fraction of sensors inside coverage, $\sum_s p_s$. The example isolates pure ALOHA and omits capture, inter-SF interference, acknowledgements, duty-cycle limits and retries. The industrial case studies are in the TP slides.
 
 [Cover illustration](../../assets/illustrations/drawings/iot-card.tex) · [Diagram source](../../assets/illustrations/drawings/aloha.tex) · [All teaching materials](../) · [Portfolio](../../)

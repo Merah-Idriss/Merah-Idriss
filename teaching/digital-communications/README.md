@@ -25,9 +25,9 @@ This standalone example uses the filter functions from the [MIMO project](../../
 
 ## When should the receiver sample?
 
-![Half-symbol timing offset and RMS error across the eight possible sampling instants.](../../assets/illustrations/rendered/timing.png)
+![A timing offset changes both the desired symbol weight and the contribution from neighbouring symbols.](../../assets/illustrations/rendered/timing.png)
 
-After matched filtering, let $q=g*g_{\rm MF}$ be the combined impulse response centered at its peak. With $L=8$ samples per symbol and timing offset $d$ samples, the decision variable contains contributions from the neighboring symbols.
+After matched filtering, let $q=g*g_{\rm MF}$ be the combined impulse response centered at its peak. With $L$ samples per symbol and timing offset $d$ samples, the decision variable contains contributions from the neighboring symbols.
 
 $$
 z_k(d)=a_k q[d]+\sum_{\ell\ne k}a_\ell q[(k-\ell)L+d].
@@ -39,6 +39,6 @@ $$
 \operatorname{EVM}(d)=\sqrt{\frac{\sum_k|z_k(d)-a_k|^2}{\sum_k|a_k|^2}}.
 $$
 
-The finite RRC pair gives about 0.002 EVM at the nominal instant and 0.761 at half a symbol. No noise is needed for this degradation. [The six-session chain](../../engineering/wireless-chain/) adds channel estimation and frame synchronization.
+Even in the absence of noise, shifting the sampling instant can introduce intersymbol interference. [The wireless chain](../../engineering/wireless-chain/) adds channel estimation and frame synchronization.
 
 [Cover illustration](../../assets/illustrations/drawings/digital-card.tex) · [Diagram source](../../assets/illustrations/drawings/timing.tex) · [All teaching materials](../) · [Portfolio](../../)

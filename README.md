@@ -1,8 +1,8 @@
 [![Idriss Merah • Sustainable 6G networks • PHY–MAC modeling, MU-MIMO and RAN design](assets/illustrations/rendered/profile.png)](https://merah-idriss.github.io/Merah-Idriss/)
 
-[**Portfolio**](https://merah-idriss.github.io/Merah-Idriss/) &nbsp; · &nbsp; [CV (PDF)](Idriss-Merah-CV.pdf) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [HAL](https://hal.science/search/index?q=idriss+merah) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Research internships](internships/) &nbsp; · &nbsp; [Engineering projects](engineering/) &nbsp; · &nbsp; [Teaching](#teaching)
+[**Portfolio**](https://merah-idriss.github.io/Merah-Idriss/) &nbsp; · &nbsp; [CV (PDF)](Idriss-Merah-CV.pdf) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/idriss-merah-138284202/) &nbsp; · &nbsp; [ORCID](https://orcid.org/0009-0009-4468-1497) &nbsp; · &nbsp; [HAL](https://hal.science/search/index?q=idriss+merah) &nbsp; · &nbsp; [PhD research](research/) &nbsp; · &nbsp; [Research internships](internships/) &nbsp; · &nbsp; [Supervision](#internship-supervision) &nbsp; · &nbsp; [Engineering projects](engineering/) &nbsp; · &nbsp; [Teaching](#teaching)
 
-I’m **Idriss Merah**, a PhD candidate at **Orange Innovation** and **L2S, CentraleSupélec, Université Paris-Saclay**. I study how many radio sites and antennas a network needs to give people reliable service as traffic changes.
+I’m **Idriss Merah**, a PhD candidate at **Orange Innovation** and **L2S, CentraleSupélec, Université Paris-Saclay**. I study how scheduling and antenna design can reduce energy use in 6G networks while maintaining service as traffic changes.
 
 I connect the radio link to the time it takes to finish a download. When a base station closes, its users move to neighbouring cells. Those stations may then transmit for longer, changing the interference and waiting times that other users experience.
 
@@ -12,7 +12,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 
 <table>
 <tr>
-<td width="37%" valign="middle"><a href="research/ran-pruning/"><img width="100%" src="assets/illustrations/rendered/ran-card.png" alt="Two users reconnect to neighbouring base stations when the middle site closes."></a></td>
+<td width="37%" valign="middle"><a href="research/ran-pruning/"><img width="100%" src="assets/illustrations/rendered/ran-card.png" alt="Users reconnect to neighbouring base stations after a site closes."></a></td>
 <td width="63%" valign="middle">
 <sub>IEEE ICC 2026 · Glasgow &nbsp;·&nbsp; Published</sub><br>
 <a href="research/ran-pruning/"><strong>RAN pruning for sustainability</strong></a>
@@ -21,7 +21,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="research/mu-mimo/"><img width="100%" src="assets/illustrations/rendered/mu-card.png" alt="Three files are active. Two compatible users share this resource block."></a></td>
+<td width="37%" valign="middle"><a href="research/mu-mimo/"><img width="100%" src="assets/illustrations/rendered/mu-card.png" alt="The scheduler serves a compatible subset of the active transfers."></a></td>
 <td width="63%" valign="middle">
 <sub>IEEE GLOBECOM 2026 · Macao &nbsp;·&nbsp; Accepted manuscript</sub><br>
 <a href="research/mu-mimo/"><strong>MU-MIMO scheduling and energy efficiency</strong></a>
@@ -30,7 +30,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="research/split-to-assist/"><img width="100%" src="assets/illustrations/rendered/split-card.png" alt="The base station sends 65% and the inter-cell transmission point sends 35% of one file to the same phone."></a></td>
+<td width="37%" valign="middle"><a href="research/split-to-assist/"><img width="100%" src="assets/illustrations/rendered/split-card.png" alt="The serving base station and the assisting point send complementary fractions of a file."></a></td>
 <td width="63%" valign="middle">
 <sub>IEEE ICC 2027 &nbsp;·&nbsp; Submitted · Under peer review</sub><br>
 <a href="research/split-to-assist/"><strong>Split to Assist</strong></a>
@@ -69,21 +69,38 @@ I connect the radio link to the time it takes to finish a download. When a base 
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="internships/blind-speech-separation/"><img width="100%" src="assets/illustrations/rendered/bss-card.png" alt="Seven microphones feed an adaptive whitening filter and online IVA to estimate three voices."></a></td>
+<td width="37%" valign="middle"><a href="internships/blind-speech-separation/"><img width="100%" src="assets/illustrations/rendered/bss-card.png" alt="Adaptive whitening and online IVA recover speaker signals from microphone mixtures."></a></td>
 <td width="63%" valign="middle">
 <sub>École Nationale Polytechnique · Algiers &nbsp;·&nbsp; 2023</sub><br>
 <a href="internships/blind-speech-separation/"><strong>Blind Speech Separation (BSS)</strong></a>
-<p>Can seven microphones help separate three voices in a reverberant room? Joint work with Ahmed-Zakaria Ghecham.</p>
-<a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab">Code</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf">Slides</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf">Poster</a>&nbsp;· <a href="https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf">Manuscript</a>&nbsp;· <a href="internships/blind-speech-separation/docs/adaptive-whitening-preprint.pdf">Preprint (PDF)</a>&nbsp;· <a href="https://hal.science/hal-05911921v1">HAL</a>
+<p>How can a microphone array separate overlapping voices in a reverberant room? Joint work with Ahmed-Zakaria Ghecham.</p>
+<a href="internships/blind-speech-separation/docs/engineering-degree-defense.pdf">Slides with audio</a>&nbsp;· <a href="https://merah-idriss.github.io/Merah-Idriss/#work-bss"><strong>▶ Listen online</strong></a><br>
+<strong>For in-slide audio, open the PDF in Adobe Acrobat Reader and go to page 26.</strong><br>
+<a href="internships/blind-speech-separation/docs/adaptive-whitening-preprint.pdf">Preprint (PDF)</a>&nbsp;· <a href="https://hal.science/hal-05911921v1">HAL</a>&nbsp;· <a href="internships/blind-speech-separation/#how-the-separation-works">Method</a>
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="internships/langevin/"><img width="100%" src="assets/illustrations/rendered/langevin-card.png" alt="A single port feeds sixteen resonators. The correlation with the simulated field peaks at 50 degrees."></a></td>
+<td width="37%" valign="middle"><a href="internships/langevin/"><img width="100%" src="assets/illustrations/rendered/langevin-card.png" alt="The angle estimate maximizes the match between a frequency sweep and the field dictionary."></a></td>
 <td width="63%" valign="middle">
 <sub>Institut Langevin · Sorbonne Université &nbsp;·&nbsp; 2023–2024</sub><br>
 <a href="internships/langevin/"><strong>Angular Localization with a Metamaterial Antenna</strong></a>
-<p>How can a single antenna port distinguish three radio sources arriving from different angles?</p>
-<a href="internships/langevin/matlab/">MATLAB</a>&nbsp;· <a href="internships/langevin/python/">Python</a>&nbsp;· <a href="internships/langevin/data/">Field data</a>&nbsp;· <a href="internships/langevin/docs/angular-localization-poster.pdf">Poster</a>&nbsp;· <a href="internships/langevin/docs/internship-report.pdf">Manuscript</a>
+<p>How can a single antenna port distinguish sources arriving from different angles?</p>
+<a href="internships/langevin/matlab/">MATLAB</a>&nbsp;· <a href="internships/langevin/python/">Python</a>&nbsp;· <a href="internships/langevin/data/">Field data</a>&nbsp;· <a href="internships/langevin/docs/langevin-slides.pdf">Slides</a>&nbsp;· <a href="internships/langevin/docs/angular-localization-poster.pdf">Poster</a>&nbsp;· <a href="internships/langevin/docs/internship-report.pdf">Manuscript</a>
+</td>
+</tr>
+</table>
+
+## Internship supervision
+
+<table>
+<tr>
+<td width="37%" valign="middle"><a href="supervision/diversity-driven-ran-pruning/"><img width="100%" src="assets/illustrations/rendered/supervision-card.png" alt="After a candidate site closes, neighbouring stations coordinate their beams to serve a user near the cell boundary."></a></td>
+<td width="63%" valign="middle">
+<sub>Orange Research · Châtillon &nbsp;·&nbsp; Planned start in February or March 2027</sub><br>
+<a href="supervision/diversity-driven-ran-pruning/"><strong>Diversity-Driven RAN Pruning</strong></a>
+<p>I’ll supervise an internship on how multiband operation, beamforming, MU-MIMO and cooperation between sites can preserve service after a site closes.</p>
+<p>We’ll update this page as the work progresses.</p>
+<a href="supervision/diversity-driven-ran-pruning/">Project and diagrams</a>&nbsp;· <a href="supervision/diversity-driven-ran-pruning/docs/internship-proposal.pdf">Internship proposal (PDF)</a>
 </td>
 </tr>
 </table>
@@ -92,7 +109,7 @@ I connect the radio link to the time it takes to finish a download. When a base 
 
 <table>
 <tr>
-<td width="37%" valign="middle"><a href="engineering/wireless-chain/"><img width="100%" src="assets/illustrations/rendered/chain-card.png" alt="A 16-QAM constellation becomes a train of shaped pulses and discrete receiver samples."></a></td>
+<td width="37%" valign="middle"><a href="engineering/wireless-chain/"><img width="100%" src="assets/illustrations/rendered/chain-card.png" alt="QAM symbols become shaped pulses and discrete receiver samples."></a></td>
 <td width="63%" valign="middle">
 <sub>Digital communications · Six MATLAB sessions</sub><br>
 <a href="engineering/wireless-chain/"><strong>End-to-End Wireless Communication Chain</strong></a>
@@ -101,20 +118,20 @@ I connect the radio link to the time it takes to finish a download. When a base 
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="engineering/esprit/"><img width="100%" src="assets/illustrations/rendered/esprit-card.png" alt="Three plane waves arrive at ten sensors grouped into two shifted subarrays."></a></td>
+<td width="37%" valign="middle"><a href="engineering/esprit/"><img width="100%" src="assets/illustrations/rendered/esprit-card.png" alt="Incoming plane waves reach two overlapping subarrays."></a></td>
 <td width="63%" valign="middle">
 <sub>Array signal processing · Sorbonne Université</sub><br>
 <a href="engineering/esprit/"><strong>Angle of Arrival Estimation Using ESPRIT</strong></a>
-<p>Three transmitters use the wireless chain. Two overlapping subarrays recover their arrival angles from the phase shift between sensors.</p>
+<p>How do phase shifts between overlapping subarrays reveal the arrival angles of independent signals?</p>
 <a href="engineering/esprit/Generation.m">Code</a>&nbsp;· <a href="engineering/esprit/docs/esprit-presentation.pdf">Slides</a>&nbsp;· <a href="engineering/esprit/docs/esprit-poster.pdf">Poster</a>
 </td>
 </tr>
 <tr>
-<td width="37%" valign="middle"><a href="engineering/mimo-link/"><img width="100%" src="assets/illustrations/rendered/mimo-card.png" alt="Four complex channel coefficients connect two transmit antennas to two receive antennas."></a></td>
+<td width="37%" valign="middle"><a href="engineering/mimo-link/"><img width="100%" src="assets/illustrations/rendered/mimo-card.png" alt="A channel matrix couples transmit and receive antennas."></a></td>
 <td width="63%" valign="middle">
 <sub>Multi-antenna receivers · Sorbonne Université</sub><br>
 <a href="engineering/mimo-link/"><strong>MIMO Wireless Communications Processing</strong></a>
-<p>With four payload bits per slot, when should two antennas send independent streams? Compare Alamouti coding with ZF and MMSE spatial multiplexing.</p>
+<p>At a fixed payload rate, when should antennas send independent streams? Compare Alamouti coding with ZF and MMSE spatial multiplexing.</p>
 <a href="engineering/mimo-link/main.m">Code</a>&nbsp;· <a href="engineering/mimo-link/docs/mimo-link-slides.pdf">Slides</a>&nbsp;· <a href="engineering/mimo-link/docs/mimo-link-poster.pdf">Poster</a>&nbsp;· <a href="engineering/mimo-link/docs/mimo-report.pdf">Report</a>
 </td>
 </tr>
@@ -155,7 +172,7 @@ At **CentraleSupélec**, I give lectures and lead tutorials and practical labs i
 
 <table>
 <tr>
-<td width="37%" valign="middle"><a href="teaching/digital-communications/"><img width="100%" src="assets/illustrations/rendered/digital-card.png" alt="Four QPSK symbol clusters and the sampling instant in a raised-cosine eye diagram."></a></td>
+<td width="37%" valign="middle"><a href="teaching/digital-communications/"><img width="100%" src="assets/illustrations/rendered/digital-card.png" alt="A constellation and an eye diagram illustrate timing and symbol decisions."></a></td>
 <td width="63%" valign="middle">
 <sub>Tutorials and MATLAB lab</sub><br>
 <a href="teaching/digital-communications/"><strong>Digital Communications</strong></a>
@@ -189,6 +206,6 @@ Lab · Industrial LoRa &nbsp;<a href="teaching/lora/tp-lora-en.pdf">EN</a> &nbsp
 
 ## Reproducibility and scope
 
-Ten [portable examples](engineering/) use synthetic inputs. Run **check_portfolio** from the repository root to exercise them without opening figures. [Validation notes](checks/) cover the test environments and the separate MATLAB research drivers. The [internship code](internships/) includes separate checks for channel simulation, speech separation and angular localization.
+Ten [portable examples](engineering/) use synthetic inputs. Run **check_portfolio** from the repository root to exercise them without opening figures. [Validation notes](checks/) cover the test environments and the separate MATLAB research drivers. The [internship projects](internships/) include channel simulation, a speech separation listening test and angular localization.
 
 [Education and experience](CV.md) &nbsp; · &nbsp; [Publications and presentations](research/) &nbsp; · &nbsp; [ESP32 robot](engineering/esp32/) &nbsp; · &nbsp; [LaTeX illustrations](assets/illustrations/)

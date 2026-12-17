@@ -2,7 +2,7 @@
 
 [Project overview](../) · [Converter](../python/prepare_fields.py) · [MATLAB dictionary](../matlab/+doa/dictionary.m)
 
-The original archive contains two field exports with different samples. Each compact file retains both complex components at azimuths **30° and 210°** for all 220 frequencies and 37 polar angles. The two cuts form opposite sides of one plane. The examples use 30° by default.
+The archive contains field exports on different frequency grids. Each file retains both complex spherical components for $N_f$ frequencies, $N_\phi$ azimuth cuts and $N_\theta$ polar angles. Use the coordinate vectors stored with that file.
 
 | Input | Frequency axis | Use |
 | --- | --- | --- |
@@ -13,21 +13,21 @@ The report discusses antenna resonances in the 5–6 GHz band. The original MAT 
 
 | Variable | Dimensions | Meaning |
 | --- | --- | --- |
-| `E_theta`, `E_phi` | 220 × 2 × 37 | Complex spherical field components, ordered by frequency, azimuth and polar angle |
-| `frequencyHz` | 220 × 1 | Frequency in hertz |
-| `phiDeg` | 1 × 2 | Azimuth in degrees |
-| `thetaDeg` | 1 × 37 | Polar angle from 0° through 180° in 5° increments |
+| `E_theta`, `E_phi` | $N_f\times N_\phi\times N_\theta$ | Complex spherical field components, ordered by frequency, azimuth and polar angle |
+| `frequencyHz` | $N_f\times 1$ | Frequency in hertz |
+| `phiDeg` | $1\times N_\phi$ | Azimuth in degrees |
+| `thetaDeg` | $1\times N_\theta$ | Polar-angle grid in degrees |
 
 The cuts preserve the values at the selected coordinates. [Conversion instructions](../python/) explain how to extract other angles from the full local files. These inputs are simulation outputs from the Institut Langevin internship.
 
 ## Reconstructing the response
 
-Each field component has one frequency axis, one azimuth axis and one polar-angle axis. Selecting a single azimuth gives a $220\times37$ matrix. For a fixed range $r$, the relative propagation phase between two frequencies is
+Each field component has one frequency axis, one azimuth axis and one polar-angle axis. Selecting a single azimuth gives a $N_f\times N_\theta$ matrix. For a fixed range $r$, the relative propagation phase between two frequencies is
 
 $$
 \Delta\phi=-2\pi (f_2-f_1)r/c.
 $$
 
-This phase depends on the frequency **difference**, so substituting a different frequency grid can shift the angular match even if both files contain 220 rows. The [MATLAB dictionary](../matlab/+doa/dictionary.m) reads the grid stored with each field.
+This phase depends on the frequency **difference**, so substituting a different frequency grid can shift the angular match even if the row counts agree. The [MATLAB dictionary](../matlab/+doa/dictionary.m) reads the grid stored with each field.
 
 ![Field samples indexed by frequency and polar angle, followed by a normalized angle match.](../../../assets/illustrations/rendered/langevin.png)

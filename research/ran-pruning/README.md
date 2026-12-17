@@ -14,7 +14,7 @@ A lightly loaded site can still be important to users near a cell boundary. When
 
 ## Why a site closure changes every rate
 
-For a retained set $\mathcal A$, assign each demand point $u$ to the nearest retained site $x(u)$. Write $D_u$ for its traffic in bit/s and $G_{yu}$ for the large-scale gain from site $y$. In the single-stream example, $S_u^{(m)}$ is received signal power on draw $m$. Replacing each interfering site's on/off indicator by its mean activity $\rho_y$ gives
+For a retained set $\mathcal A$, assign each demand point $u$ to the nearest retained site $x(u)$. Write $D_u$ for its traffic in bit/s and $G_{yu}$ for the large-scale gain from site $y$. For single-stream transmission, $S_u^{(m)}$ is received signal power on draw $m$. Replacing each interfering site's on/off indicator by its mean activity $\rho_y$ gives
 
 $$
 \gamma_u^{(m)}(\boldsymbol\rho)=
@@ -30,36 +30,37 @@ $$
 T_u=C_u\max(0,1-\ell_{x(u)}).
 $$
 
-The distinction between $\ell_x$ and $\rho_x$ matters. A saturated transmitter can spend at most all its time transmitting, yet demand can exceed its capacity. The feasibility test therefore checks the **uncapped** load $\ell_x<1$ before comparing coverage and the fifth percentile of $T_u$.
+The distinction between $\ell_x$ and $\rho_x$ matters. A saturated transmitter can spend at most all its time transmitting, yet demand can exceed its capacity. The feasibility test therefore checks the **uncapped** load $\ell_x<1$ before comparing coverage and a lower quantile of $T_u$.
 
-## From 14 sites to 10
+## Which layouts meet the service targets?
 
-Table I in the [paper](docs/ICC-2026-paper.pdf) compares two ways to choose among the smallest feasible deployments. Giving priority to coverage protects more of the area. Giving priority to throughput improves service for the slowest users.
+Let $\mathcal B$ be the original deployment and $Q_\delta$ a lower throughput quantile. The design problem is
 
-| Deployment in the paper | Sites | Coverage | Fifth-percentile rate |
-| --- | ---: | ---: | ---: |
-| Original | 14 | 86.2% | 6.90 Mbit/s |
-| Bernoulli, throughput priority | 10 | 76.8% | 5.45 Mbit/s |
-| Bernoulli, coverage priority | 10 | 79.4% | 5.00 Mbit/s |
-| Greedy | 11 | 81.9% | 6.08 Mbit/s |
+$$
+\min_{\mathcal A\subseteq\mathcal B}|\mathcal A|
+\quad\text{subject to}\quad
+\max_{x\in\mathcal A}\ell_x<1,\quad
+P_{\rm cov}(\mathcal A)\ge p_{\min},\quad
+Q_\delta(T\mid\mathcal A)\ge T_{\min}.
+$$
 
-## Run the conference example
+When feasible layouts retain the same number of sites, prioritizing coverage can select a different deployment from prioritizing edge throughput. The [paper](docs/ICC-2026-paper.pdf) compares load-aware Bernoulli thinning and greedy removal under these constraints.
 
-Open **research/ran-pruning** in MATLAB or GNU Octave. The first call checks the retention law and the service constraints. The second prints a comparison. The third returns the selected masks and per-user metrics.
+## Run the comparison
+
+Open **research/ran-pruning** in MATLAB or GNU Octave. Inspect the mask to see which sites the throughput-priority design retires.
 
 ~~~matlab
 test_icc2026()
-run_icc2026()
-r = run_icc2026(4000, 34);
+r = run_icc2026();
 disp(find(~r.edgePriority.active))
 ~~~
 
-[run_icc2026.m](run_icc2026.m) adapts Algorithm 1 to an independent, generated layout. It calibrates $p_x=\min(1,\xi\rho_x)$ so that the expected retained count equals $\lceil 0.7N\rceil$. Each distinct candidate passes through the [load solver](+ndi/solve.m). A feasible layout must remain stable and retain at least 88% of baseline coverage and 73% of baseline fifth-percentile throughput. Greedy removal re-ranks site loads after every accepted change.
-
-The public example conditions on 14 sites in a 1.6 km square. It uses a fixed spatial grid, single-stream Rayleigh channel norms, independent shadowing and a numerical exterior-interference integral. The paper uses a larger stochastic study with a finite-ray channel. The table above reports the paper’s values. The code produces its own comparison.
+The [public driver](run_icc2026.m) compares candidate layouts on a common demand grid with Rayleigh channel norms, independent shadowing and an exterior-interference integral. The paper reports the larger stochastic study with finite-ray channels.
 
 ## Related models
 
+- [Internship supervision](../../supervision/diversity-driven-ran-pruning/) explores how radio diversity changes the set of feasible closures.
 - [Journal extension and simulator](journal/) adds multi-layer MIMO, a moving demand hotspot, sleep decisions and energy accounting.
 - [Illustrated chapter](theory/radio-network-design.pdf) · [LaTeX source](theory/radio-network-design.tex) · [Mathematical guide](theory.md)
 - [Single-site removal](ran_demo.m) uses a compact scalar MATLAB model and demand-weighted edge rates. Run `ran_demo(false)` and `test_load()` in MATLAB.

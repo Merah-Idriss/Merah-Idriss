@@ -8,18 +8,16 @@ Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Bern
 
 ![File arrivals and completions connect the queue states. The rank distribution determines the service rate.](../../assets/illustrations/rendered/mu.png)
 
-A base station has three transfers in progress. Two users have nearly orthogonal channels and can share a resource block. If one finishes, the next pair might be harder to separate. A model that fixes the number of simultaneous beams misses that change.
+A base station with $M$ antennas has $n$ active transfers. The scheduler selects a group of compatible users for the next resource block. A departing transfer changes both the backlog and the channel directions available for grouping.
 
-In Figure 5 of the [accepted manuscript](docs/GLOBECOM-2026-paper.pdf), the best tested combination is a 16 × 8 array with a grouping threshold of 0.4, reaching approximately 4.62 Mbit/J. The two-cell example below isolates the feedback between grouping, service rates and queue occupancy.
-
-[Network experiments](experiments/) · [Source code](src/) · [Analytical checks](tests/test_metrics.m) · [BibTeX](../publications.bib)
+Which array size and grouping threshold maximize delivered bits per joule? The [accepted manuscript](docs/GLOBECOM-2026-paper.pdf) studies how scheduler decisions affect interference, transfer times and power consumption.
 
 ## From a random group size to a busy probability
 
-The array can serve several users while more files wait. For backlog $n$, let $p_{i,n}$ denote the probability of scheduling $i$ streams and let $\gamma_{u,i}$ denote a representative stream SINR at location $u$. The [state-rate calculation](src/phy/compute_Cn_matrix_for_cell.m) weights each possible rank by its stream count and averages over channel draws.
+The array can serve several users while more files wait. For backlog $n>0$, let $p_{i,n}(\varepsilon)$ denote the probability of scheduling $1\le i\le\min(n,M)$ streams at threshold $\varepsilon$ and let $\gamma_{u,i}$ denote a representative stream SINR at location $u$. The [state-rate calculation](src/phy/compute_Cn_matrix_for_cell.m) weights each possible rank by its stream count and averages over channel draws.
 
 $$
-C_{u,n}=B\sum_i i\,p_{i,n}\,\mathbb E[\log_2(1+\gamma_{u,i})],
+C_{u,n}=B\sum_{i=1}^{\min(n,M)} i\,p_{i,n}(\varepsilon)\,\mathbb E[\log_2(1+\gamma_{u,i})],
 \qquad
 \overline C_n=\left(\frac1{|\mathcal U|}\sum_{u\in\mathcal U}\frac1{C_{u,n}}\right)^{-1}.
 $$
@@ -34,7 +32,7 @@ $$
 
 The [queue calculation](restored/queue/queue_metrics_from_Cbar.m) holds service constant beyond the final tabulated state $N$. The remaining mass before normalization is $a_N r/(1-r)$ for $r=\lambda\overline F/\overline C_N<1$. A larger tail ratio signals instability. The [fixed point](src/queue/SolveActivityFixedPointPerReal.m) returns $\Theta=1-\pi_0$ to neighboring cells as an interference weight.
 
-For example, three active transfers can support a two-stream transmission. There are still three files in the queue until one finishes. The two counts play different roles in the equations.
+The expected number of streams is $\sum_i i\,p_{i,n}(\varepsilon)$. Only file completions decrease $n$. Users that wait for a later resource block remain in the queue.
 
 ## Change the grouping threshold
 
@@ -42,13 +40,12 @@ From **research/mu-mimo**, run the following in MATLAB or GNU Octave.
 
 ~~~matlab
 check_mu_mimo();
-strict = run_grouping(0);
-relaxed = run_grouping(.6);
-disp([strict.activity relaxed.activity])
-disp(relaxed.rankPMF(:,2,1))
+r = run_grouping();
+disp(r.activity)
+disp(size(r.rankPMF))
 ~~~
 
-Rows of **activity** correspond to base stations. Each column represents one user layout. **rankPMF(i,n,b)** is the probability of scheduling $i$ streams when cell $b$ has $n$ active transfers. The user positions and array parameters are in [two_cells.m](two_cells.m).
+Rows of **activity** correspond to base stations. Each column represents a user layout. **rankPMF(i,n,b)** stores the probability of serving $i$ streams when cell $b$ has $n$ transfers. Pass a threshold $\varepsilon\in[0,1]$ to [run_grouping](run_grouping.m) to compare schedules for the same [reference geometry](two_cells.m).
 
 ## Follow one transfer
 
@@ -63,7 +60,7 @@ $$
 - [Queues](src/queue/SolveActivityFixedPointPerReal.m) translate state-dependent rates into a stationary empty probability $\pi_0$. The corresponding activity $\Theta=1-\pi_0$ changes the interference seen by the next iteration.
 - [Throughput](restored/metrics/PostProcessThroughputPerReal.m) and [power](src/power/ComputePowerConsumptionMRT.m) are evaluated after convergence. A randomly selected active user sees busier queue states more often than an observer sampling nonempty time slots.
 
-The two-cell example uses a small Monte Carlo budget to keep the feedback loop easy to inspect. Several support routines were reconstructed around the original per-realization solver. The example is independent of the larger conference experiments.
+The public driver uses a small Monte Carlo budget to keep the feedback loop easy to inspect. Several support routines were reconstructed around the original per-realization solver. The example is independent of the larger conference experiments.
 
 ## Checks worth reading
 
@@ -102,7 +99,7 @@ The network generator uses `poissrnd` from Statistics and Machine Learning Toolb
 | [tests](tests/) | Small numerical checks for the solver and reporting functions |
 | [figures](figures/) | Network, cell and distribution plots |
 
-The public code includes reconstructed routines. Site placement enforces a minimum spacing, and the rank model uses an approximate admission probability. Some historical plotting scripts apply display scaling. Use the underlying numerical metrics when comparing designs. The small checks validate special cases and the two-cell workflow. They do not establish numerical reproduction of the conference experiments.
+The public code includes reconstructed routines. Site placement enforces a minimum spacing, and the rank model uses an approximate admission probability. Some historical plotting scripts apply display scaling. Use the underlying numerical metrics when comparing designs. The small checks validate special cases and the scheduling workflow. They do not establish numerical reproduction of the conference experiments.
 
 [PhD thesis research](../) · [Profile](../../README.md)
 

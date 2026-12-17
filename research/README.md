@@ -26,9 +26,9 @@ Service rates determine how quickly transfers leave the queues. The resulting bu
 
 Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac
 
-<a href="ran-pruning/"><img src="../assets/illustrations/rendered/ran-card.png" width="560" alt="Two users reconnect to neighbouring base stations when the middle site closes."></a>
+<a href="ran-pruning/"><img src="../assets/illustrations/rendered/ran-card.png" width="560" alt="Users reconnect to neighbouring base stations after a site closes."></a>
 
-The search retained 10 of 14 sites. One layout reached 79.4% coverage and a fifth-percentile throughput of 5.00 Mbit/s. A second layout raised that throughput to 5.45 Mbit/s while coverage fell to 76.8%.
+For a candidate site set $\mathcal A$, the simulator reassigns users and recomputes load. The search minimizes the number of retained sites subject to coverage and lower-tail throughput requirements.
 
 [Author manuscript](ran-pruning/docs/ICC-2026-paper.pdf) · [HAL](https://hal.science/hal-05646634v1) · [Code](ran-pruning/run_icc2026.m) · [Slides](ran-pruning/docs/ICC-2026-presentation.pdf) · [Poster](ran-pruning/docs/ICC-2026-poster.pdf) · [Publisher DOI](https://doi.org/10.1109/ICC59461.2026.11587681) · [DBLP](https://dblp.org/rec/conf/icc/MerahKECS26)
 
@@ -40,9 +40,9 @@ The search retained 10 of 14 sites. One layout reached 79.4% coverage and a fift
 
 Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Thierry Clessienne and Berna Sayrac
 
-<a href="mu-mimo/"><img src="../assets/illustrations/rendered/mu-card.png" width="560" alt="Three files are active. Two compatible users share this resource block."></a>
+<a href="mu-mimo/"><img src="../assets/illustrations/rendered/mu-card.png" width="560" alt="The scheduler serves a compatible subset of the active transfers."></a>
 
-The set of active downloads changes when a file finishes. Modeling this feedback links the grouping threshold to throughput and array power. In the reported sweep, a 16 × 8 array at ε = 0.4 achieved about 4.62 Mbit/J.
+For $n$ active transfers and $M$ antennas, the scheduler selects a compatible group of size $i$. The grouping threshold $\varepsilon$ changes stream rates and the time each cell stays busy.
 
 [Paper](mu-mimo/docs/GLOBECOM-2026-paper.pdf) · [HAL](https://hal.science/hal-05911868v1) · [Code](mu-mimo/run_grouping.m) · [Slides](mu-mimo/docs/GLOBECOM-2026.pdf) · [Poster](mu-mimo/docs/GLOBECOM-2026-poster.pdf) · [L2S announcement](https://l2s.centralesupelec.fr/sustainable-6g-research-chair/)
 
@@ -54,9 +54,9 @@ The set of active downloads changes when a file finishes. Modeling this feedback
 
 Idriss Merah, Michel Kieffer, Salah-Eddine Elayoubi, Berna Sayrac and Thierry Clessienne
 
-<a href="split-to-assist/"><img src="../assets/illustrations/rendered/split-card.png" width="560" alt="The base station sends 65% and the inter-cell transmission point sends 35% of one file to the same phone."></a>
+<a href="split-to-assist/"><img src="../assets/illustrations/rendered/split-card.png" width="560" alt="The serving base station and the assisting point send complementary fractions of a file."></a>
 
-The two queues receive parts of the same request. Their activity can overlap, changing interference on both links. In the preprint’s scenario, all three activity models favor a split near 65% from the base station and 35% from the assisting point.
+The base station receives $\beta F$ bits and the assisting point receives $(1-\beta)F$. The slower branch sets the completion time. The optimal share depends on traffic, propagation and interference.
 
 [Preprint](split-to-assist/docs/ICC-2027-preprint.pdf) · [HAL](https://hal.science/hal-05911906v1) · [Code](split-to-assist/run_split_network.m) · [Slides](split-to-assist/docs/ICC-2027-presentation.pdf) · [Poster](split-to-assist/docs/ICC-2027-poster.pdf)
 
@@ -74,8 +74,12 @@ A site that can sleep overnight may still be needed at peak demand. The extensio
 
 [Working draft](ran-pruning/journal/RAN-pruning-working-draft.pdf) · [Simulator](ran-pruning/run_ndi.m) · [Model source](ran-pruning/+ndi/) · [Illustrated chapter](ran-pruning/theory/radio-network-design.pdf)
 
+## Related internship supervision
+
+[**Diversity-Driven RAN Pruning**](../supervision/diversity-driven-ran-pruning/) · Orange Research · Planned start in February or March 2027. The internship will integrate the MU-MIMO model into the pruning framework and study how the remaining sites can maintain service.
+
 ## Running and citing the work
 
-Start with the instructions on each project page. Run one project at a time to keep similarly named MATLAB functions separate. [Validation notes](../checks/) describe the checks on the public code. The values above come from the respective manuscripts. Public examples use generated networks and smaller simulation budgets.
+Start with the instructions on each project page. Run one project at a time to keep similarly named MATLAB functions separate. [Validation notes](../checks/) describe the checks on the public code. The manuscripts report the study results. The public drivers use generated networks and smaller simulation budgets.
 
 [BibTeX records](publications.bib) cover the four wireless communications manuscripts and the [blind speech separation preprint](https://hal.science/hal-05911921v1) from my engineering degree project.

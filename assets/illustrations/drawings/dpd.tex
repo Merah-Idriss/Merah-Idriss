@@ -11,8 +11,8 @@
 \node[box=b,minimum width=3.35cm] (inv) at (10.03,2.04){\textbf{Postinverse}\\$\widehat x=\Phi(y)\widehat c$};
 \node[draw=ink,circle,minimum size=7.6mm,fill=white] (sum) at (6.1,2.04){$\Sigma$};
 \draw[arr] (6.1,4.12)--(sum) node[pos=.79,left]{$+$};
-\draw[arr] (13.16,4.12)|-(inv) node[pos=.27,right,sm]{Unit gain};
+\draw[arr] (13.16,4.12)|-(inv) node[pos=.27,right,sm]{Feedback};
 \draw[arr] (inv)--(sum) node[midway,above]{$\widehat x$} node[pos=.83,below]{$-$};
 \draw[arr,sun] (sum.south)--(6.1,1.08)-|(inv.south) node[pos=.29,below,sm]{Fit to $x-\widehat x$};
-\draw[arr,a,dashed] (inv.east) ++(-.41,-.54)--++(0,-1.16)-|(3.33,3.58) node[pos=.81,left=3pt,sm]{Copy the fit\\$c\gets .01c+.99\widehat c$};
+\draw[arr,a,dashed] (inv.east) ++(-.41,-.54)--++(0,-1.16)-|(3.33,3.58) node[pos=.81,left=3pt,sm]{Copy the fit\\$c\gets (1-\eta)c+\eta\widehat c$};
 \end{tikzpicture}

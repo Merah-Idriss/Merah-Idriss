@@ -4,8 +4,8 @@
 \beam{1.81}{1.96}{13}{a}\beam{1.81}{1.96}{-13}{b}
 \panel{1.28}{1.8}{ink}
 \phone{7.1}{3.08}{a}\phone{7.1}{.84}{b}
-\foreach \x/\c/\k in {3/a/1,4/b/2,5/slate/3}{
+\foreach \x/\c/\k in {3/a/1,4/b/\cdots,5/slate/n}{
 \filldraw[fill=\c!8,draw=\c] (\x-.36,1.63) rectangle (\x+.36,2.25);
 \node[text=\c] at (\x,1.94){$\k$};}
-\node[sm] at (3.77,.4){$n=3,\ i=2$};
+\node[sm] at (3.77,.4){$1\le i\le\min(n,M)$};
 \end{tikzpicture}

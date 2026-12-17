@@ -1,0 +1,33 @@
+\begin{tikzpicture}
+\palette{lake}{sea}
+\wide
+\foreach \x/\ttl in {2/Multiband,6/Beam steering,10/MU-MIMO,14/Cooperation}{
+\node[lbl] at (\x,4.91){\ttl};}
+\foreach \x in {4,8,12}{\draw[mist] (\x,.43)--(\x,4.94);}
+\foreach \y/\c/\band/\l in {3.53/lake/1/2.95,2.82/sea/2/2.06,1.79/plum/B/2.57}{
+\node[sm,anchor=east,text=\c] at (1.06,\y){$f_{\band}$};
+\fill[\c!12] (1.15,\y-.23) rectangle(3.64,\y+.23);
+\fill[\c] (1.15,\y-.23) rectangle(\l,\y+.23);}
+\node[slate] at (2.31,2.33){$\vdots$};
+\node[sm] at (2,.68){Assign traffic\\across bands};
+\mast{4.93}{2.36}{a}
+\draw[slate,dashed] (5.14,3.46)--(7.65,3.46);
+\fill[sea!19] (5.14,3.46)--(7.4,1.98)--(6.88,1.32)--cycle;
+\draw[arr,sea] (5.14,3.46)--(7.06,1.80);
+\draw[sun,->] (6.12,3.46) arc (0:-39:.98);
+\node[sun] at (6.61,3.01){$\alpha$};
+\phone{7.28}{1.59}{sea}
+\node[sm] at (6,.68){Adjust tilt, direction\\and power};
+\panel{8.97}{2.79}{ink}
+\foreach \y/\c/\k in {3.86/a/i,1.73/b/j}{
+\fill[\c!20] (9.58,2.8)--(11.13,\y+.23)--(11.13,\y-.23)--cycle;
+\draw[arr,\c] (9.58,2.8)--(11.09,\y);
+\phone{11.39}{\y}{\c}
+\node[sm,\c] at (10.17,\y){$\mathbf w_\k$};}
+\node[sm] at (10,.68){Schedule compatible\\users together};
+\mast{12.85}{2.63}{a}\mast{15.15}{2.63}{b}
+\draw[arr,a] (13.06,3.53)--(13.81,2.13);
+\draw[arr,b] (14.94,3.53)--(14.19,2.13);
+\phone{14}{1.83}{ink}
+\node[sm] at (14,.68){Coordinate sites for\\a cell-edge user};
+\end{tikzpicture}

@@ -24,11 +24,11 @@ Built a [spatially consistent 5G channel simulator](internships/spatial-consiste
 
 **Institut Langevin, Paris** · Signal processing research intern · October 2023–January 2024
 
-Simulated metamaterial antennas in CST Studio Suite and used their frequency-dependent radiation patterns to [estimate directions of arrival](internships/langevin/) for multiple sources. [Research poster](internships/langevin/docs/angular-localization-poster.pdf)
+Simulated metamaterial antennas in CST Studio Suite and used their frequency-dependent radiation patterns to [estimate directions of arrival](internships/langevin/) for multiple sources. [Slides](internships/langevin/docs/langevin-slides.pdf) · [Research poster](internships/langevin/docs/angular-localization-poster.pdf)
 
 **École Nationale Polytechnique d’Alger** · Final-year research intern · January–June 2023
 
-With Ahmed-Zakaria Ghecham, I implemented online independent vector analysis and adaptive whitening for [blind speech separation](internships/blind-speech-separation/). We evaluated the algorithms on simulated mixtures and recordings from a UMA-16 v2 microphone array. [HAL preprint](https://hal.science/hal-05911921v1) · [PDF](internships/blind-speech-separation/docs/adaptive-whitening-preprint.pdf)
+With Ahmed-Zakaria Ghecham, I implemented online independent vector analysis and adaptive whitening for [blind speech separation](internships/blind-speech-separation/). We evaluated the algorithms on simulated mixtures and recordings from a UMA-16 v2 microphone array. [Defense slides](internships/blind-speech-separation/docs/engineering-degree-defense.pdf) · [Listen online](https://merah-idriss.github.io/Merah-Idriss/#work-bss) · [HAL preprint](https://hal.science/hal-05911921v1) · [PDF](internships/blind-speech-separation/docs/adaptive-whitening-preprint.pdf)
 
 **Centre de Développement des Technologies Avancées, Algiers** · R&D intern · July–September 2022
 

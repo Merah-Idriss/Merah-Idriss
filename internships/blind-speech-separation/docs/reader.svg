@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="160" viewBox="0 0 1000 160" role="img" aria-labelledby="title">
+<title id="title">For sound inside the slides, download the PDF and open it in Adobe Acrobat Reader on your computer. Play the recordings on page 26.</title>
+<rect width="998" height="158" x="1" y="1" rx="14" fill="#fff5ef" stroke="#f1ad90" stroke-width="2"/>
+<path fill="#af302a" d="M37 29h56l25 25v75H37z"/>
+<path fill="#ffb5a8" d="M93 29v25h25z"/>
+<path d="M56 79h10l13-10v33L66 91H56z" fill="#fff"/>
+<path d="M87 75q12 11 0 21M95 68q18 17 0 35" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="151" y="43" fill="#a73223" font-size="20" font-weight="bold" letter-spacing="2">AUDIO IN THE SLIDES  /  PAGE 26</text>
+<text x="149" y="90" fill="#142d4b" font-size="36" font-weight="bold">Open in Adobe Acrobat Reader</text>
+<text x="151" y="129" font-size="22" fill="#394f67">Download the PDF, then select a waveform in the desktop app.</text>
+</g></svg>

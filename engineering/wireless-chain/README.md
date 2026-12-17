@@ -26,26 +26,29 @@ Set the first argument to `false` for a headless run. The driver seeds and resto
 
 | Session | MATLAB entry point | What to check |
 | --- | --- | --- |
-| 1 · Symbol space | [session1_symbols](session1_symbols.m) | Compare QPSK and 16-QAM on the same symbol SNR axis. |
+| 1 · Symbol space | [session1_symbols](session1_symbols.m) | Compare the supported QAM constellations on the same symbol SNR axis. |
 | 2 · Pulse shaping | [session2_pulses](session2_pulses.m) | Compare the RC and RRC pulses, then inspect the residual intersymbol interference. |
 | 3 · Waveform | [session3_waveform](session3_waveform.m) | Locate the first decision in the full matched-filter output. |
 | 4 · Channel | [session4_fading](session4_fading.m) | Compare Rayleigh and Rician envelopes at equal average power. |
-| 5 · Equalization | [session5_equalization](session5_equalization.m) | Recover a complex gain from ten pilots and measure the payload BER. |
+| 5 · Equalization | [session5_equalization](session5_equalization.m) | Recover a complex gain from the pilot sequence and measure the payload BER. |
 | 6 · SDR capture | [session6_synchronization](session6_synchronization.m) | Find a complete frame in a longer recording and decode it. |
 
 ## 1. From bits to constellation points
 
-The [mapper](+radio/mapping_QAM.m) uses the lab’s Gray labels. In 16-QAM the first two bits choose the sign and amplitude on the in-phase axis. The other two select the quadrature coordinate with the original sign convention.
+The [mapper](+radio/mapping_QAM.m) assigns a block of $b=\log_2 M$ bits to a symbol $a\in\mathcal A$ in a Gray-labelled constellation of size $M$. For equiprobable words the mean symbol energy is
 
 $$
-a=(2b_1-1)(3-2b_2)+j(1-2b_3)(3-2b_4).
+E_s=\frac{1}{M}\sum_{a\in\mathcal A}|a|^2.
 $$
 
-For equiprobable words the raw average energy is $E_s=10$ for 16-QAM and $2$ for QPSK. If $\gamma_s=E_s/N_0$, the receiver sees $y=a+\sqrt{E_s/\gamma_s}\,w$ with $w\sim\mathcal{CN}(0,1)$. The [slicer](+radio/symbol_estimation_QAM.m) minimizes Euclidean distance. The [demapper](+radio/demapping_QAM.m) restores the bits. Gray QPSK supplies a check on the noise scale,
+In complex Gaussian noise with $\gamma_s=E_s/N_0$, the observation and nearest-neighbour decision are
 
 $$
-P_b=Q(\sqrt{\gamma_s})=\tfrac12\operatorname{erfc}\!\left(\sqrt{\gamma_s/2}\right).
+y=a+\sqrt{E_s/\gamma_s}\,w,\quad w\sim\mathcal{CN}(0,1),\qquad
+\widehat a=\arg\min_{c\in\mathcal A}|y-c|^2.
 $$
+
+The [slicer](+radio/symbol_estimation_QAM.m) makes this decision. The [demapper](+radio/demapping_QAM.m) converts the chosen point back to its bit label.
 
 ## 2–3. What determines the sampling instant?
 
@@ -62,27 +65,27 @@ $$
 x[n]=\sum_k a_k\,g[n-kL],\qquad r[n]=h\,x[n]+w[n].
 $$
 
-For a pulse of $M$ samples, the two filters introduce $M-1$ samples of total delay. With zero-based indices, the [receiver](+radio/convolution_RX.m) evaluates
+For a pulse of $M_g$ samples, the two filters introduce $M_g-1$ samples of total delay. With zero-based indices, the [receiver](+radio/convolution_RX.m) evaluates
 
 $$
-z_k=(r*g_{\rm MF})[M-1+kL]
-=\sum_{m=0}^{M-1}r[kL+m]\,g^*[m].
+z_k=(r*g_{\rm MF})[M_g-1+kL]
+=\sum_{m=0}^{M_g-1}r[kL+m]\,g^*[m].
 $$
 
-At two samples per symbol and a span of 16 symbols, $M=33$. The first full-convolution decision is at MATLAB index **33**. Valid convolution already removes the delay. Cropping again would discard payload symbols. The finite pulses leave a small residual even at infinite SNR.
+For a pulse spanning $S$ symbol intervals, the sampled filter length is $M_g=SL+1$. The first full-convolution decision is at MATLAB index $M_g$. Valid convolution already removes the delay. Cropping again would discard payload symbols.
 
 ## 4–5. Fading, pilots and one-tap equalization
 
-[Session 4](+radio/generate_channel.m) draws a scalar coefficient per frame. With $K$ in linear units and $v\sim\mathcal{CN}(0,1)$,
+[Session 4](+radio/generate_channel.m) draws a scalar coefficient per frame. With linear Rician factor $K$, line-of-sight phase $\phi$ and $v\sim\mathcal{CN}(0,1)$,
 
 $$
-h=\sqrt{\frac{K}{K+1}}e^{j\pi}+\frac{v}{\sqrt{K+1}},
+h=\sqrt{\frac{K}{K+1}}e^{j\phi}+\frac{v}{\sqrt{K+1}},
 \qquad \mathbb E|h|^2=1.
 $$
 
 Setting $K=0$ gives Rayleigh fading. The [noise reference](+radio/awgn.m) uses transmitted sample power, including the filter tails. A deep fade therefore reduces the received SNR.
 
-The first $P=10$ symbols are known. The original estimator averages pilot ratios. Least squares (LS) weights the ratios by pilot energy. They agree for equal-magnitude pilots. For 16-QAM, an inner pilot amplifies noise more strongly when we divide by it.
+The first $P$ symbols are known. The original estimator averages pilot ratios. Least squares (LS) weights the ratios by pilot energy. They agree for equal-magnitude pilots. In a nonconstant-envelope constellation, a lower-energy pilot amplifies noise more strongly when we divide by it.
 
 $$
 \widehat h_{\rm ratio}=\frac1P\sum_{k=1}^P\frac{z_k}{p_k},
@@ -90,14 +93,7 @@ $$
 \widehat h_{\rm LS}=\frac{\sum_k p_k^* z_k}{\sum_k |p_k|^2}.
 $$
 
-For payload symbol $k$, [decode](+radio/decode.m) slices $z_k/\widehat h$ and counts errors only on data bits. In a seeded GNU Octave 9.4 run at 20 dB with $K=6$ dB, 100 frames of 1,000 payload symbols gave these results.
-
-| Estimator | Mean squared gain error | Payload BER |
-| --- | ---: | ---: |
-| Mean of ratios | 0.001557 | 0.22925% |
-| Least squares | 0.000882 | 0.21275% |
-
-These values describe one finite simulation. Running Session 5 alone changes the random draws.
+For each payload symbol, [decode](+radio/decode.m) slices $z_k/\widehat h$ and counts errors only on data bits. Compare the channel estimation error and the payload BER under the same channel and noise draws.
 
 ## 6. Synchronize an IQ recording
 
@@ -108,12 +104,9 @@ $$
 \left|\sum_{n=0}^{N_x-1}r[n+d]x^*[n]\right|.
 $$
 
-The default capture has 37 leading samples, a complex gain, noise and part of the next frame. The recovered offset is **37 samples**, or **7.4 microseconds** at 5 MS/s. To use your own capture, retain the exact transmit reference and its bits.
+At sampling frequency $F_s$, the estimated offset in seconds is $\widehat d/F_s$. To use a recording, keep its exact transmit reference and bit labels in `p` and pass the complex samples as `iq`.
 
 ~~~matlab
-p = radio.frame(10);
-p.symbolRateHz = 2.5e6;
-iq = [zeros(37,1); (0.8+0.3i)*p.tx];   % Or matching recorded IQ at 5 MS/s
 decoded = session6_synchronization(iq,p);
 disp([decoded.offsetSamples decoded.ber])
 ~~~
@@ -126,7 +119,7 @@ The lab assumes shared timing and frequency references. This offline receiver do
 
 ## Where the chain goes next
 
-- [Angle of arrival with ESPRIT](../esprit/) sends three independent waveforms through a ten-sensor array. The matched-filter outputs become the snapshots used to estimate directions.
+- [Angle of arrival with ESPRIT](../esprit/) sends independent waveforms to a uniform linear array. The matched-filter outputs become the snapshots used to estimate directions.
 - [MIMO Wireless Communications Processing](../mimo-link/) adds a second transmitter, matrix pilots and a choice between diversity and spatial multiplexing.
 
 The projects keep local copies of the waveform functions so each runs on its own. [The integration check](test_extensions.m) compares transmitted samples across all three implementations and recovers the noiseless arrival angles.

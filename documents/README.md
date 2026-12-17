@@ -20,13 +20,17 @@ The [IEEE ICC 2026 version of record](https://doi.org/10.1109/ICC59461.2026.1158
 
 *When a radio site disappears* · [Illustrated chapter](../research/ran-pruning/theory/radio-network-design.pdf) · [LaTeX](../research/ran-pruning/theory/radio-network-design.tex)
 
+## Internship supervision
+
+[**Diversity-Driven RAN Pruning**](../supervision/diversity-driven-ran-pruning/) · [Internship proposal (PDF)](../supervision/diversity-driven-ran-pruning/docs/internship-proposal.pdf) · Orange Research · February or March 2027
+
 ## Research internships
 
-| Project | Code | Manuscript | Slides or figures | Poster |
+| Project | Code | Manuscript | Presentation | Poster |
 | --- | --- | --- | --- | --- |
 | [5G Channels, Spatial Consistency and Mobility](../internships/spatial-consistency/) | [Simulator](../internships/spatial-consistency/matlab/) · [Mobility](../engineering/spatial-consistency/) | [Master’s report](../internships/spatial-consistency/docs/internship-report.pdf) | [Defense](../internships/spatial-consistency/docs/defense-slides.pdf) | [Spatial consistency](../internships/spatial-consistency/docs/spatial-consistency-poster.pdf) |
-| [Blind Speech Separation](../internships/blind-speech-separation/) | [Algorithms](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab) | [Engineering dissertation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf) · [Preprint (PDF)](../internships/blind-speech-separation/docs/adaptive-whitening-preprint.pdf) · [HAL](https://hal.science/hal-05911921v1) | [Defense](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf) | [Adaptive whitening](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf) |
-| [Institut Langevin](../internships/langevin/) | [MATLAB](../internships/langevin/matlab/) · [Python](../internships/langevin/python/) | [Internship report](../internships/langevin/docs/internship-report.pdf) | [Results and figures](../internships/langevin/#what-the-experiments-show) | [Angular localization](../internships/langevin/docs/angular-localization-poster.pdf) |
+| [Blind Speech Separation](../internships/blind-speech-separation/) | [Method](../internships/blind-speech-separation/#how-the-separation-works) | [Preprint](../internships/blind-speech-separation/docs/adaptive-whitening-preprint.pdf) · [HAL](https://hal.science/hal-05911921v1) | [Defense with audio](../internships/blind-speech-separation/docs/engineering-degree-defense.pdf) · [Listen online](https://merah-idriss.github.io/Merah-Idriss/#work-bss) | — |
+| [Institut Langevin](../internships/langevin/) | [MATLAB](../internships/langevin/matlab/) · [Python](../internships/langevin/python/) | [Internship report](../internships/langevin/docs/internship-report.pdf) | [Slides](../internships/langevin/docs/langevin-slides.pdf) | [Angular localization](../internships/langevin/docs/angular-localization-poster.pdf) |
 
 <a name="engineering"></a>
 

@@ -2,15 +2,15 @@
 
 **Idriss Merah** · Institut Langevin and Sorbonne Université · Research internship · 2023–2024
 
-[MATLAB code](matlab/) · [Python code](python/) · [Field data](data/) · [Research poster](docs/angular-localization-poster.pdf) · [Internship manuscript](docs/internship-report.pdf)
+[MATLAB code](matlab/) · [Python code](python/) · [Field data](data/) · [Internship slides](docs/langevin-slides.pdf) · [Research poster](docs/angular-localization-poster.pdf) · [Internship manuscript](docs/internship-report.pdf)
 
-![The resonator array supplies a dictionary. The simulated score peaks at 50 degrees.](../../assets/illustrations/rendered/langevin.png)
+![A resonator array produces a frequency signature for each candidate angle. The strongest normalized match gives the estimate.](../../assets/illustrations/rendered/langevin.png)
 
 ## How can a single port reveal an arrival angle?
 
-An antenna array can estimate direction by comparing signals at several ports. I studied a compact antenna with **16 coupled resonators and a single port**. Its radiation pattern changes with frequency. A source arriving from a particular direction therefore leaves a characteristic pattern of amplitudes and phases across the band.
+An antenna array can estimate direction by comparing signals at several ports. I studied a compact antenna with **coupled resonators and a single port**. Its radiation pattern changes with frequency. A source arriving from a particular direction therefore leaves a characteristic pattern of amplitudes and phases across the band.
 
-I built a dictionary of these patterns from the simulated electric field. With azimuth fixed at 30°, each of the 37 candidate polar angles has a complex signature sampled at 220 frequencies. The receiver finds the signature that best matches the observation.
+I built a dictionary from the simulated electric field. For a fixed azimuth $\phi$, the column for polar angle $\theta\in\mathcal G$ contains a complex response at each of $N_f$ frequencies. The receiver finds the column that best matches the observation.
 
 ## How a frequency sweep encodes direction
 
@@ -33,17 +33,19 @@ $$
 \frac{|\mathbf d_\theta^H\mathbf y|}{\|\mathbf d_\theta\|_2\|\mathbf y\|_2}.
 $$
 
-For three simultaneous sources, [the receiver](matlab/+doa/match.m) first fits $Y=AS+N$ using the known three-row pilot matrix $S$. With independent rows, $\widehat A=YS^H(SS^H)^{-1}$. Each fitted column then gets its own angle search. A range error introduces a phase slope across frequency, which a single complex gain cannot absorb.
+For $K$ simultaneous sources, [the receiver](matlab/+doa/match.m) first separates their signatures. Let $S\in\mathbb C^{K\times N}$ contain the known pilots, with one sequence per row. Given $N\ge K$ and full row rank, the least-squares fit is
+
+$$
+Y=AS+W,\qquad \widehat A=YS^H(SS^H)^{-1}.
+$$
+
+Each column of $\widehat A$ gets its own angle search. Identical pilot sequences make the corresponding sources indistinguishable in this model.
 
 ## What the experiments show
 
-![A 50° source gives the strongest match at 50°. For a separate 60° source the raw angular RMSE at 0 dB is 7.14°.](docs/angle-estimation.svg)
+A constant unknown complex gain disappears in the normalized score. A range error $\Delta r$ changes the phase by $-2\pi f\Delta r/c$, so its effect varies across the sweep and can shift the strongest match. The [MATLAB sweeps](matlab/) vary range and noise separately.
 
-- **One source.** The poster’s 5 dB example peaks at **50°**, the simulated direction. The receiver knows the range of 20 km.
-- **Noise sensitivity.** For a 60° source at 1 km, the root mean square error at 0 dB is **7.14°** over 1,000 trials. The moving mean across the five SNR settings from −10 to 10 dB is **11.89°**.
-- **Three sources.** In Figure 11 of the [report](docs/internship-report.pdf), the estimated directions are **10°, 20° and 30°**. Independent pilot sequences let the receiver fit the three signatures separately. Identical sequences would leave only their sum.
-
-The 5° spacing is the search grid. These simulations do not establish a hardware resolution limit. The [poster calculation](python/poster_results.py) recomputes the values behind both plots above. The [MATLAB experiments](matlab/) use independent noise draws and also test errors in the assumed range.
+The candidate grid limits which directions the estimator can return. Its spacing alone cannot establish the antenna’s angular resolution. The [original plots](docs/angle-estimation.svg) and [poster calculation](python/poster_results.py) document the reference experiment.
 
 ## Run the experiments
 

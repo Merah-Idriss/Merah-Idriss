@@ -8,14 +8,13 @@ The Dabble gamepad selects remote control with Start, autonomous navigation with
 
 ## From a pulse width to a distance
 
-The ultrasonic sensor times an echo. The signal travels to the obstacle and back, so the distance in centimetres for a duration in microseconds is
+The ultrasonic sensor times an echo. If $c_{\rm sound}$ is the speed of sound and $\Delta t$ is the measured round-trip time, the distance is
 
 $$
-d=\frac{c_{\rm sound}\Delta t}{2},\qquad
-c_{\rm sound}=0.034\ \mathrm{cm}/\mu\mathrm{s}.
+d=\frac{c_{\rm sound}\Delta t}{2}.
 $$
 
-A 1,000 microsecond echo corresponds to 17 cm. The original sketch uses this conversion for the left, right and forward measurements.
+The controller uses this relation for the left, right and forward measurements.
 
 ## How wheel speed changes heading
 

@@ -2,33 +2,43 @@
 
 **Idriss Merah and Ahmed-Zakaria Ghecham** · École Nationale Polytechnique, Algiers · Engineering degree project defended on 26 June 2023
 
-[MATLAB code](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab) · [Defense slides](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf) · [Poster](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/adaptive-whitening-poster.pdf) · [Engineering manuscript](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf) · [Preprint (PDF)](docs/adaptive-whitening-preprint.pdf) · [HAL record](https://hal.science/hal-05911921v1)
+## Defense slides and listening test
 
-![Seven microphone channels pass through a time-frequency transform, adaptive whitening and IVA.](../../assets/illustrations/rendered/bss.png)
+[![For sound in the slides, open the downloaded PDF in Adobe Acrobat Reader on your computer and select a waveform on page 26.](docs/reader.svg)](https://raw.githubusercontent.com/Merah-Idriss/Merah-Idriss/main/internships/blind-speech-separation/docs/engineering-degree-defense.pdf)
 
-## Can seven microphones help separate three voices?
+**[Download the audio PDF](https://raw.githubusercontent.com/Merah-Idriss/Merah-Idriss/main/internships/blind-speech-separation/docs/engineering-degree-defense.pdf)** · [Preview on GitHub](docs/engineering-degree-defense.pdf)
 
-A microphone records several voices together with their echoes. The mix is slightly different at every sensor. We used those differences to recover the individual voices without knowing the room’s acoustic response in advance.
+If your PDF viewer does not play audio, use the browser player below.
 
-Our adaptive whitening stage tracks how the microphone signals vary together. At each frequency it reduces seven recordings to three components. Online independent vector analysis (IVA) then uses information across frequencies to keep each speaker’s contributions together.
+[![Open the audio player to compare the recording with the separated voices of Thiziri and Idriss.](docs/listen.svg)](https://merah-idriss.github.io/Merah-Idriss/#work-bss)
 
-## How adaptive whitening separates the voices
+**[Open the synchronized player](https://merah-idriss.github.io/Merah-Idriss/#work-bss)** · [Mixture](https://merah-idriss.github.io/Merah-Idriss/audio/mixture.mp3) · [Thiziri](https://merah-idriss.github.io/Merah-Idriss/audio/thiziri.mp3) · [Idriss](https://merah-idriss.github.io/Merah-Idriss/audio/idriss.mp3)
 
-At frequency $f$ and frame $t$, each microphone hears a different mixture of the same sources. Write $\mathbf x_{ft}=A_f\mathbf s_{ft}+\mathbf n_{ft}$. After subtracting a running mean, the online algorithm updates the covariance of the centered vector $\widetilde{\mathbf x}$,
+Start with the mixture and listen for a moment when the speakers overlap. Switch tracks at the same instant. Listen for the other voice leaking through, especially during pauses. The separated tracks are estimates from the classroom recording.
+
+[Preprint (PDF)](docs/adaptive-whitening-preprint.pdf) · [HAL record](https://hal.science/hal-05911921v1)
+
+## How the separation works
+
+![Microphone channels pass through a time-frequency transform, adaptive whitening and independent vector analysis.](../../assets/illustrations/rendered/bss.png)
+
+Each microphone records the voices and their echoes in a slightly different mixture. With $M$ microphones and $K\le M$ sources, adaptive whitening reduces the observation to a $K$-dimensional signal subspace. Online independent vector analysis (IVA) then uses the dependence between frequency bins of the same speaker to keep that speaker’s contributions together.
+
+At frequency $f$ and frame $t$, each microphone hears a different mixture of the same sources. Write $\mathbf x_{ft}=A_f\mathbf s_{ft}+\mathbf n_{ft}$ with $A_f\in\mathbb C^{M\times K}$. After subtracting a running mean, the online algorithm updates the covariance of the centered vector $\widetilde{\mathbf x}$,
 
 $$
 R_{ft}=\alpha R_{f,t-1}+(1-\alpha)\widetilde{\mathbf x}_{ft}\widetilde{\mathbf x}_{ft}^{H}.
 $$
 
-Keep the three strongest eigenvectors $U_3$ and their eigenvalues $\Lambda_3$. A unitary matrix $V$ aligns the basis with the preceding frame. Away from the numerical eigenvalue floor,
+Keep the $K$ dominant eigenvectors in $U_K$ and their positive eigenvalues in $\Lambda_K$. A unitary matrix $V$ aligns the basis with the preceding frame. Away from the numerical eigenvalue floor,
 
 $$
-Q_{ft}=V^H\Lambda_3^{-1/2}U_3^H,\qquad
-Q_{ft} R_{ft} Q_{ft}^H=I_3,\qquad
+Q_{ft}=V^H\Lambda_K^{-1/2}U_K^H,\qquad
+Q_{ft} R_{ft} Q_{ft}^H=I_K,\qquad
 \mathbf y_{ft}=W_{ft}Q_{ft}\widetilde{\mathbf x}_{ft}.
 $$
 
-Seven microphone channels now give three whitened components. To keep the same speaker together across frequencies, IVA groups the output bins in a shared norm. Define
+The demixer $W_{ft}\in\mathbb C^{K\times K}$ acts on the whitened components. To keep the same speaker together across frequencies, IVA groups the output bins in a shared norm. Define
 
 $$
 r_{it}=\sqrt{\epsilon+\sum_f |y_{ift}|^2},\qquad
@@ -44,35 +54,11 @@ $$
 
 The diagonal cancels, leaving the cross-component terms. The final projection expresses each separated signal at the chosen reference microphone.
 
-[Whitening transform](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/matlab/+bss/whitener.m) · [Online IVA](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/matlab/+bss/online.m)
+## From the microphone array to the preprint
 
-## From the testbed to the preprint
+The [defense](docs/engineering-degree-defense.pdf) describes the UMA-16 v2 setup and the MATLAB implementation. In the [preprint](docs/adaptive-whitening-preprint.pdf), we compare conventional natural-gradient IVA with adaptive whitening on simulated reverberant mixtures. The simulation provides reference sources, so we can measure how much interference remains in each estimate.
 
-[Adaptive Whitening for Online Independent Vector Analysis in Blind Speech Separation Scenarios](https://hal.science/hal-05911921v1) · [Read the paper (PDF)](docs/adaptive-whitening-preprint.pdf)
-
-The [engineering dissertation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-dissertation.pdf) and [defense](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/docs/engineering-degree-defense.pdf) cover the algorithms and our experiments with a **UMA-16 v2** array. The preprint evaluates simulated reverberant mixtures with **seven microphones**.
-
-| Mean signal-to-interference ratio after convergence | Conventional NG-IVA | Adaptive whitening and NG-IVA |
-| --- | ---: | ---: |
-| Two speakers | 10.83 dB | 12.06 dB |
-| Three speakers | 5.62 dB | 11.75 dB |
-
-The baseline used one microphone per speaker. Adaptive whitening used all seven. The largest gain came in the three-speaker case, at the cost of an eigendecomposition for each frequency bin and frame.
-
-## Compare whitening and array size
-
-The [joint repository](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2) includes online NG-IVA, AuxIVA, offline IVA and ILRMA. The [one-second example](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/matlab/run_bss.m) creates synthetic sources in memory and needs no recording equipment.
-
-From the [MATLAB directory](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab), run the [controlled comparison](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/matlab/compare_whitening.m). It first holds the two microphones fixed and switches on whitening. It then uses all four microphones on the same synthetic signals.
-
-~~~matlab
-r = compare_whitening();
-disp([r.siSdrDb r.meanDb])
-~~~
-
-![Mean SI-SDR for three synthetic runs and the envelopes of source one and its estimate.](https://raw.githubusercontent.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/main/docs/whitening-comparison.svg)
-
-This example uses scale-invariant signal-to-distortion ratio (SI-SDR) and one second of synthetic signals. The [experiment guide](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab#what-does-each-microphone-contribute) explains how to run it with your own aligned recordings.
+At a fixed microphone count, comparing the two processing chains isolates the effect of whitening. Changing the number of sensors also changes the spatial information available to the estimator. Those effects should be distinguished when interpreting the reported signal-to-interference ratios.
 
 **Supervisors** · Prof. Adel Belouchrani and Dr. Soufiane Tebache, LDCCP
 

@@ -15,17 +15,17 @@ The Split to Assist driver also completed the 41-point split grid for three acti
 
 ## Research internships
 
-Run each command from its linked directory. All three MATLAB suites passed in GNU Octave 9.4.0. The 5G and BSS examples use synthetic inputs. The Langevin tests use the supplied simulated fields.
+Run the MATLAB checks from the linked directories. The channel model uses synthetic inputs. The localization tests use the supplied simulated field cuts.
 
 | Directory | Command | Numerical checks |
 | --- | --- | --- |
 | [5G channel model](../internships/spatial-consistency/matlab/) | `test_spatial_consistency()` | Correlation, geometry, delay spread, path power, Doppler, static users and segment boundaries |
-| [Speech separation](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/tree/main/matlab) | `test_bss()` and `test_comparison()` | Audio reconstruction, whitening, source assignment, all five modes, silence and repeatability |
+| [Speech separation](../internships/blind-speech-separation/) | [Listening test](https://merah-idriss.github.io/Merah-Idriss/#work-bss) | Compare the mixture with each output at a shared playback position. This is a listening demonstration. Quantitative evaluation is in the preprint. |
 | [Langevin angle estimation](../internships/langevin/matlab/) | `test_localization()` | Both field exports, noise-free recovery, pilot rank, reproducibility and range offsets |
 
 The [Python tests](../internships/langevin/python/) also checked field conversion and all nine raw RMSE values on the poster. Run `python -m unittest -v` in the Python directory. These tests use exported fields and do not require CST.
 
-The 50 m channel track, the nine-segment version and the five-position frequency grid also ran. The [25 m route](../internships/spatial-consistency/matlab/run_track_study.m) used 600 tones per snapshot. A separate small test checks the covariance against an explicit time and frequency average. The speech tests used synthetic mixtures and included the BSS Eval wrapper and [controlled comparison](https://github.com/Merah-Idriss/Blind-Speech-Separation-algorithmes-using-UMA-16-V2/blob/main/matlab/test_comparison.m) with nonconsecutive microphones. Live UMA-16 acquisition, native MATLAB and the original system-level and speech experiments remain unverified.
+The continuous and segmented channel tracks, fixed-user grid and [defense route](../internships/spatial-consistency/matlab/run_track_study.m) were exercised separately. See the [channel guide](../internships/spatial-consistency/matlab/) for assumptions and outputs.
 
 ## Ten portable projects
 

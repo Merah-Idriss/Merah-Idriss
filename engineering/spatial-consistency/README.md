@@ -2,16 +2,16 @@
 
 Part of [5G Channels, Spatial Consistency and Mobility](../../internships/spatial-consistency/) · [Clustered MIMO simulator](../../internships/spatial-consistency/matlab/)
 
-![Two reflectors and one direct path have different Doppler zero crossings.](../../assets/illustrations/rendered/doppler.png)
+![Direct and reflected paths change Doppler sign at different positions.](../../assets/illustrations/rendered/doppler.png)
 
 When a terminal passes a base station, the direct path stops shortening and starts growing. The Doppler shift changes sign at closest approach. A reflected path can change sign at a different instant because its final segment points in another direction.
 
 ~~~matlab
 p = run_mobility(true);
-disp([p.midpoint(1:4) p.doppler(1:4,:)])
+disp(size(p.doppler))
 ~~~
 
-The [trajectory](run_mobility.m) passes a transmitter and two fixed scatterers. The [path tracker](track_paths.m) computes delay, azimuth, elevation and phase from one geometric model. For path length $L(t)$, carrier frequency $f_c$ and speed of light $c$,
+The [trajectory](run_mobility.m) passes a transmitter and fixed scatterers. The [path tracker](track_paths.m) computes delay, azimuth, elevation and phase from one geometric model. For path length $L(t)$, carrier frequency $f_c$ and speed of light $c$,
 
 $$
 \tau(t)=L(t)/c,\qquad
@@ -30,7 +30,7 @@ f_D(t)=-\frac{f_c}{c}\,
 \frac{(\mathbf p(t)-\mathbf q)^\top\mathbf v}{\|\mathbf p(t)-\mathbf q\|}.
 $$
 
-[run_mobility.m](run_mobility.m) sets $x(t)=12(t-4)$ metres. The radial speed vanishes when $x(t)=q_x$. The tracker therefore predicts zero crossings at **1.92 s**, **4.00 s** and **6.42 s** for reflection A, the direct path and reflection B, respectively. Their times depend on the final leg, even when the carrier and terminal speed stay fixed.
+For straight-line motion $\mathbf p(t)=\mathbf p_0+\mathbf v t$ with nonzero velocity, the radial speed vanishes at $t^\star=\mathbf v^\top(\mathbf q-\mathbf p_0)/\|\mathbf v\|^2$. Each distinct last reflection point can give a different zero crossing along the [trajectory](run_mobility.m).
 
 ## Companion model
 

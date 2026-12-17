@@ -17,10 +17,10 @@ python3 build.py
 | Project | Source |
 | --- | --- |
 | [Wireless chain](wireless-chain.tex) | [Seeded run of all six sessions](../../engineering/wireless-chain/run_sessions.m) |
-| [ESPRIT](esprit.tex) | [1,000 trials at each SNR](../../engineering/esprit/reference/performance.csv) |
-| [MIMO](mimo-link.tex) | [15 dB results for receivers carrying four bits per slot](../../engineering/mimo-link/reference/ber.csv) |
+| [ESPRIT](esprit.tex) | [Angular errors and success by SNR](../../engineering/esprit/reference/performance.csv) |
+| [MIMO](mimo-link.tex) | [Bit error rates by receiver and payload rate](../../engineering/mimo-link/reference/ber.csv) |
 | [Predistortion](predistortion.tex) | [Script preset](../../engineering/predistortion/run_dpd.m) |
-| [Dipole](dipole.tex) | [25 unknowns and two midpoint orders](../../engineering/dipole/wire_current.m) |
+| [Dipole](dipole.tex) | [Mesh and quadrature study](../../engineering/dipole/wire_current.m) |
 | [Rician estimation](rician-estimation.tex) | [Mean estimates and frequency averages](../../engineering/rician-estimation/run_rician.m) |
 
 The reported values are fixed snapshots of the documented simulations. Rebuilding the PDFs typesets those values without running the experiments.
